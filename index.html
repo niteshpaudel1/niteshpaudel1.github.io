@@ -1063,10 +1063,12 @@
           </div>
         </div>
         <div class="info-item">
-          <div class="info-label"><span data-lang-block="ne">जन्ममिति</span><span data-lang-block="en">Date of Birth</span></div>
+          <div class="info-label"><span data-lang-block="ne">जन्ममिति (क्लिक गरी वि.सं./ई.सं. बदल्नुहोस्)</span><span data-lang-block="en">Date of Birth (Click to switch A.D./B.S.)</span></div>
           <div class="info-val">
-            <span data-lang-block="ne">२०४४ साल माघ १५ गते</span>
-            <span data-lang-block="en">Magh 15, 2044 B.S.</span>
+            <button type="button" id="dobToggle" style="background:none; border:none; padding:0; font:inherit; color:var(--primary-light); cursor:pointer; display:inline-flex; flex-wrap:wrap; align-items:center; gap:0.5rem; text-align:left; text-decoration:underline;">
+              <span id="dobText">२०४४ साल माघ १५ गते (वि.सं.)</span>
+              <span id="dobBadge" style="font-size:0.75rem; font-weight:700; background:var(--surface-alt); color:var(--primary); padding:0.15rem 0.55rem; border-radius:999px; text-decoration:none;">AD</span>
+            </button>
           </div>
         </div>
         <div class="info-item">
@@ -1101,8 +1103,8 @@
           <div class="info-label"><span data-lang-block="ne">सम्पर्क मोबाइल नं.</span><span data-lang-block="en">Mobile Number</span></div>
           <div class="info-val">
             <a href="tel:+9779851433993">
-              <span data-lang-block="ne">९८५१४३३९९३ (+977-9851433993)</span>
-              <span data-lang-block="en">9851433993 (+977-9851433993)</span>
+              <span data-lang-block="ne">९८५१४३३९९३</span>
+              <span data-lang-block="en">+977-9851433993</span>
             </a>
           </div>
         </div>
@@ -1583,7 +1585,7 @@
           <ul class="contact-list" data-lang-block="ne">
             <li><strong>स्थायी ठेगाना:</strong> मनोरम मार्ग, फूलबारी टोल, कोटेश्वर, काठमाडौँ–३२</li>
             <li><strong>मतदान केन्द्र:</strong> एस.ओ.एस (SOS) उत्तरी चौर, कोटेश्वर–३२</li>
-            <li><strong>मोबाइल नं.:</strong> <a href="tel:+9779851433993">९८५१४३३९९३ (+977-9851433993)</a></li>
+            <li><strong>मोबाइल नं.:</strong> <a href="tel:+9779851433993">९८५१४३३९९३</a></li>
             <li><strong>WhatsApp:</strong> <a href="https://wa.me/9779851433993" target="_blank" rel="noopener noreferrer">सिधै मेसेज पठाउनुहोस् &rarr;</a></li>
             <li><strong>ईमेल:</strong> <a href="mailto:nitesh.paudel@gmail.com">nitesh.paudel@gmail.com</a></li>
             <li><strong>फेसबुक:</strong> <a href="https://www.facebook.com/profile.php?id=100063527738629" target="_blank" rel="noopener noreferrer">आधिकारिक फेसबुक प्रोफाइल &rarr;</a></li>
@@ -1666,6 +1668,27 @@
     const senderContactInput = document.getElementById('senderContact');
     const senderMsgInput = document.getElementById('senderMsg');
 
+    const dobToggle = document.getElementById('dobToggle');
+    const dobText = document.getElementById('dobText');
+    const dobBadge = document.getElementById('dobBadge');
+    let dobMode = 'bs';
+
+    function renderDob() {
+      const isNe = document.body.classList.contains('lang-ne');
+      if (isNe) {
+        dobText.textContent = dobMode === 'bs' ? '२०४४ साल माघ १५ गते (वि.सं.)' : 'सन् १९८८ जनवरी २९ (ई.सं.)';
+        dobBadge.textContent = dobMode === 'bs' ? 'ई.सं. हेर्नुहोस्' : 'वि.सं. हेर्नुहोस्';
+      } else {
+        dobText.textContent = dobMode === 'ad' ? 'January 29, 1988 A.D.' : 'Magh 15, 2044 B.S.';
+        dobBadge.textContent = dobMode === 'ad' ? 'View B.S.' : 'View A.D.';
+      }
+    }
+
+    dobToggle.addEventListener('click', () => {
+      dobMode = dobMode === 'bs' ? 'ad' : 'bs';
+      renderDob();
+    });
+
     function setLanguage(lang) {
       const isNe = lang === 'ne';
       document.body.classList.toggle('lang-ne', isNe);
@@ -1676,6 +1699,9 @@
       document.title = isNe
         ? 'नितेश पौडेल (Nitesh Paudel) — व्यक्तिगत तथा राजनीतिक प्रोफाइल'
         : 'Nitesh Paudel — Personal & Political Profile';
+
+      dobMode = isNe ? 'bs' : 'ad';
+      renderDob();
 
       senderNameInput.placeholder = isNe ? 'पूरा नाम लेख्नुहोस्' : 'Enter your full name';
       senderContactInput.placeholder = isNe ? 'सम्पर्क नम्बर वा ईमेल लेख्नुहोस्' : 'Enter your phone or email';
