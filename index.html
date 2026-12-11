@@ -1,0 +1,1801 @@
+<!DOCTYPE html>
+<html lang="ne">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>नितेश पौडेल (Nitesh Paudel) — व्यक्तिगत तथा राजनीतिक प्रोफाइल</title>
+  <style>
+    :root {
+      --bg: #f6f7fb;
+      --surface: #ffffff;
+      --surface-alt: #eef2f8;
+      --primary: #0f294a;
+      --primary-light: #1c4173;
+      --crimson: #b91c1c;
+      --crimson-soft: #fee2e2;
+      --accent: #d97706;
+      --accent-soft: #fef3c7;
+      --text: #1e293b;
+      --muted: #475569;
+      --border: #dde3ee;
+      --shadow: 0 10px 30px rgba(15, 41, 74, 0.08);
+      --radius: 14px;
+      --max-w: 1140px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: "Nirmala UI", "Noto Sans Devanagari", "Segoe UI", system-ui, -apple-system, sans-serif;
+      background-color: var(--bg);
+      background-image: linear-gradient(rgba(246, 247, 251, 0.84), rgba(246, 247, 251, 0.89)), url("./assets/rally-bg.jpg");
+      background-size: cover;
+      background-position: center 45%;
+      background-attachment: fixed;
+      color: var(--text);
+      line-height: 1.72;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    /* Header / Navbar */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-wrap {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0.85rem 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      font-weight: 800;
+      font-size: 1.08rem;
+      color: var(--primary);
+      white-space: nowrap;
+    }
+
+    .brand-badge {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--crimson), var(--primary));
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 0.95rem;
+      box-shadow: 0 4px 12px rgba(15, 41, 74, 0.22);
+      flex-shrink: 0;
+    }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 1.15rem;
+    }
+
+    nav a {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--muted);
+      transition: color 0.2s ease;
+      white-space: nowrap;
+    }
+
+    nav a:hover {
+      color: var(--crimson);
+    }
+
+    /* Language Toggle */
+    .lang-switch {
+      display: inline-flex;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 3px;
+      gap: 2px;
+      flex-shrink: 0;
+    }
+
+    .lang-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 0.82rem;
+      padding: 0.34rem 0.78rem;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .lang-btn.active {
+      background: var(--primary);
+      color: #ffffff;
+      box-shadow: 0 2px 8px rgba(15, 41, 74, 0.2);
+    }
+
+    .menu-btn {
+      display: none;
+      background: none;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.4rem 0.65rem;
+      font-size: 1.1rem;
+      cursor: pointer;
+      color: var(--primary);
+    }
+
+    /* Hero Section */
+    .hero {
+      background-color: #0b1f3a;
+      background-image: linear-gradient(135deg, rgba(11, 31, 58, 0.76) 0%, rgba(22, 54, 99, 0.68) 55%, rgba(92, 22, 36, 0.78) 100%), url("./assets/rally-bg.jpg");
+      background-size: cover;
+      background-position: center 48%;
+      color: #ffffff;
+      padding: 4.2rem 1.25rem 3.8rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: auto -110px -110px auto;
+      width: 360px;
+      height: 360px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(217, 119, 6, 0.25), transparent 70%);
+      pointer-events: none;
+    }
+
+    .hero-grid {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1.35fr 0.9fr;
+      gap: 2.5rem;
+      align-items: center;
+      position: relative;
+      z-index: 1;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      color: #fde68a;
+      padding: 0.35rem 0.95rem;
+      border-radius: 999px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      margin-bottom: 1rem;
+    }
+
+    .hero h1 {
+      font-size: clamp(2rem, 4vw, 3.05rem);
+      line-height: 1.2;
+      margin-bottom: 0.85rem;
+      font-weight: 800;
+    }
+
+    .hero h1 .accent-name {
+      color: #fbbf24;
+    }
+
+    .hero p {
+      font-size: 1.04rem;
+      color: #e2e8f0;
+      max-width: 640px;
+      margin-bottom: 1.7rem;
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.85rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.78rem 1.35rem;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      cursor: pointer;
+      border: none;
+      transition: transform 0.15s ease, box-shadow 0.2s ease, background 0.2s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .btn-accent {
+      background: var(--crimson);
+      color: #ffffff;
+      box-shadow: 0 8px 20px rgba(185, 28, 28, 0.35);
+    }
+
+    .btn-accent:hover {
+      background: #991b1b;
+    }
+
+    .btn-ghost {
+      background: rgba(255, 255, 255, 0.12);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+    }
+
+    .btn-ghost:hover {
+      background: rgba(255, 255, 255, 0.22);
+    }
+
+    /* Hero Profile Card */
+    .profile-card {
+      background: rgba(255, 255, 255, 0.09);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      backdrop-filter: blur(12px);
+      border-radius: 18px;
+      padding: 1.8rem;
+      text-align: center;
+    }
+
+    .avatar-ring {
+      width: 152px;
+      height: 152px;
+      margin: 0 auto 1rem;
+      border-radius: 50%;
+      padding: 4px;
+      background: linear-gradient(135deg, #fbbf24, #ffffff);
+      display: grid;
+      place-items: center;
+      box-shadow: 0 12px 26px rgba(0, 0, 0, 0.28);
+    }
+
+    .avatar-inner {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      background: #102a4c;
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+    }
+
+    .avatar-inner img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 20%;
+      display: block;
+    }
+
+    .profile-card h2 {
+      font-size: 1.45rem;
+      margin-bottom: 0.25rem;
+    }
+
+    .profile-role {
+      font-size: 0.92rem;
+      color: #fde68a;
+      font-weight: 600;
+      margin-bottom: 1.2rem;
+    }
+
+    .mini-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.65rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.18);
+      padding-top: 1.1rem;
+    }
+
+    .mini-stat strong {
+      display: block;
+      font-size: 1.08rem;
+      color: #fbbf24;
+    }
+
+    .mini-stat span {
+      font-size: 0.78rem;
+      color: #dbe6f5;
+    }
+
+    /* Main Sections */
+    main {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 3.25rem 1.25rem;
+      display: flex;
+      flex-direction: column;
+      gap: 3.75rem;
+    }
+
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .section-tag {
+      font-size: 0.82rem;
+      font-weight: 800;
+      letter-spacing: 0.6px;
+      color: var(--crimson);
+      margin-bottom: 0.3rem;
+      display: block;
+    }
+
+    .section-head h2 {
+      font-size: clamp(1.45rem, 2.5vw, 1.95rem);
+      color: var(--primary);
+    }
+
+    .section-sub {
+      color: var(--muted);
+      max-width: 600px;
+      font-size: 0.96rem;
+    }
+
+    /* Grids & Cards */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.35rem;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.25rem;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      box-shadow: var(--shadow);
+    }
+
+    .card h3 {
+      color: var(--primary);
+      font-size: 1.12rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .card p {
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    /* Personal Info Grid */
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1rem;
+    }
+
+    .info-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1rem 1.2rem;
+      box-shadow: 0 4px 14px rgba(15, 41, 74, 0.04);
+    }
+
+    .info-label {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--crimson);
+      margin-bottom: 0.2rem;
+    }
+
+    .info-val {
+      font-size: 0.98rem;
+      font-weight: 600;
+      color: var(--primary);
+    }
+
+    .info-val a {
+      color: var(--primary-light);
+      text-decoration: underline;
+    }
+
+    /* Election Highlight Banner */
+    .election-card {
+      background: linear-gradient(135deg, #fff7ed 0%, #ffffff 100%);
+      border: 1.5px solid #fdba74;
+      border-left: 6px solid var(--crimson);
+      border-radius: var(--radius);
+      padding: 1.75rem;
+      box-shadow: var(--shadow);
+    }
+
+    .election-badge {
+      display: inline-block;
+      background: var(--crimson);
+      color: #ffffff;
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 0.3rem 0.85rem;
+      border-radius: 999px;
+      margin-bottom: 0.6rem;
+    }
+
+    .election-card h3 {
+      color: var(--primary);
+      font-size: 1.25rem;
+      margin-bottom: 0.45rem;
+    }
+
+    .election-card p {
+      color: var(--text);
+      max-width: 820px;
+      font-size: 0.98rem;
+    }
+
+    /* Timeline & Filters */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .filter-btn {
+      padding: 0.45rem 0.95rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      font-weight: 700;
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .filter-btn.active,
+    .filter-btn:hover {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+
+    .timeline {
+      position: relative;
+      padding-left: 1.8rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.2rem;
+    }
+
+    .timeline::before {
+      content: "";
+      position: absolute;
+      left: 6px;
+      top: 6px;
+      bottom: 6px;
+      width: 2px;
+      background: var(--border);
+    }
+
+    .timeline-item {
+      position: relative;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.35rem 1.5rem;
+      box-shadow: var(--shadow);
+    }
+
+    .timeline-item::before {
+      content: "";
+      position: absolute;
+      left: -1.8rem;
+      top: 1.55rem;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: var(--crimson);
+      border: 3px solid var(--bg);
+      box-shadow: 0 0 0 2px var(--crimson);
+    }
+
+    .timeline-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+      margin-bottom: 0.55rem;
+    }
+
+    .year-badge {
+      font-size: 0.82rem;
+      font-weight: 800;
+      color: var(--primary);
+      background: var(--surface-alt);
+      padding: 0.25rem 0.75rem;
+      border-radius: 999px;
+    }
+
+    .role-tag {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #991b1b;
+      background: var(--crimson-soft);
+      padding: 0.22rem 0.7rem;
+      border-radius: 999px;
+    }
+
+    .sub-list {
+      margin-top: 0.65rem;
+      padding-left: 1.2rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+      color: var(--muted);
+      font-size: 0.94rem;
+    }
+
+    .sub-list strong {
+      color: var(--primary);
+    }
+
+    /* Vision Pillars */
+    .pillar-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 10px;
+      background: var(--crimson-soft);
+      color: var(--crimson);
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      margin-bottom: 0.9rem;
+    }
+
+    /* Photo Gallery & Lightbox */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1.15rem;
+    }
+
+    .photo-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .photo-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 14px 32px rgba(15, 41, 74, 0.14);
+    }
+
+    .photo-thumb {
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      background: #e2e8f0;
+      overflow: hidden;
+    }
+
+    .photo-card.featured-wide {
+      grid-column: 1 / -1;
+    }
+
+    .photo-card.featured-wide .photo-thumb {
+      aspect-ratio: 16 / 9;
+    }
+
+    .photo-card.featured-wide .photo-thumb img {
+      object-position: center 22%;
+    }
+
+    .photo-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 20%;
+      display: block;
+      transition: transform 0.3s ease;
+    }
+
+    .photo-card:hover .photo-thumb img {
+      transform: scale(1.04);
+    }
+
+    .photo-caption {
+      padding: 0.85rem 1rem;
+    }
+
+    .photo-caption strong {
+      display: block;
+      color: var(--primary);
+      font-size: 0.94rem;
+      margin-bottom: 0.15rem;
+    }
+
+    .photo-caption span {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .lightbox {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 999;
+      background: rgba(11, 31, 58, 0.9);
+      backdrop-filter: blur(6px);
+      padding: 1.5rem;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .lightbox.open {
+      display: flex;
+    }
+
+    .lightbox-inner {
+      max-width: 860px;
+      max-height: 92vh;
+      text-align: center;
+      position: relative;
+    }
+
+    .lightbox-inner img {
+      max-width: 100%;
+      max-height: 80vh;
+      border-radius: 12px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+    }
+
+    .lightbox-title {
+      color: #ffffff;
+      margin-top: 0.75rem;
+      font-weight: 700;
+      font-size: 1rem;
+    }
+
+    .lightbox-close {
+      position: absolute;
+      top: -14px;
+      right: -14px;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: none;
+      background: var(--crimson);
+      color: #fff;
+      font-size: 1.25rem;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+    }
+
+    @media (max-width: 960px) {
+      .gallery-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 540px) {
+      .gallery-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Contact Section */
+    .contact-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+      margin-top: 1rem;
+    }
+
+    .contact-list li {
+      display: flex;
+      gap: 0.75rem;
+      align-items: flex-start;
+      font-size: 0.95rem;
+    }
+
+    .contact-list strong {
+      color: var(--primary);
+      min-width: 125px;
+    }
+
+    form {
+      display: flex;
+      flex-direction: column;
+      gap: 0.9rem;
+    }
+
+    label {
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--primary);
+      display: block;
+      margin-bottom: 0.3rem;
+    }
+
+    input, textarea {
+      width: 100%;
+      padding: 0.72rem 0.9rem;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 0.95rem;
+      color: var(--text);
+      background: #fafbfd;
+    }
+
+    input:focus, textarea:focus {
+      outline: 2px solid rgba(28, 65, 115, 0.25);
+      border-color: var(--primary-light);
+      background: #ffffff;
+    }
+
+    .form-status {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: #065f46;
+      display: none;
+    }
+
+    footer {
+      background: var(--primary);
+      color: #dbe6f5;
+      padding: 2rem 1.25rem;
+      text-align: center;
+      font-size: 0.92rem;
+    }
+
+    footer a {
+      color: #fbbf24;
+      font-weight: 700;
+    }
+
+    /* Floating WhatsApp & Top Actions */
+    .floating-actions {
+      position: fixed;
+      right: 1.15rem;
+      bottom: 1.15rem;
+      z-index: 90;
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+      align-items: flex-end;
+    }
+
+    .wa-float {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      background: #16a34a;
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 0.88rem;
+      padding: 0.65rem 1rem;
+      border-radius: 999px;
+      box-shadow: 0 10px 24px rgba(22, 163, 74, 0.35);
+      transition: transform 0.15s ease, background 0.2s ease;
+    }
+
+    .wa-float:hover {
+      background: #15803d;
+      transform: translateY(-2px);
+    }
+
+    /* Clean Print / PDF Bio-Data Layout */
+    @media print {
+      header, .btn-row, .filter-bar, .floating-actions, #gallery, #contact form, footer, .lightbox {
+        display: none !important;
+      }
+      body {
+        background: #ffffff !important;
+        background-image: none !important;
+        color: #000000 !important;
+      }
+      .hero {
+        background: #0f294a !important;
+        background-image: none !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+        padding: 1.5rem !important;
+      }
+      .card, .timeline-item, .info-item, .election-card {
+        box-shadow: none !important;
+        break-inside: avoid;
+      }
+      main {
+        padding: 1rem 0 !important;
+        gap: 1.5rem !important;
+      }
+    }
+
+    /* Bilingual Language Visibility */
+    [data-lang-block] {
+      display: none;
+    }
+
+    body.lang-ne [data-lang-block="ne"],
+    body.lang-en [data-lang-block="en"] {
+      display: initial;
+    }
+
+    body.lang-ne div[data-lang-block="ne"],
+    body.lang-en div[data-lang-block="en"],
+    body.lang-ne p[data-lang-block="ne"],
+    body.lang-en p[data-lang-block="en"],
+    body.lang-ne h1[data-lang-block="ne"],
+    body.lang-en h1[data-lang-block="en"],
+    body.lang-ne h2[data-lang-block="ne"],
+    body.lang-en h2[data-lang-block="en"],
+    body.lang-ne h3[data-lang-block="ne"],
+    body.lang-en h3[data-lang-block="en"],
+    body.lang-ne ul[data-lang-block="ne"],
+    body.lang-en ul[data-lang-block="en"] {
+      display: block;
+    }
+
+    body.lang-ne ul.sub-list[data-lang-block="ne"],
+    body.lang-en ul.sub-list[data-lang-block="en"],
+    body.lang-ne ul.contact-list[data-lang-block="ne"],
+    body.lang-en ul.contact-list[data-lang-block="en"] {
+      display: flex;
+    }
+
+    @media (max-width: 960px) {
+      .hero-grid,
+      .grid-2,
+      .grid-3,
+      .info-grid {
+        grid-template-columns: 1fr;
+      }
+      .menu-btn {
+        display: inline-block;
+      }
+      nav {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        background: var(--surface);
+        border-bottom: 1px solid var(--border);
+        flex-direction: column;
+        padding: 1rem 1.25rem;
+        align-items: flex-start;
+      }
+      nav.open {
+        display: flex;
+      }
+    }
+  </style>
+</head>
+<body class="lang-ne">
+
+  <!-- Navigation -->
+  <header>
+    <div class="nav-wrap">
+      <a href="#top" class="brand">
+        <span class="brand-badge">NP</span>
+        <span data-lang-block="ne">नितेश पौडेल</span>
+        <span data-lang-block="en">Nitesh Paudel</span>
+      </a>
+      <div class="nav-right">
+        <nav id="navMenu">
+          <a href="#personal"><span data-lang-block="ne">व्यक्तिगत विवरण</span><span data-lang-block="en">Profile</span></a>
+          <a href="#secretariat"><span data-lang-block="ne">राजकीय अनुभव</span><span data-lang-block="en">Secretariat</span></a>
+          <a href="#career"><span data-lang-block="ne">राजनीतिक यात्रा</span><span data-lang-block="en">Career</span></a>
+          <a href="#election"><span data-lang-block="ne">निर्वाचन इतिहास</span><span data-lang-block="en">Election</span></a>
+          <a href="#gallery"><span data-lang-block="ne">फोटो ग्यालरी</span><span data-lang-block="en">Gallery</span></a>
+          <a href="#vision"><span data-lang-block="ne">दृष्टिकोण</span><span data-lang-block="en">Vision</span></a>
+          <a href="#contact"><span data-lang-block="ne">सम्पर्क</span><span data-lang-block="en">Contact</span></a>
+        </nav>
+
+        <div class="lang-switch" role="group" aria-label="Language switch">
+          <button type="button" class="lang-btn active" id="btnNe" data-set-lang="ne">नेपाली</button>
+          <button type="button" class="lang-btn" id="btnEn" data-set-lang="en">English</button>
+        </div>
+
+        <button class="menu-btn" id="menuBtn" aria-label="Menu">&#9776;</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero" id="top">
+    <div class="hero-grid">
+      <div>
+        <span class="pill">
+          <span data-lang-block="ne">नेपाली कम्युनिस्ट पार्टी (नेकपा) &bull; केन्द्रीय समिति सदस्य</span>
+          <span data-lang-block="en">Nepali Communist Party (NCP) &bull; Central Committee Member</span>
+        </span>
+        <h1 data-lang-block="ne">नमस्कार, म <span class="accent-name">नितेश पौडेल</span></h1>
+        <h1 data-lang-block="en">Hello, I am <span class="accent-name">Nitesh Paudel</span></h1>
+
+        <p data-lang-block="ne">
+          २०५५ सालदेखि अनेरास्ववियुबाट औपचारिक राजनीतिक यात्रा सुरु गरी युवा सङ्घ नेपालको केन्द्रीय
+          संयोजक हुँदै हाल नेपाली कम्युनिस्ट पार्टी (नेकपा) को केन्द्रीय समिति सदस्यको रूपमा
+          पुस्तान्तरण, सुशासन र सामाजिक न्यायका लागि निरन्तर क्रियाशील ।
+        </p>
+        <p data-lang-block="en">
+          Starting formal politics in 2055 B.S. through ANNFSU and rising to serve as Central Coordinator
+          of Youth Association Nepal and currently Central Committee Member of the Nepali Communist
+          Party (NCP), dedicated to generational leadership, good governance, and social justice.
+        </p>
+
+        <div class="btn-row">
+          <a href="#career" class="btn btn-accent">
+            <span data-lang-block="ne">राजनीतिक यात्रा हेर्नुहोस्</span>
+            <span data-lang-block="en">Explore Political Journey</span>
+          </a>
+          <a href="#personal" class="btn btn-ghost">
+            <span data-lang-block="ne">व्यक्तिगत विवरण</span>
+            <span data-lang-block="en">Personal Profile</span>
+          </a>
+          <a href="https://www.facebook.com/profile.php?id=100063527738629" target="_blank" rel="noopener noreferrer" class="btn btn-ghost">
+            <span data-lang-block="ne">फेसबुक प्रोफाइल</span>
+            <span data-lang-block="en">Facebook Profile</span>
+          </a>
+          <button type="button" id="printPdfBtn" class="btn btn-ghost">
+            <span data-lang-block="ne">बायोडाटा PDF / प्रिन्ट</span>
+            <span data-lang-block="en">Bio-Data PDF / Print</span>
+          </button>
+          <button type="button" id="saveVcfBtn" class="btn btn-ghost">
+            <span data-lang-block="ne">सम्पर्क सेभ (.vcf)</span>
+            <span data-lang-block="en">Save Contact (.vcf)</span>
+          </button>
+        </div>
+      </div>
+
+      <aside class="profile-card">
+        <div class="avatar-ring">
+          <div class="avatar-inner">
+            <img src="./assets/profile-namaste.jpg" alt="Nitesh Paudel" onerror="this.style.display='none'; this.nextElementSibling.style.display='grid';" />
+            <span style="display:none; width:100%; height:100%; place-items:center; font-size:2.4rem; font-weight:800; color:#fbbf24;">NP</span>
+          </div>
+        </div>
+        <h2 data-lang-block="ne">नितेश पौडेल</h2>
+        <h2 data-lang-block="en">Nitesh Paudel</h2>
+        <div class="profile-role">
+          <span data-lang-block="ne">केन्द्रीय समिति सदस्य &bull; नेपाली कम्युनिस्ट पार्टी (नेकपा)</span>
+          <span data-lang-block="en">Central Committee Member &bull; Nepali Communist Party (NCP)</span>
+        </div>
+        <div class="mini-stats">
+          <div class="mini-stat">
+            <strong data-lang-block="ne">२५+ वर्ष</strong>
+            <strong data-lang-block="en">25+ Yrs</strong>
+            <span data-lang-block="ne">राजनीतिक यात्रा</span>
+            <span data-lang-block="en">Political Journey</span>
+          </div>
+          <div class="mini-stat">
+            <strong data-lang-block="ne">काठमाडौँ–२</strong>
+            <strong data-lang-block="en">Kathmandu–2</strong>
+            <span data-lang-block="ne">निर्वाचन क्षेत्र</span>
+            <span data-lang-block="en">Constituency</span>
+          </div>
+          <div class="mini-stat">
+            <strong data-lang-block="ne">वडा नं. ३२</strong>
+            <strong data-lang-block="en">Ward 32</strong>
+            <span data-lang-block="ne">कोटेश्वर, काठमाडौँ</span>
+            <span data-lang-block="en">Koteshwor, KTM</span>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <main>
+    <!-- १. व्यक्तिगत विवरण / 1. Personal Profile -->
+    <section id="personal">
+      <div class="section-head">
+        <div>
+          <span class="section-tag">
+            <span data-lang-block="ne">१. परिचय</span>
+            <span data-lang-block="en">1. Introduction</span>
+          </span>
+          <h2 data-lang-block="ne">व्यक्तिगत विवरण (Personal Profile)</h2>
+          <h2 data-lang-block="en">Personal Profile</h2>
+        </div>
+        <p class="section-sub" data-lang-block="ne">
+          साढे दुई दशक लामो सङ्गठनात्मक, राजकीय सचिवालय र जनसेवाको अनुभवसहितको पूर्ण विवरण।
+        </p>
+        <p class="section-sub" data-lang-block="en">
+          Complete personal, organisational, and public-service profile built over two and a half decades.
+        </p>
+      </div>
+
+      <div class="info-grid">
+        <div class="info-item">
+          <div class="info-label"><span data-lang-block="ne">नाम</span><span data-lang-block="en">Full Name</span></div>
+          <div class="info-val">
+            <span data-lang-block="ne">नितेश पौडेल</span>
+            <span data-lang-block="en">Nitesh Paudel</span>
+          </div>
+        </div>
+        <div class="info-item">
+          <div class="info-label"><span data-lang-block="ne">जन्ममिति</span><span data-lang-block="en">Date of Birth</span></div>
+          <div class="info-val">
+            <span data-lang-block="ne">२०४४ साल माघ १५ गते</span>
+            <span data-lang-block="en">Magh 15, 2044 B.S.</span>
+          </div>
+        </div>
+        <div class="info-item">
+          <div class="info-label"><span data-lang-block="ne">स्थायी वासस्थान</span><span data-lang-block="en">Permanent Address</span></div>
+          <div class="info-val">
+            <span data-lang-block="ne">मनोरम मार्ग, फूलबारी टोल, कोटेश्वर, काठमाडौँ महानगरपालिका, वडा नं. ३२</span>
+            <span data-lang-block="en">Manoram Marg, Fulbari Tole, Koteshwor, Kathmandu Metropolitan City, Ward No. 32</span>
+          </div>
+        </div>
+        <div class="info-item">
+          <div class="info-label"><span data-lang-block="ne">मतदान स्थान</span><span data-lang-block="en">Polling Station</span></div>
+          <div class="info-val">
+            <span data-lang-block="ne">एस.ओ.एस (SOS) उत्तरी चौर, कोटेश्वर, काठमाडौँ महानगरपालिका–३२</span>
+            <span data-lang-block="en">S.O.S (SOS) Northern Ground, Koteshwor, Kathmandu Metropolitan City–32</span>
+          </div>
+        </div>
+        <div class="info-item">
+          <div class="info-label"><span data-lang-block="ne">शैक्षिक योग्यता</span><span data-lang-block="en">Academic Qualification</span></div>
+          <div class="info-val">
+            <span data-lang-block="ne">स्नातक (Bachelor's Degree)</span>
+            <span data-lang-block="en">Bachelor's Degree</span>
+          </div>
+        </div>
+        <div class="info-item">
+          <div class="info-label"><span data-lang-block="ne">पार्टी आबद्धता र हालको पद</span><span data-lang-block="en">Party Affiliation &amp; Current Role</span></div>
+          <div class="info-val">
+            <span data-lang-block="ne">नेपाली कम्युनिस्ट पार्टी (नेकपा) &mdash; केन्द्रीय समिति सदस्य</span>
+            <span data-lang-block="en">Nepali Communist Party (NCP) &mdash; Central Committee Member</span>
+          </div>
+        </div>
+        <div class="info-item">
+          <div class="info-label"><span data-lang-block="ne">सम्पर्क मोबाइल नं.</span><span data-lang-block="en">Mobile Number</span></div>
+          <div class="info-val">
+            <a href="tel:+9779851433993">
+              <span data-lang-block="ne">९८५१४३३९९३ (+977-9851433993)</span>
+              <span data-lang-block="en">9851433993 (+977-9851433993)</span>
+            </a>
+          </div>
+        </div>
+        <div class="info-item">
+          <div class="info-label"><span data-lang-block="ne">ईमेल</span><span data-lang-block="en">Email</span></div>
+          <div class="info-val"><a href="mailto:nitesh.paudel@gmail.com">nitesh.paudel@gmail.com</a></div>
+        </div>
+        <div class="info-item" style="grid-column: 1 / -1;">
+          <div class="info-label"><span data-lang-block="ne">आधिकारिक फेसबुक प्रोफाइल (तस्बिर र भिडियो)</span><span data-lang-block="en">Official Facebook Profile (Photos &amp; Videos)</span></div>
+          <div class="info-val" style="display:flex; flex-wrap:wrap; gap:1rem; align-items:center;">
+            <a href="https://www.facebook.com/profile.php?id=100063527738629" target="_blank" rel="noopener noreferrer">facebook.com/profile.php?id=100063527738629</a>
+            <a href="https://www.facebook.com/profile.php?id=100063527738629&amp;sk=photos" target="_blank" rel="noopener noreferrer"><span data-lang-block="ne">[फेसबुक तस्बिरहरू]</span><span data-lang-block="en">[Facebook Photos]</span></a>
+            <a href="https://www.facebook.com/profile.php?id=100063527738629&amp;sk=videos" target="_blank" rel="noopener noreferrer"><span data-lang-block="ne">[फेसबुक भिडियोहरू]</span><span data-lang-block="en">[Facebook Videos]</span></a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- २. राजकीय तथा सचिवालय अनुभव / 2. Governance & Secretariat Experience -->
+    <section id="secretariat">
+      <div class="section-head">
+        <div>
+          <span class="section-tag">
+            <span data-lang-block="ne">२. प्रशासनिक र नीतिगत दक्षता</span>
+            <span data-lang-block="en">2. Administrative &amp; Policy Expertise</span>
+          </span>
+          <h2 data-lang-block="ne">राजकीय तथा सचिवालय अनुभव</h2>
+          <h2 data-lang-block="en">Governance &amp; Secretariat Experience</h2>
+        </div>
+        <p class="section-sub" data-lang-block="ne">
+          सङ्गठन निर्माणसँगै राज्य सञ्चालन, नीति निर्माण र प्रशासनिक संयन्त्रलाई उच्च तहमा रहेर निकै नजिकबाट अनुभव भएको।
+        </p>
+        <p class="section-sub" data-lang-block="en">
+          Close, high-level experience in state governance, policymaking, and administrative machinery alongside organisation building.
+        </p>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <span class="year-badge">
+            <span data-lang-block="ne">२०६० देखि</span>
+            <span data-lang-block="en">Since 2060 B.S.</span>
+          </span>
+          <h3 style="margin-top:0.6rem;" data-lang-block="ne">महासचिवको सचिवालय</h3>
+          <h3 style="margin-top:0.6rem;" data-lang-block="en">General Secretary's Secretariat</h3>
+          <p data-lang-block="ne">
+            २०६० सालदेखि नै तत्कालीन नेकपा (एमाले) का महासचिव माधवकुमार नेपालको सचिवालयमा आबद्ध भई
+            राजनीतिक र व्यवस्थापकीय कार्यको अनुभव।
+          </p>
+          <p data-lang-block="en">
+            Associated with the Secretariat of then CPN (UML) General Secretary Madhav Kumar Nepal since
+            2060 B.S., gaining extensive political and managerial experience.
+          </p>
+        </div>
+        <div class="card">
+          <span class="year-badge">
+            <span data-lang-block="ne">२०६६ जेठ ११ – २०६७ माघ</span>
+            <span data-lang-block="en">Jestha 11, 2066 – Magh 2067 B.S.</span>
+          </span>
+          <h3 style="margin-top:0.6rem;" data-lang-block="ne">प्रधानमन्त्रीको सचिवालय</h3>
+          <h3 style="margin-top:0.6rem;" data-lang-block="en">Prime Minister's Secretariat</h3>
+          <p data-lang-block="ne">
+            २०६६ जेठ ११ गतेदेखि २०६७ माघसम्म सम्माननीय प्रधानमन्त्री श्री माधवकुमार नेपालको
+            सचिवालयमा रही कार्यसम्पादन गरेको उच्च प्रशासनिक अनुभव।
+          </p>
+          <p data-lang-block="en">
+            High-level administrative experience serving in the Secretariat of Rt. Hon. Prime Minister
+            Madhav Kumar Nepal from Jestha 11, 2066 B.S. to Magh 2067 B.S.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ३. राजनीतिक जीवन एवं जिम्मेवारीहरू / 3. Political Career -->
+    <section id="career">
+      <div class="section-head">
+        <div>
+          <span class="section-tag">
+            <span data-lang-block="ne">३. २५ वर्षे यात्रा (क्रमानुसार)</span>
+            <span data-lang-block="en">3. 25-Year Journey (Chronological)</span>
+          </span>
+          <h2 data-lang-block="ne">राजनीतिक जीवन एवं जिम्मेवारीहरू</h2>
+          <h2 data-lang-block="en">Political Career &amp; Responsibilities</h2>
+          <p class="section-sub" style="margin-top:0.3rem;" data-lang-block="ne">
+            विद्यार्थी राजनीतिदेखि युवा सङ्गठनको सर्वोच्च कमान्ड र पार्टीको केन्द्रीय नेतृत्वसम्मको यात्रा।
+          </p>
+          <p class="section-sub" style="margin-top:0.3rem;" data-lang-block="en">
+            A two-and-a-half-decade journey from student politics to the top command of the youth wing and central party leadership.
+          </p>
+        </div>
+        <div class="filter-bar" role="tablist" aria-label="Career filter">
+          <button class="filter-btn active" data-filter="all">
+            <span data-lang-block="ne">सबै</span><span data-lang-block="en">All</span>
+          </button>
+          <button class="filter-btn" data-filter="early">
+            <span data-lang-block="ne">सुरुआत र सङ्गठन (२०५५–२०६६)</span><span data-lang-block="en">Early &amp; Local (2055–2066)</span>
+          </button>
+          <button class="filter-btn" data-filter="youth">
+            <span data-lang-block="ne">युवा सङ्घ नेतृत्व (२०६७–२०७५)</span><span data-lang-block="en">Youth Leadership (2067–2075)</span>
+          </button>
+          <button class="filter-btn" data-filter="party">
+            <span data-lang-block="ne">पार्टी नेतृत्व र एकता (२०७८–२०८२)</span><span data-lang-block="en">Party Leadership (2078–2082)</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="timeline" id="careerTimeline">
+        <article class="timeline-item" data-category="early">
+          <div class="timeline-top">
+            <span class="year-badge"><span data-lang-block="ne">२०५५</span><span data-lang-block="en">2055 B.S.</span></span>
+            <span class="role-tag"><span data-lang-block="ne">राजनीतिक सुरुआत</span><span data-lang-block="en">Political Beginning</span></span>
+          </div>
+          <h3 data-lang-block="ne">अनेरास्ववियुमा आबद्ध भएसँगै औपचारिक सुरुआत</h3>
+          <h3 data-lang-block="en">Formal Entry into Politics via ANNFSU</h3>
+          <p data-lang-block="ne">विद्यार्थी आन्दोलन र शैक्षिक हकहितका लागि अनेरास्ववियुमा आबद्ध भई राजनीतिक जीवनको औपचारिक सुरुआत।</p>
+          <p data-lang-block="en">Formally began political life upon joining the All Nepal National Free Students Union (ANNFSU).</p>
+        </article>
+
+        <article class="timeline-item" data-category="early">
+          <div class="timeline-top">
+            <span class="year-badge"><span data-lang-block="ne">२०६० माघ ३</span><span data-lang-block="en">Magh 3, 2060 B.S.</span></span>
+            <span class="role-tag"><span data-lang-block="ne">पार्टी सदस्यता</span><span data-lang-block="en">Party Membership</span></span>
+          </div>
+          <h3 data-lang-block="ne">पार्टी सङ्गठित सदस्यता प्राप्त</h3>
+          <h3 data-lang-block="en">Organised Party Membership</h3>
+          <p data-lang-block="ne">२०६० साल माघ ३ गते तत्कालीन नेकपा (एमाले) को सङ्गठित सदस्यता प्राप्त।</p>
+          <p data-lang-block="en">Obtained organised membership of the then CPN (UML) on Magh 3, 2060 B.S.</p>
+        </article>
+
+        <article class="timeline-item" data-category="early">
+          <div class="timeline-top">
+            <span class="year-badge"><span data-lang-block="ne">२०६४ – २०६६</span><span data-lang-block="en">2064 – 2066 B.S.</span></span>
+            <span class="role-tag"><span data-lang-block="ne">प्रजातान्त्रिक राष्ट्रिय युवा सङ्घ</span><span data-lang-block="en">Democratic National Youth Federation</span></span>
+          </div>
+          <h3 data-lang-block="ne">प्रजातान्त्रिक राष्ट्रिय युवा सङ्घ (वडादेखि क्षेत्रसम्म)</h3>
+          <h3 data-lang-block="en">Democratic National Youth Federation (Ward to Constituency)</h3>
+          <ul class="sub-list" data-lang-block="ne">
+            <li><strong>२०६४:</strong> तत्कालीन काठमाडौँ महानगरपालिका वडा नं. ३५ को वडा कमिटीमा सङ्गठित।</li>
+            <li><strong>२०६५:</strong> प्रजातान्त्रिक राष्ट्रिय युवा सङ्घ नेपालको निर्वाचन क्षेत्रीय समन्वय कमिटी सदस्य।</li>
+            <li><strong>२०६६:</strong> जिल्ला कमिटी सदस्य तथा निर्वाचन क्षेत्रीय कमिटी संयोजक।</li>
+            <li><strong>२०६६ पुस ११:</strong> युवा सङ्घको सातौँ राष्ट्रिय सम्मेलन लाहानमा काठमाडौँ भूगोलबाट प्रतिनिधि भई सहभागी।</li>
+          </ul>
+          <ul class="sub-list" data-lang-block="en">
+            <li><strong>2064 B.S.:</strong> Organised in the Ward Committee of then Kathmandu Metropolitan City Ward No. 35.</li>
+            <li><strong>2065 B.S.:</strong> Member, Constituency Coordination Committee, Democratic National Youth Federation Nepal.</li>
+            <li><strong>2066 B.S.:</strong> District Committee Member and Constituency Committee Coordinator.</li>
+            <li><strong>Poush 11, 2066 B.S.:</strong> Participated as a delegate from Kathmandu in the 7th National Conference of Youth Federation in Lahan.</li>
+          </ul>
+        </article>
+
+        <article class="timeline-item" data-category="youth">
+          <div class="timeline-top">
+            <span class="year-badge"><span data-lang-block="ne">२०६७ – २०७३</span><span data-lang-block="en">2067 – 2073 B.S.</span></span>
+            <span class="role-tag"><span data-lang-block="ne">युवा सङ्घ नेपाल</span><span data-lang-block="en">Youth Association Nepal</span></span>
+          </div>
+          <h3 data-lang-block="ne">युवा सङ्घ नेपालको नेतृत्व (काठमाडौँदेखि केन्द्रसम्म)</h3>
+          <h3 data-lang-block="en">Leadership in Youth Association Nepal (Kathmandu to Center)</h3>
+          <ul class="sub-list" data-lang-block="ne">
+            <li><strong>२०६७:</strong> युवा सङ्घ नेपाल, काठमाडौँ जिल्ला कमिटी सचिव।</li>
+            <li><strong>२०६९:</strong> बुटवलमा सम्पन्न युवा सङ्घ नेपालको आठौँ महाधिवेशन प्रतिनिधि।</li>
+            <li><strong>२०७०:</strong> युवा सङ्घ नेपाल, काठमाडौँ जिल्ला कमिटी अध्यक्ष।</li>
+            <li><strong>२०७२:</strong> युवा सङ्घ नेपालको केन्द्रीय कमिटी सदस्य।</li>
+            <li><strong>२०७२:</strong> युवा सङ्घ नेपालको केन्द्रीय स्थायी कमिटी सदस्य।</li>
+            <li><strong>२०७३:</strong> युवा सङ्घ नेपाल, प्रदेश नं. ३ को उपप्रमुख।</li>
+          </ul>
+          <ul class="sub-list" data-lang-block="en">
+            <li><strong>2067 B.S.:</strong> Secretary, Youth Association Nepal, Kathmandu District Committee.</li>
+            <li><strong>2069 B.S.:</strong> Delegate, 8th General Convention of Youth Association Nepal held in Butwal.</li>
+            <li><strong>2070 B.S.:</strong> Chairperson, Youth Association Nepal, Kathmandu District Committee.</li>
+            <li><strong>2072 B.S.:</strong> Central Committee Member, Youth Association Nepal.</li>
+            <li><strong>2072 B.S.:</strong> Central Standing Committee Member, Youth Association Nepal.</li>
+            <li><strong>2073 B.S.:</strong> Deputy Chief, Youth Association Nepal, Province No. 3.</li>
+          </ul>
+        </article>
+
+        <article class="timeline-item" data-category="youth">
+          <div class="timeline-top">
+            <span class="year-badge"><span data-lang-block="ne">२०७५</span><span data-lang-block="en">2075 B.S.</span></span>
+            <span class="role-tag"><span data-lang-block="ne">पार्टी एकता भूमिका</span><span data-lang-block="en">Party Unity Role</span></span>
+          </div>
+          <h3 data-lang-block="ne">नेकपा गठन र एकता वार्ता</h3>
+          <h3 data-lang-block="en">NCP Formation &amp; Unity Negotiation</h3>
+          <p data-lang-block="ne">
+            तत्कालीन नेकपा (एमाले) र नेकपा (माओवादी केन्द्र) बीच एकता हुँदा नेपाल कम्युनिस्ट पार्टी (नेकपा) को सदस्य तथा
+            <strong>'राष्ट्रिय युवा सङ्घ नेपालको एकता वार्ता कमिटी'</strong> को सदस्यका रूपमा महत्त्वपूर्ण भूमिका।
+          </p>
+          <p data-lang-block="en">
+            During the unification of CPN (UML) and CPN (Maoist Centre), served as a member of the Nepal
+            Communist Party (NCP) and played a key role on the <strong>National Youth Association Nepal Unity Negotiation Committee</strong>.
+          </p>
+        </article>
+
+        <article class="timeline-item" data-category="party">
+          <div class="timeline-top">
+            <span class="year-badge"><span data-lang-block="ne">२०७८ – २०८०</span><span data-lang-block="en">2078 – 2080 B.S.</span></span>
+            <span class="role-tag"><span data-lang-block="ne">एकीकृत समाजवादी र युवा कमान्ड</span><span data-lang-block="en">Unified Socialist &amp; Youth Command</span></span>
+          </div>
+          <h3 data-lang-block="ne">नेकपा विभाजन र एकीकृत समाजवादीमा नेतृत्व</h3>
+          <h3 data-lang-block="en">Leadership in CPN (Unified Socialist) &amp; National Youth Command</h3>
+          <ul class="sub-list" data-lang-block="ne">
+            <li><strong>२०७८:</strong> नेकपा विभाजन पश्चात् नेकपा (एकीकृत समाजवादी) को केन्द्रीय परिषद् सदस्य एवं युवा सङ्घ नेपालको केन्द्रीय उपाध्यक्ष तथा कार्यालय टिम सदस्य।</li>
+            <li><strong>२०७८:</strong> बागमती प्रदेश कमिटी सदस्य एवं काठमाडौँ निर्वाचन क्षेत्र नं. २ को इञ्चार्ज।</li>
+            <li><strong>२०८० जेठ २६:</strong> युवा सङ्घ नेपालको <strong>केन्द्रीय संयोजक (प्रमुख)</strong> को रूपमा देशैभरिका युवाहरूको कमान्ड।</li>
+            <li><strong>२०८०:</strong> नेकपा (एकीकृत समाजवादी) को महाधिवेशन प्रतिनिधि (काठमाडौँ निर्वाचन क्षेत्र नं. २ को भूगोलबाट सर्वसहमत निर्वाचित)।</li>
+            <li><strong>२०८०:</strong> नेकपा (एकीकृत समाजवादी) को २५–४५ उमेर समूहबाट पार्टी केन्द्रीय कमिटी सदस्य निर्वाचित, साथै काठमाडौँ जिल्ला कमिटी सहइन्चार्ज एवं निर्वाचन क्षेत्र नं. २ को इञ्चार्ज।</li>
+          </ul>
+          <ul class="sub-list" data-lang-block="en">
+            <li><strong>2078 B.S.:</strong> Central Council Member of CPN (Unified Socialist), and Central Vice-Chairperson &amp; Office Team Member of Youth Association Nepal.</li>
+            <li><strong>2078 B.S.:</strong> Bagmati Province Committee Member and In-charge of Kathmandu Constituency No. 2.</li>
+            <li><strong>Jestha 26, 2080 B.S.:</strong> Led youth nationwide as <strong>Central Coordinator (Chief)</strong> of Youth Association Nepal.</li>
+            <li><strong>2080 B.S.:</strong> General Convention Delegate of CPN (Unified Socialist), unanimously elected from Kathmandu Constituency No. 2.</li>
+            <li><strong>2080 B.S.:</strong> Elected Party Central Committee Member of CPN (Unified Socialist) under the 25–45 age group, alongside Co-in-charge of Kathmandu District Committee and In-charge of Constituency No. 2.</li>
+          </ul>
+        </article>
+
+        <article class="timeline-item" data-category="party">
+          <div class="timeline-top">
+            <span class="year-badge"><span data-lang-block="ne">२०८२ कात्तिक १९ – वर्तमान</span><span data-lang-block="en">Kartik 19, 2082 B.S. – Present</span></span>
+            <span class="role-tag"><span data-lang-block="ne">वर्तमान जिम्मेवारी</span><span data-lang-block="en">Current Responsibility</span></span>
+          </div>
+          <h3 data-lang-block="ne">पार्टी एकता र वर्तमान जिम्मेवारी (२०८२)</h3>
+          <h3 data-lang-block="en">Party Unification &amp; Current Leadership (2082 B.S.)</h3>
+          <p data-lang-block="ne">
+            २०८२ कात्तिक १९ गते पार्टी एकता पश्चात् बृहत् <strong>नेपाली कम्युनिस्ट पार्टी (नेकपा)</strong> को
+            केन्द्रीय समिति सदस्यको रूपमा सक्रिय नेतृत्व।
+          </p>
+          <p data-lang-block="en">
+            Serving as a Central Committee Member of the unified <strong>Nepali Communist Party (NCP)</strong> following
+            party unification on Kartik 19, 2082 B.S.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <!-- ४. संसदीय निर्वाचन इतिहास / 4. Parliamentary Election History -->
+    <section id="election">
+      <div class="section-head">
+        <div>
+          <span class="section-tag">
+            <span data-lang-block="ne">४. जनमत र प्रतिनिधित्व</span>
+            <span data-lang-block="en">4. Electoral Representation</span>
+          </span>
+          <h2 data-lang-block="ne">संसदीय निर्वाचन इतिहास (२०८२)</h2>
+          <h2 data-lang-block="en">Parliamentary Election History (2082 B.S.)</h2>
+        </div>
+      </div>
+
+      <div class="election-card">
+        <span class="election-badge">
+          <span data-lang-block="ne">२०८२ फागुन २१ &bull; काठमाडौँ निर्वाचन क्षेत्र नं. २</span>
+          <span data-lang-block="en">Falgun 21, 2082 B.S. &bull; Kathmandu Constituency No. 2</span>
+        </span>
+        <h3 data-lang-block="ne">प्रतिनिधि सभा सदस्य पदको आधिकारिक उम्मेदवार</h3>
+        <h3 data-lang-block="en">Official Candidate for Member of the House of Representatives</h3>
+        <p data-lang-block="ne">
+          २०८२ साल फागुन २१ गते सम्पन्न प्रतिनिधि सभा सदस्य निर्वाचनमा <strong>नेपाली कम्युनिस्ट पार्टी (नेकपा)</strong> को तर्फबाट
+          <strong>काठमाडौँ निर्वाचन क्षेत्र नं. २</strong> मा प्रतिनिधि सभा सदस्य पदको आधिकारिक उम्मेदवार।
+        </p>
+        <p data-lang-block="en">
+          Official candidate for Member of the House of Representatives from <strong>Kathmandu Constituency No. 2</strong>
+          representing the <strong>Nepali Communist Party (NCP)</strong> in the House of Representatives election held on
+          Falgun 21, 2082 B.S.
+        </p>
+      </div>
+    </section>
+
+    <!-- फोटो तथा निर्वाचन ग्यालरी / Photo & Election Gallery -->
+    <section id="gallery">
+      <div class="section-head">
+        <div>
+          <span class="section-tag">
+            <span data-lang-block="ne">तस्बिर सङ्ग्रह</span>
+            <span data-lang-block="en">Visual Archive</span>
+          </span>
+          <h2 data-lang-block="ne">फोटो तथा निर्वाचन ग्यालरी</h2>
+          <h2 data-lang-block="en">Photo &amp; Election Gallery</h2>
+          <p class="section-sub" style="margin-top:0.3rem;" data-lang-block="ne">
+            छानिएका उच्च गुणस्तरका पोर्ट्रेट तस्बिर तथा २०८२ निर्वाचनका सामग्रीहरू (क्लिक गरी ठूलो हेर्नुहोस्)।
+          </p>
+          <p class="section-sub" style="margin-top:0.3rem;" data-lang-block="en">
+            Curated high-resolution portraits and 2082 election campaign visuals (click any photo to enlarge).
+          </p>
+        </div>
+        <div class="filter-bar" role="tablist" aria-label="Gallery filter">
+          <button class="filter-btn g-filter active" data-gfilter="all">
+            <span data-lang-block="ne">सबै (१०)</span><span data-lang-block="en">All (10)</span>
+          </button>
+          <button class="filter-btn g-filter" data-gfilter="portrait">
+            <span data-lang-block="ne">व्यक्तिगत पोर्ट्रेट</span><span data-lang-block="en">Portraits</span>
+          </button>
+          <button class="filter-btn g-filter" data-gfilter="election">
+            <span data-lang-block="ne">निर्वाचन २०८२</span><span data-lang-block="en">Election 2082</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="gallery-grid" id="galleryGrid">
+        <article class="photo-card featured-wide" data-gcat="election" data-title-ne="जनसभा र चुनावी अभियान २०८२ — नितेश पौडेल" data-title-en="Public Rally &amp; Election Campaign 2082 — Nitesh Paudel">
+          <div class="photo-thumb">
+            <img style="object-position: center 48%;" src="./assets/rally-bg.jpg" alt="Nitesh Paudel Election Rally" />
+          </div>
+          <div class="photo-caption">
+            <strong data-lang-block="ne">चुनावी जनसभा तथा अभियान (२०८२)</strong>
+            <strong data-lang-block="en">Election Rally &amp; Campaign (2082)</strong>
+            <span data-lang-block="ne">तारा चिन्ह र जनसमर्थनका साथ चुनावी अभियान</span>
+            <span data-lang-block="en">Public Support &amp; Star Flag Campaign</span>
+          </div>
+        </article>
+
+        <article class="photo-card featured-wide" data-gcat="portrait" data-title-ne="अन्तर्राष्ट्रिय / प्रतिनिधिमण्डल सहभागिता — नितेश पौडेल" data-title-en="Delegation &amp; Event Participation — Nitesh Paudel">
+          <div class="photo-thumb">
+            <img src="./assets/delegation.jpg" alt="Nitesh Paudel Delegation Photo" />
+          </div>
+          <div class="photo-caption">
+            <strong data-lang-block="ne">प्रतिनिधिमण्डल तस्बिर (Featured)</strong>
+            <strong data-lang-block="en">Delegation Photo (Featured)</strong>
+            <span data-lang-block="ne">अन्तर्राष्ट्रिय / प्रतिनिधिमण्डल सहभागिता — मिलाइएको र स्पष्ट तस्बिर</span>
+            <span data-lang-block="en">Conference &amp; Team Appearance — Enhanced &amp; Framed</span>
+          </div>
+        </article>
+
+        <article class="photo-card" data-gcat="portrait" data-title-ne="नमस्ते पोज — स्टुडियो पोर्ट्रेट" data-title-en="Namaste Pose — Studio Portrait">
+          <div class="photo-thumb">
+            <img src="./assets/profile-namaste.jpg" alt="Nitesh Paudel Namaste Portrait" />
+          </div>
+          <div class="photo-caption">
+            <strong data-lang-block="ne">नमस्ते पोज पोर्ट्रेट</strong>
+            <strong data-lang-block="en">Namaste Studio Portrait</strong>
+            <span data-lang-block="ne">औपचारिक स्टुडियो तस्बिर</span>
+            <span data-lang-block="en">High-Res Studio Photo</span>
+          </div>
+        </article>
+
+        <article class="photo-card" data-gcat="election" data-title-ne="प्रतिनिधि सभा निर्वाचन २०८२ — काठमाडौँ क्षेत्र नं. २ पोस्टर" data-title-en="House of Representatives Election 2082 — Kathmandu-2 Poster">
+          <div class="photo-thumb">
+            <img src="./assets/election-poster.jpg" alt="Nitesh Paudel 2082 Election Poster" />
+          </div>
+          <div class="photo-caption">
+            <strong data-lang-block="ne">निर्वाचन २०८२ पोस्टर</strong>
+            <strong data-lang-block="en">Election 2082 Poster</strong>
+            <span data-lang-block="ne">काठमाडौँ क्षेत्र नं. २ (तारा चिन्ह)</span>
+            <span data-lang-block="en">Kathmandu-2 (Star Symbol)</span>
+          </div>
+        </article>
+
+        <article class="photo-card" data-gcat="portrait" data-title-ne="औपचारिक ब्लेजर पोर्ट्रेट" data-title-en="Formal Blazer Portrait">
+          <div class="photo-thumb">
+            <img src="./assets/blazer-portrait.jpg" alt="Nitesh Paudel Formal Blazer" />
+          </div>
+          <div class="photo-caption">
+            <strong data-lang-block="ne">औपचारिक पोर्ट्रेट</strong>
+            <strong data-lang-block="en">Formal Blazer Portrait</strong>
+            <span data-lang-block="ne">DSLR उच्च गुणस्तर</span>
+            <span data-lang-block="en">DSLR Portrait</span>
+          </div>
+        </article>
+
+        <article class="photo-card" data-gcat="portrait" data-title-ne="रातो तारा टोपीसहित पोर्ट्रेट" data-title-en="Portrait with Red Star Cap">
+          <div class="photo-thumb">
+            <img src="./assets/red-star-cap.jpg" alt="Nitesh Paudel Red Star Cap" />
+          </div>
+          <div class="photo-caption">
+            <strong data-lang-block="ne">रातो तारा टोपी पोर्ट्रेट</strong>
+            <strong data-lang-block="en">Red Star Cap Portrait</strong>
+            <span data-lang-block="ne">सङ्गठनात्मक तस्बिर</span>
+            <span data-lang-block="en">Organisational Portrait</span>
+          </div>
+        </article>
+
+        <article class="photo-card" data-gcat="portrait" data-title-ne="मुस्कानसहितको स्टुडियो पोर्ट्रेट" data-title-en="Smiling Studio Portrait">
+          <div class="photo-thumb">
+            <img src="./assets/studio-smile.jpg" alt="Nitesh Paudel Smiling Portrait" />
+          </div>
+          <div class="photo-caption">
+            <strong data-lang-block="ne">स्टुडियो क्लोजअप पोर्ट्रेट</strong>
+            <strong data-lang-block="en">Studio Close-up Portrait</strong>
+            <span data-lang-block="ne">उच्च गुणस्तर (2400×3600)</span>
+            <span data-lang-block="en">High-Res (2400×3600)</span>
+          </div>
+        </article>
+
+        <article class="photo-card" data-gcat="election" data-title-ne="काठमाडौँ क्षेत्र नं. २ — निर्वाचन आयोग उम्मेदवार विवरण (२०८२)" data-title-en="Kathmandu Constituency-2 — Election Commission Candidate Infographic (2082)">
+          <div class="photo-thumb">
+            <img style="object-fit:contain; background:#f8fafc;" src="./assets/ktm2-candidates.jpg" alt="KTM-2 Candidate List 2082" />
+          </div>
+          <div class="photo-caption">
+            <strong data-lang-block="ne">काठमाडौँ–२ उम्मेदवार नामावली</strong>
+            <strong data-lang-block="en">KTM-2 Candidate List (2082)</strong>
+            <span data-lang-block="ne">निर्वाचन आयोग इन्फोग्राफिक</span>
+            <span data-lang-block="en">Election Commission Data</span>
+          </div>
+        </article>
+
+        <article class="photo-card" data-gcat="portrait" data-title-ne="औपचारिक ज्याकेट पोर्ट्रेट" data-title-en="Jacket Studio Portrait">
+          <div class="photo-thumb">
+            <img src="./assets/jacket-portrait.jpg" alt="Nitesh Paudel Jacket Portrait" />
+          </div>
+          <div class="photo-caption">
+            <strong data-lang-block="ne">ज्याकेट स्टुडियो पोर्ट्रेट</strong>
+            <strong data-lang-block="en">Jacket Studio Portrait</strong>
+            <span data-lang-block="ne">उच्च गुणस्तर पोर्ट्रेट</span>
+            <span data-lang-block="en">Studio Portrait</span>
+          </div>
+        </article>
+
+        <article class="photo-card" data-gcat="election" data-title-ne="उम्मेदवार आधिकारिक हेडशट" data-title-en="Official Candidate Headshot">
+          <div class="photo-thumb">
+            <img src="./assets/official-headshot.jpg" alt="Nitesh Paudel Official Headshot" />
+          </div>
+          <div class="photo-caption">
+            <strong data-lang-block="ne">आधिकारिक उम्मेदवार हेडशट</strong>
+            <strong data-lang-block="en">Official Candidate Headshot</strong>
+            <span data-lang-block="ne">निर्वाचन तथा कागजात प्रयोजन</span>
+            <span data-lang-block="en">Official Portrait</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ५. मुख्य वैचारिक दृष्टिकोण तथा कार्यदिशा / 5. Vision & Ideology -->
+    <section id="vision">
+      <div class="section-head">
+        <div>
+          <span class="section-tag">
+            <span data-lang-block="ne">५. नीति र प्रतिबद्धता</span>
+            <span data-lang-block="en">5. Policy &amp; Commitment</span>
+          </span>
+          <h2 data-lang-block="ne">मुख्य वैचारिक दृष्टिकोण तथा कार्यदिशा</h2>
+          <h2 data-lang-block="en">Core Ideological Vision &amp; Policy Direction</h2>
+        </div>
+      </div>
+
+      <div class="grid-3">
+        <div class="card">
+          <div class="pillar-icon"><span data-lang-block="ne">०१</span><span data-lang-block="en">01</span></div>
+          <h3 data-lang-block="ne">राजनीतिमा पुस्तान्तरण</h3>
+          <h3 data-lang-block="en">Generational Transition in Politics</h3>
+          <p data-lang-block="ne">युवाहरूलाई देशको नीति निर्माण र नेतृत्व तहमा स्थापित गराउनुपर्छ भन्ने बलियो मान्यता।</p>
+          <p data-lang-block="en">Strong conviction that youth must be established at the heart of national policymaking and leadership.</p>
+        </div>
+        <div class="card">
+          <div class="pillar-icon"><span data-lang-block="ne">०२</span><span data-lang-block="en">02</span></div>
+          <h3 data-lang-block="ne">सुशासन र पारदर्शिता</h3>
+          <h3 data-lang-block="en">Good Governance &amp; Transparency</h3>
+          <p data-lang-block="ne">राज्यका प्रशासनिक र राजनीतिक संयन्त्रहरूलाई भ्रष्टाचारमुक्त र प्रविधिमैत्री बनाउने अभियान।</p>
+          <p data-lang-block="en">Dedicated campaign to make state administrative and political institutions corruption-free and technology-friendly.</p>
+        </div>
+        <div class="card">
+          <div class="pillar-icon"><span data-lang-block="ne">०३</span><span data-lang-block="en">03</span></div>
+          <h3 data-lang-block="ne">समाजवाद र सामाजिक न्याय</h3>
+          <h3 data-lang-block="en">Socialism &amp; Social Justice</h3>
+          <p data-lang-block="ne">शिक्षा, स्वास्थ्य र रोजगारलाई आम नागरिकको मौलिक अधिकारका रूपमा स्थापित गर्न राज्यले दायित्व लिनुपर्ने अडान।</p>
+          <p data-lang-block="en">Firm stance that the state must guarantee education, healthcare, and employment as fundamental rights of every citizen.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- सम्पर्क / Contact -->
+    <section id="contact">
+      <div class="section-head">
+        <div>
+          <span class="section-tag"><span data-lang-block="ne">सम्पर्क</span><span data-lang-block="en">Contact</span></span>
+          <h2 data-lang-block="ne">प्रत्यक्ष सम्पर्क र सुझाव</h2>
+          <h2 data-lang-block="en">Direct Contact &amp; Feedback</h2>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h3 data-lang-block="ne">नितेश पौडेलसँग सम्पर्क</h3>
+          <h3 data-lang-block="en">Connect with Nitesh Paudel</h3>
+          <p data-lang-block="ne">
+            राजनीतिक संवाद, सामुदायिक विकास, सङ्गठनात्मक सुझाव र जनगुनासोका लागि प्रत्यक्ष सम्पर्क गर्न सक्नुहुनेछ।
+          </p>
+          <p data-lang-block="en">
+            Reach out directly for political dialogue, community development, organisational suggestions, or public grievances.
+          </p>
+          <ul class="contact-list" data-lang-block="ne">
+            <li><strong>स्थायी ठेगाना:</strong> मनोरम मार्ग, फूलबारी टोल, कोटेश्वर, काठमाडौँ–३२</li>
+            <li><strong>मतदान केन्द्र:</strong> एस.ओ.एस (SOS) उत्तरी चौर, कोटेश्वर–३२</li>
+            <li><strong>मोबाइल नं.:</strong> <a href="tel:+9779851433993">९८५१४३३९९३ (+977-9851433993)</a></li>
+            <li><strong>WhatsApp:</strong> <a href="https://wa.me/9779851433993" target="_blank" rel="noopener noreferrer">सिधै मेसेज पठाउनुहोस् &rarr;</a></li>
+            <li><strong>ईमेल:</strong> <a href="mailto:nitesh.paudel@gmail.com">nitesh.paudel@gmail.com</a></li>
+            <li><strong>फेसबुक:</strong> <a href="https://www.facebook.com/profile.php?id=100063527738629" target="_blank" rel="noopener noreferrer">आधिकारिक फेसबुक प्रोफाइल &rarr;</a></li>
+          </ul>
+          <ul class="contact-list" data-lang-block="en">
+            <li><strong>Address:</strong> Manoram Marg, Fulbari Tole, Koteshwor, Kathmandu–32</li>
+            <li><strong>Polling Station:</strong> S.O.S (SOS) Northern Ground, Koteshwor–32</li>
+            <li><strong>Mobile:</strong> <a href="tel:+9779851433993">+977-9851433993</a></li>
+            <li><strong>WhatsApp:</strong> <a href="https://wa.me/9779851433993" target="_blank" rel="noopener noreferrer">Message on WhatsApp &rarr;</a></li>
+            <li><strong>Email:</strong> <a href="mailto:nitesh.paudel@gmail.com">nitesh.paudel@gmail.com</a></li>
+            <li><strong>Facebook:</strong> <a href="https://www.facebook.com/profile.php?id=100063527738629" target="_blank" rel="noopener noreferrer">Official Facebook Profile &rarr;</a></li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <form id="contactForm">
+            <div>
+              <label for="senderName">
+                <span data-lang-block="ne">तपाईँको नाम</span>
+                <span data-lang-block="en">Your Name</span>
+              </label>
+              <input id="senderName" type="text" placeholder="पूरा नाम लेख्नुहोस् / Full Name" required />
+            </div>
+            <div>
+              <label for="senderContact">
+                <span data-lang-block="ne">मोबाइल नं. वा ईमेल</span>
+                <span data-lang-block="en">Phone or Email</span>
+              </label>
+              <input id="senderContact" type="text" placeholder="मोबाइल वा ईमेल / Phone or Email" required />
+            </div>
+            <div>
+              <label for="senderMsg">
+                <span data-lang-block="ne">सन्देश / सुझाव</span>
+                <span data-lang-block="en">Message / Suggestion</span>
+              </label>
+              <textarea id="senderMsg" rows="4" placeholder="तपाईँको सन्देश लेख्नुहोस् / Write your message..." required></textarea>
+            </div>
+            <button type="submit" class="btn btn-accent">
+              <span data-lang-block="ne">सन्देश पठाउनुहोस्</span>
+              <span data-lang-block="en">Send Message</span>
+            </button>
+            <div class="form-status" id="formStatus"></div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>
+      &copy; <span id="yearNow"></span>
+      <span data-lang-block="ne"><strong>नितेश पौडेल</strong> &mdash; आधिकारिक व्यक्तिगत तथा राजनीतिक प्रोफाइल। <a href="#top">माथि जानुहोस् &uarr;</a></span>
+      <span data-lang-block="en"><strong>Nitesh Paudel</strong> &mdash; Official Personal &amp; Political Profile. <a href="#top">Back to Top &uarr;</a></span>
+    </p>
+  </footer>
+
+  <!-- Floating WhatsApp Button -->
+  <div class="floating-actions">
+    <a class="wa-float" href="https://wa.me/9779851433993" target="_blank" rel="noopener noreferrer">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38c1.45.79 3.08 1.21 4.79 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.81 14.07c-.24.68-1.41 1.3-1.95 1.38-.5.08-1.14.11-1.84-.11-.42-.14-.97-.32-1.67-.62-2.94-1.27-4.86-4.24-5.01-4.44-.15-.2-1.2-1.6-1.2-3.05 0-1.45.76-2.16 1.03-2.46.27-.3.59-.37.79-.37h.57c.18 0 .43-.07.67.51.24.59.84 2.04.91 2.19.07.15.12.32.02.52-.1.2-.15.32-.3.5-.15.17-.31.38-.44.51-.15.15-.3.31-.13.61.17.3.76 1.25 1.63 2.03 1.12 1 2.07 1.31 2.37 1.46.3.15.47.12.64-.07.17-.2.74-.86.94-1.16.2-.3.4-.25.67-.15.27.1 1.74.82 2.04.97.3.15.5.22.57.34.08.13.08.73-.16 1.41z"/></svg>
+      <span data-lang-block="ne">WhatsApp</span>
+      <span data-lang-block="en">WhatsApp</span>
+    </a>
+  </div>
+
+  <!-- Lightbox Modal -->
+  <div class="lightbox" id="lightbox" aria-hidden="true">
+    <div class="lightbox-inner">
+      <button type="button" class="lightbox-close" id="lightboxClose" aria-label="Close">&times;</button>
+      <img id="lightboxImg" src="" alt="" />
+      <div class="lightbox-title" id="lightboxTitle"></div>
+    </div>
+  </div>
+
+  <script>
+    // Language Switcher (Nepali / English)
+    const btnNe = document.getElementById('btnNe');
+    const btnEn = document.getElementById('btnEn');
+    const senderNameInput = document.getElementById('senderName');
+    const senderContactInput = document.getElementById('senderContact');
+    const senderMsgInput = document.getElementById('senderMsg');
+
+    function setLanguage(lang) {
+      const isNe = lang === 'ne';
+      document.body.classList.toggle('lang-ne', isNe);
+      document.body.classList.toggle('lang-en', !isNe);
+      document.documentElement.lang = isNe ? 'ne' : 'en';
+      btnNe.classList.toggle('active', isNe);
+      btnEn.classList.toggle('active', !isNe);
+      document.title = isNe
+        ? 'नितेश पौडेल (Nitesh Paudel) — व्यक्तिगत तथा राजनीतिक प्रोफाइल'
+        : 'Nitesh Paudel — Personal & Political Profile';
+
+      senderNameInput.placeholder = isNe ? 'पूरा नाम लेख्नुहोस्' : 'Enter your full name';
+      senderContactInput.placeholder = isNe ? 'सम्पर्क नम्बर वा ईमेल लेख्नुहोस्' : 'Enter your phone or email';
+      senderMsgInput.placeholder = isNe ? 'तपाईँको सन्देश वा सुझाव लेख्नुहोस्...' : 'Write your message or suggestion...';
+
+      try { localStorage.setItem('np_profile_lang', lang); } catch (_) {}
+    }
+
+    btnNe.addEventListener('click', () => setLanguage('ne'));
+    btnEn.addEventListener('click', () => setLanguage('en'));
+
+    try {
+      const saved = localStorage.getItem('np_profile_lang');
+      setLanguage(saved === 'en' ? 'en' : 'ne');
+    } catch (_) {
+      setLanguage('ne');
+    }
+
+    // Mobile menu toggle
+    const menuBtn = document.getElementById('menuBtn');
+    const navMenu = document.getElementById('navMenu');
+    menuBtn.addEventListener('click', () => navMenu.classList.toggle('open'));
+    navMenu.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => navMenu.classList.remove('open'));
+    });
+
+    // Political career timeline filter
+    const filterButtons = document.querySelectorAll('.filter-btn:not(.g-filter)');
+    const timelineItems = document.querySelectorAll('.timeline-item');
+    filterButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        filterButtons.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const filter = btn.dataset.filter;
+        timelineItems.forEach(item => {
+          item.style.display = (filter === 'all' || item.dataset.category === filter) ? 'block' : 'none';
+        });
+      });
+    });
+
+    // Gallery filter & lightbox
+    const gFilterButtons = document.querySelectorAll('.g-filter');
+    const photoCards = document.querySelectorAll('.photo-card');
+    gFilterButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        gFilterButtons.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const gf = btn.dataset.gfilter;
+        photoCards.forEach(card => {
+          card.style.display = (gf === 'all' || card.dataset.gcat === gf) ? 'block' : 'none';
+        });
+      });
+    });
+
+    const lightbox = document.getElementById('lightbox');
+    const lightboxImg = document.getElementById('lightboxImg');
+    const lightboxTitle = document.getElementById('lightboxTitle');
+    const lightboxClose = document.getElementById('lightboxClose');
+    photoCards.forEach(card => {
+      card.addEventListener('click', () => {
+        const img = card.querySelector('img');
+        const isNe = document.body.classList.contains('lang-ne');
+        lightboxImg.src = img.src;
+        lightboxImg.alt = img.alt;
+        lightboxTitle.textContent = isNe ? card.dataset.titleNe : card.dataset.titleEn;
+        lightbox.classList.add('open');
+      });
+    });
+    lightboxClose.addEventListener('click', () => lightbox.classList.remove('open'));
+    lightbox.addEventListener('click', (e) => {
+      if (e.target === lightbox) lightbox.classList.remove('open');
+    });
+
+    // Contact form mailto / feedback
+    const contactForm = document.getElementById('contactForm');
+    const formStatus = document.getElementById('formStatus');
+    contactForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = senderNameInput.value.trim();
+      const contact = senderContactInput.value.trim();
+      const msg = senderMsgInput.value.trim();
+      const isNe = document.body.classList.contains('lang-ne');
+      formStatus.textContent = isNe
+        ? `धन्यवाद ${name} जी! तपाईँको सन्देश ईमेल एपमार्फत पठाउन तयार छ।`
+        : `Thank you, ${name}! Your message is ready in your email app.`;
+      formStatus.style.display = 'block';
+      const subject = encodeURIComponent(`Website Message from ${name}`);
+      const body = encodeURIComponent(`Name: ${name}\nContact: ${contact}\n\nMessage:\n${msg}`);
+      window.location.href = `mailto:nitesh.paudel@gmail.com?subject=${subject}&body=${body}`;
+      contactForm.reset();
+    });
+
+    // Footer year
+    document.getElementById('yearNow').textContent = new Date().getFullYear();
+
+    // Print / Save PDF Bio-Data
+    document.getElementById('printPdfBtn').addEventListener('click', () => window.print());
+
+    // Download vCard (.vcf) contact
+    document.getElementById('saveVcfBtn').addEventListener('click', () => {
+      const vcf = [
+        'BEGIN:VCARD',
+        'VERSION:3.0',
+        'N:Paudel;Nitesh;;;',
+        'FN:Nitesh Paudel',
+        'ORG:Nepali Communist Party (NCP)',
+        'TITLE:Central Committee Member',
+        'TEL;TYPE=CELL:+9779851433993',
+        'EMAIL:nitesh.paudel@gmail.com',
+        'ADR;TYPE=HOME:;;Manoram Marg, Fulbari Tole, Koteshwor, Ward 32;Kathmandu;;;Nepal',
+        'URL:https://www.facebook.com/profile.php?id=100063527738629',
+        'END:VCARD'
+      ].join('\r\n');
+      const blob = new Blob([vcf], { type: 'text/vcard;charset=utf-8' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'Nitesh_Paudel.vcf';
+      a.click();
+      URL.revokeObjectURL(a.href);
+    });
+  </script>
+</body>
+</html>
