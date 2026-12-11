@@ -1623,10 +1623,16 @@
               </label>
               <textarea id="senderMsg" rows="4" placeholder="तपाईँको सन्देश लेख्नुहोस् / Write your message..." required></textarea>
             </div>
-            <button type="submit" class="btn btn-accent">
-              <span data-lang-block="ne">सन्देश पठाउनुहोस्</span>
-              <span data-lang-block="en">Send Message</span>
-            </button>
+            <div class="btn-row">
+              <button type="submit" class="btn btn-accent" style="background:#16a34a; box-shadow:0 8px 20px rgba(22,163,74,0.3);">
+                <span data-lang-block="ne">WhatsApp मा पठाउनुहोस्</span>
+                <span data-lang-block="en">Send via WhatsApp</span>
+              </button>
+              <button type="button" id="sendEmailBtn" class="btn btn-accent">
+                <span data-lang-block="ne">ईमेलबाट पठाउनुहोस्</span>
+                <span data-lang-block="en">Send via Email</span>
+              </button>
+            </div>
             <div class="form-status" id="formStatus"></div>
           </form>
         </div>
@@ -1775,21 +1781,63 @@
       if (e.target === lightbox) lightbox.classList.remove('open');
     });
 
-    // Contact form mailto / feedback
+    // Contact form: WhatsApp (default) & Email delivery
+    // Optional: paste a Web3Forms access_key below to also receive submissions silently via email API
+    const WEB3FORMS_ACCESS_KEY = '';
     const contactForm = document.getElementById('contactForm');
     const formStatus = document.getElementById('formStatus');
-    contactForm.addEventListener('submit', (e) => {
+    const sendEmailBtn = document.getElementById('sendEmailBtn');
+
+    function getFormValues() {
+      return {
+        name: senderNameInput.value.trim(),
+        contact: senderContactInput.value.trim(),
+        msg: senderMsgInput.value.trim()
+      };
+    }
+
+    async function sendOptionalWeb3Forms(vals) {
+      if (!WEB3FORMS_ACCESS_KEY) return;
+      try {
+        await fetch('https://api.web3forms.com/submit', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            access_key: WEB3FORMS_ACCESS_KEY,
+            subject: `Website Feedback from ${vals.name}`,
+            name: vals.name,
+            contact: vals.contact,
+            message: vals.msg
+          })
+        });
+      } catch (_) {}
+    }
+
+    contactForm.addEventListener('submit', async (e) => {
       e.preventDefault();
-      const name = senderNameInput.value.trim();
-      const contact = senderContactInput.value.trim();
-      const msg = senderMsgInput.value.trim();
+      const vals = getFormValues();
       const isNe = document.body.classList.contains('lang-ne');
+      await sendOptionalWeb3Forms(vals);
+      const waText = encodeURIComponent(`Namaste Nitesh ji,\nName: ${vals.name}\nContact: ${vals.contact}\nMessage:\n${vals.msg}`);
       formStatus.textContent = isNe
-        ? `धन्यवाद ${name} जी! तपाईँको सन्देश ईमेल एपमार्फत पठाउन तयार छ।`
-        : `Thank you, ${name}! Your message is ready in your email app.`;
+        ? `धन्यवाद ${vals.name} जी! WhatsApp खुल्दैछ — त्यहाँ Send थिच्नुहोस्।`
+        : `Thank you, ${vals.name}! Opening WhatsApp to send your message.`;
       formStatus.style.display = 'block';
-      const subject = encodeURIComponent(`Website Message from ${name}`);
-      const body = encodeURIComponent(`Name: ${name}\nContact: ${contact}\n\nMessage:\n${msg}`);
+      window.open(`https://wa.me/9779851433993?text=${waText}`, '_blank', 'noopener');
+      contactForm.reset();
+    });
+
+    sendEmailBtn.addEventListener('click', async () => {
+      if (!contactForm.reportValidity()) return;
+      const vals = getFormValues();
+      const isNe = document.body.classList.contains('lang-ne');
+      await sendOptionalWeb3Forms(vals);
+      formStatus.textContent = isNe
+        ? `धन्यवाद ${vals.name} जी! तपाईँको सन्देश ईमेल एपमार्फत पठाउन तयार छ।`
+        : `Thank you, ${vals.name}! Your message is ready in your email app.`;
+      formStatus.style.display = 'block';
+      const subject = encodeURIComponent(`Website Message from ${vals.name}`);
+      const body = encodeURIComponent(`Name: ${vals.name}\nContact: ${vals.contact}\n\nMessage:\n${vals.msg}`);
       window.location.href = `mailto:nitesh.paudel@gmail.com?subject=${subject}&body=${body}`;
       contactForm.reset();
     });
