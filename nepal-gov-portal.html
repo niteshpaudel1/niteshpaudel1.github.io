@@ -758,6 +758,49 @@
       color: #065f46;
       display: none;
     }
+    .emergency-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.55rem;
+      margin-bottom: 1rem;
+    }
+    .hotline-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.48rem 0.85rem;
+      border-radius: 999px;
+      background: #fef2f2;
+      border: 1px solid #fecaca;
+      color: #991b1b;
+      font-size: 0.82rem;
+      font-weight: 800;
+      text-decoration: none;
+      transition: transform 0.14s ease, background 0.14s ease;
+    }
+    .hotline-pill:hover {
+      background: #fee2e2;
+      transform: translateY(-1px);
+    }
+    .contact-detail-list {
+      list-style: none;
+      padding: 0;
+      margin: 0.25rem 0;
+      display: flex;
+      flex-direction: column;
+      gap: 0.36rem;
+      font-size: 0.86rem;
+      color: var(--text);
+    }
+    .contact-detail-list a {
+      color: var(--primary-light);
+      font-weight: 700;
+      text-decoration: none;
+    }
+    .contact-detail-list a:hover {
+      color: var(--crimson);
+      text-decoration: underline;
+    }
     @media (max-width: 1080px) {
       .summary-digest-grid {
         grid-template-columns: repeat(2, 1fr);
@@ -786,7 +829,7 @@
           <a href="#provinces"><span data-lang-block="ne">७ प्रदेश र संघ</span><span data-lang-block="en">7 Provinces &amp; Gov</span></a>
           <a href="#local-levels"><span data-lang-block="ne">७५३ नगरपालिका</span><span data-lang-block="en">753 Local Levels</span></a>
           <a href="#ward-hub"><span data-lang-block="ne">वडा अपडेट्स</span><span data-lang-block="en">Ward Hub</span></a>
-          <a href="#security-authorities"><span data-lang-block="ne">सुरक्षा / धितोपत्र</span><span data-lang-block="en">Security / SEBON</span></a>
+          <a href="#security-authorities"><span data-lang-block="ne">सुरक्षा सम्पर्क</span><span data-lang-block="en">Security Contacts</span></a>
         </nav>
         <a href="./index.html" class="back-pill">
           <span data-lang-block="ne">&larr; नितेश पौडेल साइट</span>
@@ -1071,20 +1114,25 @@
       <div class="card" id="wardDetailCard"></div>
     </section>
 
-    <!-- 6. Nepal (Priority) & Global Securities / Security Authorities -->
+    <!-- 6. Nepal (Priority) Security Contacts & Global Authorities -->
     <section id="security-authorities">
       <div class="section-head">
         <div>
-          <span class="section-tag"><span data-lang-block="ne">६. नेपाल (प्रथम प्राथमिकता) र विश्वका सुरक्षा तथा धितोपत्र निकाय</span><span data-lang-block="en">6. Nepal (Top Priority) &amp; Global Security / Securities Authorities</span></span>
-          <h2 data-lang-block="ne">नेपाल र विश्वभरका देशहरूका सुरक्षा तथा धितोपत्र प्राधिकरणहरू</h2>
-          <h2 data-lang-block="en">Security &amp; Securities Authorities (Nepal Priority + Global Directory)</h2>
+          <span class="section-tag"><span data-lang-block="ne">६. नेपाल सुरक्षा, आपत्कालीन हेल्पलाइन र आधिकारिक सम्पर्क</span><span data-lang-block="en">6. Nepal Security, Emergency Helplines &amp; Official Contacts</span></span>
+          <h2 data-lang-block="ne">नेपाल प्रहरी, नेपाली सेना, सशस्त्र प्रहरी, साइबर ब्युरो र सुरक्षा सम्पर्क निर्देशिका</h2>
+          <h2 data-lang-block="en">Nepal Police, Nepal Army, APF, Cyber Bureau &amp; Official Security Contacts</h2>
         </div>
+        <p class="section-sub" data-lang-block="ne">आकस्मिक हेल्पलाइन, फोन नम्बर, टोल-फ्री, ईमेल र ठेगाना — सिधै कल, कपी वा सेयर गर्नुहोस्।</p>
+        <p class="section-sub" data-lang-block="en">Verified emergency hotlines, phone numbers, toll-free numbers, emails, and addresses — tap to call, copy, or share.</p>
       </div>
 
-      <div class="toolbar" style="margin-bottom:1rem;">
+      <div class="emergency-strip" id="emergencyHotlinesBar"></div>
+
+      <div class="toolbar" style="margin-bottom:1rem; justify-content:space-between; gap:0.75rem;">
         <div class="filter-bar" id="securityFilterBar"></div>
+        <input type="search" id="securityContactSearch" placeholder="निकाय, नम्बर वा ईमेल खोज्नुहोस् (Police, Army, 100...)" style="width:270px;" />
       </div>
-      <div class="grid-3" id="securityNewsGrid" style="margin-bottom:1.25rem;"></div>
+      <div class="grid-3" id="securityContactsGrid" style="margin-bottom:1.25rem;"></div>
 
       <div class="grid-2">
         <div class="card" style="border-left: 5px solid var(--crimson);">
@@ -1568,7 +1616,7 @@
       ecnItems.forEach(item => ecnGrid.appendChild(buildNoticeCard(item)));
 
       renderPoliticalParties();
-      renderSecuritySection();
+      renderSecurityContactsSection();
 
       const statusEl = document.getElementById('noticeSyncStatus');
       statusEl.textContent = isNe()
@@ -1702,17 +1750,191 @@
       }
     }
 
-    function renderSecuritySection() {
+    const SECURITY_HOTLINES = [
+      { code: '100', ne: 'प्रहरी कन्ट्रोल', en: 'Nepal Police' },
+      { code: '101', ne: 'दमकल', en: 'Fire Brigade' },
+      { code: '102', ne: 'एम्बुलेन्स', en: 'Ambulance' },
+      { code: '103', ne: 'ट्राफिक प्रहरी', en: 'Traffic Police' },
+      { code: '107', ne: 'अख्तियार (CIAA)', en: 'CIAA Hotline' },
+      { code: '1111', ne: 'हेल्लो सरकार', en: 'Hello Sarkar' },
+      { code: '1112', ne: 'गृह मन्त्रालय', en: 'MoHA Control' },
+      { code: '1113', ne: 'प्रहरी गुनासो', en: 'Police Grievance' },
+      { code: '1114', ne: 'सशस्त्र प्रहरी (APF)', en: 'APF Toll-Free' },
+      { code: '1144', ne: 'पर्यटक प्रहरी', en: 'Tourist Police' },
+      { code: '1145', ne: 'महिला हेल्पलाइन', en: 'Women Helpline' },
+      { code: '1098', ne: 'बाल हेल्पलाइन', en: 'Child Helpline' }
+    ];
+
+    const SECURITY_CONTACTS = [
+      {
+        group: 'police',
+        badgeNe: 'नेपाल प्रहरी',
+        badgeEn: 'Nepal Police',
+        nameNe: 'नेपाल प्रहरी प्रधान कार्यालय (Nepal Police HQ)',
+        nameEn: 'Nepal Police Headquarters',
+        hotline: '100 (Emergency) / 16600141516 (Toll-Free) / 1113 (Complaints)',
+        phones: ['100', '16600141516', '1113', '01-5719821', '9851293000'],
+        emails: ['ujurichhanbin@nepalpolice.gov.np', 'nepal.policecc@gmail.com'],
+        addressNe: 'नक्साल, काठमाडौँ',
+        addressEn: 'Naxal, Kathmandu',
+        url: 'https://www.nepalpolice.gov.np'
+      },
+      {
+        group: 'police',
+        badgeNe: 'साइबर ब्युरो',
+        badgeEn: 'Cyber Bureau',
+        nameNe: 'नेपाल प्रहरी साइबर ब्युरो (Cyber Bureau)',
+        nameEn: 'Nepal Police Cyber Bureau',
+        hotline: '+977-1-5319044 (24/7 Duty Officer) / +977-9851286770',
+        phones: ['+977-1-5319044', '+977-9851286770', '100'],
+        emails: ['cyberbureau@nepalpolice.gov.np'],
+        addressNe: 'भोटाहिटी, काठमाडौँ',
+        addressEn: 'Bhotahity, Kathmandu',
+        url: 'https://cyberbureau.nepalpolice.gov.np/'
+      },
+      {
+        group: 'police',
+        badgeNe: 'ट्राफिक प्रहरी',
+        badgeEn: 'Traffic Police',
+        nameNe: 'काठमाडौँ उपत्यका ट्राफिक प्रहरी कार्यालय',
+        nameEn: 'Kathmandu Valley Traffic Police Office',
+        hotline: '103 (Traffic Control Hotline)',
+        phones: ['103', '+977-1-5319641', '+977-1-4219641'],
+        emails: ['vtpo@nepalpolice.gov.np'],
+        addressNe: 'बग्गीखाना / रामशाहपथ, काठमाडौँ',
+        addressEn: 'Ramshahpath, Kathmandu',
+        url: 'https://traffic.nepalpolice.gov.np'
+      },
+      {
+        group: 'army',
+        badgeNe: 'नेपाली सेना',
+        badgeEn: 'Nepal Army',
+        nameNe: 'नेपाली सेना जङ्गी अड्डा (Nepal Army HQ)',
+        nameEn: 'Nepal Army Headquarters (Jangi Adda)',
+        hotline: '+977-1-5979000 / +977-1-5979568 (PR Directorate)',
+        phones: ['+977-1-5979000', '+977-1-4269624', '+977-1-5979568'],
+        emails: ['dte-dpr@nepalarmy.mil.np', 'dpr@nepalarmy.mil.np'],
+        addressNe: 'भद्रकाली, काठमाडौँ',
+        addressEn: 'Bhadrakali, Kathmandu',
+        url: 'https://www.nepalarmy.mil.np/'
+      },
+      {
+        group: 'apf',
+        badgeNe: 'सशस्त्र प्रहरी (APF)',
+        badgeEn: 'APF Nepal',
+        nameNe: 'सशस्त्र प्रहरी बल नेपाल (APF Headquarters)',
+        nameEn: 'Armed Police Force (APF) Nepal HQ',
+        hotline: '1114 (Toll-Free) / 9851260730 (Border Security)',
+        phones: ['1114', '+977-1-5249524', '01-5249211', '9851260730'],
+        emails: ['info@apf.gov.np'],
+        addressNe: 'हलचोक, स्वयम्भू, काठमाडौँ',
+        addressEn: 'Halchowk, Swoyambhu, Kathmandu',
+        url: 'https://www.apf.gov.np'
+      },
+      {
+        group: 'moha',
+        badgeNe: 'गृह मन्त्रालय',
+        badgeEn: 'MoHA Nepal',
+        nameNe: 'गृह मन्त्रालय (Ministry of Home Affairs)',
+        nameEn: 'Ministry of Home Affairs (MoHA)',
+        hotline: '1112 (Toll-Free Control Room)',
+        phones: ['1112', '+977-1-4211208', '+977-1-4211214'],
+        emails: ['control@moha.gov.np', 'gunaso@moha.gov.np'],
+        addressNe: 'सिंहदरबार, काठमाडौँ',
+        addressEn: 'Singhadurbar, Kathmandu',
+        url: 'https://moha.gov.np'
+      },
+      {
+        group: 'moha',
+        badgeNe: 'अख्तियार (CIAA)',
+        badgeEn: 'CIAA Nepal',
+        nameNe: 'अख्तियार दुरुपयोग अनुसन्धान आयोग (CIAA)',
+        nameEn: 'Commission for Investigation of Abuse of Authority (CIAA)',
+        hotline: '107 (Hotline) / 1660-01-22233 (Toll-Free)',
+        phones: ['107', '1660-01-22233', '+977-1-5262151', '+977-1-5262119'],
+        emails: ['ujuri@ciaa.gov.np', 'info@ciaa.gov.np'],
+        addressNe: 'टङ्गाल, काठमाडौँ',
+        addressEn: 'Tangal, Kathmandu',
+        url: 'https://ciaa.gov.np'
+      },
+      {
+        group: 'cyber',
+        badgeNe: 'NCSC नेपाल',
+        badgeEn: 'NCSC Nepal',
+        nameNe: 'राष्ट्रिय साइबर सुरक्षा केन्द्र (NCSC Nepal)',
+        nameEn: 'National Cyber Security Center (NCSC Nepal)',
+        hotline: '+977-1-5705842 / +977-1-5705282',
+        phones: ['+977-1-5705842', '+977-1-5705282', '+977-1-4211130'],
+        emails: ['info@ncsc.gov.np'],
+        addressNe: 'सिंहदरबार, काठमाडौँ',
+        addressEn: 'Singhadurbar, Kathmandu',
+        url: 'https://www.ncsc.gov.np'
+      },
+      {
+        group: 'moha',
+        badgeNe: 'हेल्लो सरकार',
+        badgeEn: 'Hello Sarkar',
+        nameNe: 'हेल्लो सरकार — प्रधानमन्त्री कार्यालय (OPMCM)',
+        nameEn: 'Hello Sarkar — OPMCM Citizen Grievance Desk',
+        hotline: '1111 (Toll-Free) / +977-9851145045 (WhatsApp/Viber)',
+        phones: ['1111', '+977-9851145045', '+977-1-5970087'],
+        emails: ['1111@nepal.gov.np'],
+        addressNe: 'सिंहदरबार, काठमाडौँ',
+        addressEn: 'Singhadurbar, Kathmandu',
+        url: 'https://gunaso.opmcm.gov.np'
+      },
+      {
+        group: 'cyber',
+        badgeNe: 'SEBON नेपाल',
+        badgeEn: 'SEBON Nepal',
+        nameNe: 'नेपाल धितोपत्र बोर्ड (SEBON)',
+        nameEn: 'Securities Board of Nepal (SEBON)',
+        hotline: '1660-01-44433 (Toll-Free) / +977-1-5254076 (Grievance)',
+        phones: ['1660-01-44433', '+977-1-5254076', '+977-1-5254057'],
+        emails: ['support@sebon.gov.np', 'gunaso@sebon.gov.np'],
+        addressNe: 'खुमलटार, ललितपुर',
+        addressEn: 'Khumaltar, Lalitpur',
+        url: 'https://www.sebon.gov.np'
+      },
+      {
+        group: 'helpline',
+        badgeNe: 'आकस्मिक सेवा',
+        badgeEn: 'Emergency Helplines',
+        nameNe: 'पर्यटक प्रहरी, महिला, बालबालिका, दमकल र एम्बुलेन्स',
+        nameEn: 'Tourist Police, Women, Child, Fire & Ambulance Helplines',
+        hotline: '1144 (Tourist) | 1145 (Women) | 1098 (Child) | 101 (Fire) | 102 (Ambulance)',
+        phones: ['1144', '1145', '1098', '101', '102'],
+        emails: [],
+        addressNe: 'देशभर २४ घण्टे सेवा (नेपाल)',
+        addressEn: '24/7 Nationwide Service (Nepal)',
+        url: 'https://www.nepalpolice.gov.np'
+      }
+    ];
+
+    function renderSecurityContactsSection() {
+      const hotBar = document.getElementById('emergencyHotlinesBar');
       const bar = document.getElementById('securityFilterBar');
-      const grid = document.getElementById('securityNewsGrid');
-      if (!bar || !grid) return;
+      const grid = document.getElementById('securityContactsGrid');
+      const searchEl = document.getElementById('securityContactSearch');
+      if (!bar || !grid || !hotBar) return;
+
+      hotBar.replaceChildren();
+      SECURITY_HOTLINES.forEach(h => {
+        const a = document.createElement('a');
+        a.className = 'hotline-pill';
+        a.href = `tel:${h.code}`;
+        a.textContent = `📞 ${h.code} • ${isNe() ? h.ne : h.en}`;
+        hotBar.appendChild(a);
+      });
 
       const secTabs = [
-        { key: 'all', ne: 'सबै सुरक्षा समाचार (All Security)', en: 'All Security News' },
-        { key: 'police', ne: 'नेपाल प्रहरी / ट्राफिक / साइबर', en: 'Nepal Police / Traffic / Cyber', rx: /नेपाल प्रहरी|ट्राफिक|साइबर ब्युरो|प्रहरी|पक्राउ|police|cyber|traffic/i },
-        { key: 'army', ne: 'नेपाली सेना (Nepal Army)', en: 'Nepal Army', rx: /नेपाली सेना|रक्षा मन्त्रालय|सैनिक|army|defence/i },
-        { key: 'apf', ne: 'सशस्त्र प्रहरी बल (APF)', en: 'Armed Police Force (APF)', rx: /सशस्त्र प्रहरी|\bapf\b|सीमा सुरक्षा/i },
-        { key: 'moha', ne: 'गृह / अख्तियार / NCSC / SEBON', en: 'MoHA / CIAA / NCSC / SEBON', rx: /गृह मन्त्रालय|अख्तियार|साइबर सुरक्षा|राष्ट्रिय सुरक्षा|सेबोन|सीडीओ|moha|ciaa|ncsc|sebon/i }
+        { key: 'all', ne: 'सबै सुरक्षा सम्पर्क (All)', en: 'All Contacts' },
+        { key: 'police', ne: 'नेपाल प्रहरी / ट्राफिक / साइबर', en: 'Police / Traffic / Cyber' },
+        { key: 'army', ne: 'नेपाली सेना (Nepal Army)', en: 'Nepal Army' },
+        { key: 'apf', ne: 'सशस्त्र प्रहरी (APF)', en: 'APF Nepal' },
+        { key: 'moha', ne: 'गृह / अख्तियार / हेल्लो सरकार', en: 'MoHA / CIAA / Hello Sarkar' },
+        { key: 'cyber', ne: 'NCSC / SEBON', en: 'NCSC / SEBON' },
+        { key: 'helpline', ne: 'आकस्मिक हेल्पलाइन', en: 'Emergency Helplines' }
       ];
 
       bar.replaceChildren();
@@ -1721,32 +1943,129 @@
         b.type = 'button';
         b.className = 'filter-btn' + (activeSecurityKey === t.key ? ' active' : '');
         b.textContent = isNe() ? t.ne : t.en;
-        b.addEventListener('click', () => { activeSecurityKey = t.key; renderSecuritySection(); });
+        b.addEventListener('click', () => { activeSecurityKey = t.key; renderSecurityContactsSection(); });
         bar.appendChild(b);
       });
 
-      const secItems = allNotices.filter(it => {
-        const isSec = it.cat === 'security' || it.act_code === 'security';
-        if (!isSec) return false;
-        if (activeSecurityKey === 'all') return true;
-        const tab = secTabs.find(x => x.key === activeSecurityKey);
-        if (!tab || !tab.rx) return true;
-        const txt = `${it.title || ''} ${it.source_ne || ''} ${it.source_en || ''} ${it.full_detail || ''} ${it.detail || ''}`;
-        return tab.rx.test(txt);
+      const q = (searchEl ? searchEl.value : '').trim().toLowerCase();
+      const matched = SECURITY_CONTACTS.filter(c => {
+        if (activeSecurityKey !== 'all' && c.group !== activeSecurityKey) return false;
+        if (!q) return true;
+        const hay = `${c.nameNe} ${c.nameEn} ${c.badgeNe} ${c.badgeEn} ${c.hotline} ${c.phones.join(' ')} ${c.emails.join(' ')} ${c.addressNe} ${c.addressEn}`.toLowerCase();
+        return hay.includes(q);
       });
 
       grid.replaceChildren();
-      secItems.slice(0, 18).forEach(item => grid.appendChild(buildNoticeCard(item)));
-      if (!secItems.length) {
+      if (!matched.length) {
         const empty = document.createElement('div');
         empty.className = 'card';
         const p = document.createElement('p');
-        p.textContent = isNe()
-          ? 'यस सुरक्षा निकायको ताजा अपडेट सिङ्क हुँदैछ — माथिको "अहिले लाइभ अपडेट" थिच्नुहोस् वा तलका आधिकारिक वेबसाइट हेर्नुहोस्।'
-          : 'No items matched this security agency yet — click Refresh Live above or check the official links below.';
+        p.textContent = isNe() ? 'खोजिएको सुरक्षा सम्पर्क फेला परेन।' : 'No matching security contact found.';
         empty.appendChild(p);
         grid.appendChild(empty);
+        return;
       }
+
+      matched.forEach(c => {
+        const card = document.createElement('article');
+        card.className = 'card';
+        card.style.borderLeft = '4px solid var(--crimson)';
+
+        const top = document.createElement('div');
+        top.className = 'card-top';
+        const b = document.createElement('span');
+        b.className = 'badge security';
+        b.textContent = isNe() ? c.badgeNe : c.badgeEn;
+        const loc = document.createElement('span');
+        loc.className = 'date-txt';
+        loc.textContent = isNe() ? c.addressNe : c.addressEn;
+        top.appendChild(b);
+        top.appendChild(loc);
+
+        const h3 = document.createElement('h3');
+        h3.textContent = isNe() ? c.nameNe : c.nameEn;
+
+        const ul = document.createElement('ul');
+        ul.className = 'contact-detail-list';
+
+        const liHot = document.createElement('li');
+        const hotLbl = document.createElement('strong');
+        hotLbl.textContent = isNe() ? 'हेल्पलाइन / मुख्य नम्बर: ' : 'Hotline / Main: ';
+        liHot.appendChild(hotLbl);
+        liHot.appendChild(document.createTextNode(c.hotline));
+        ul.appendChild(liHot);
+
+        const liPh = document.createElement('li');
+        const phLbl = document.createElement('strong');
+        phLbl.textContent = isNe() ? 'फोन (कल गर्न क्लिक): ' : 'Call: ';
+        liPh.appendChild(phLbl);
+        c.phones.forEach((ph, idx) => {
+          if (idx > 0) liPh.appendChild(document.createTextNode(' • '));
+          const pa = document.createElement('a');
+          pa.href = `tel:${ph.replace(/[^+\d]/g, '')}`;
+          pa.textContent = ph;
+          liPh.appendChild(pa);
+        });
+        ul.appendChild(liPh);
+
+        if (c.emails.length) {
+          const liEm = document.createElement('li');
+          const emLbl = document.createElement('strong');
+          emLbl.textContent = isNe() ? 'ईमेल: ' : 'Email: ';
+          liEm.appendChild(emLbl);
+          c.emails.forEach((em, idx) => {
+            if (idx > 0) liEm.appendChild(document.createTextNode(' • '));
+            const ea = document.createElement('a');
+            ea.href = `mailto:${em}`;
+            ea.textContent = em;
+            liEm.appendChild(ea);
+          });
+          ul.appendChild(liEm);
+        }
+
+        const wrap = document.createElement('div');
+        wrap.appendChild(top);
+        wrap.appendChild(h3);
+        wrap.appendChild(ul);
+
+        const contactCopyTxt = `${isNe() ? c.nameNe : c.nameEn}\nHotline: ${c.hotline}\nPhones: ${c.phones.join(', ')}${c.emails.length ? '\nEmail: ' + c.emails.join(', ') : ''}\nAddress: ${isNe() ? c.addressNe : c.addressEn}\nWebsite: ${c.url}`;
+
+        const foot = document.createElement('div');
+        foot.className = 'card-foot';
+
+        const callBtn = document.createElement('a');
+        callBtn.className = 'summary-btn primary';
+        callBtn.href = `tel:${c.phones[0].replace(/[^+\d]/g, '')}`;
+        callBtn.textContent = `📞 ${c.phones[0]}`;
+
+        const cpBtn = document.createElement('button');
+        cpBtn.type = 'button';
+        cpBtn.className = 'summary-btn';
+        cpBtn.textContent = isNe() ? '📋 कपी' : '📋 Copy';
+        cpBtn.addEventListener('click', () => copyTextWithFeedback(cpBtn, contactCopyTxt));
+
+        const waBtn = document.createElement('button');
+        waBtn.type = 'button';
+        waBtn.className = 'summary-btn wa';
+        waBtn.textContent = '💬 WA';
+        waBtn.addEventListener('click', () => openWaShare(contactCopyTxt));
+
+        const webA = document.createElement('a');
+        webA.className = 'date-txt';
+        webA.href = safeUrl(c.url);
+        webA.target = '_blank';
+        webA.rel = 'noopener noreferrer';
+        webA.textContent = isNe() ? 'वेबसाइट ↗' : 'Site ↗';
+
+        foot.appendChild(callBtn);
+        foot.appendChild(cpBtn);
+        foot.appendChild(waBtn);
+        foot.appendChild(webA);
+
+        card.appendChild(wrap);
+        card.appendChild(foot);
+        grid.appendChild(card);
+      });
     }
 
     function buildNoticeCard(item) {
@@ -2560,6 +2879,7 @@
       const baseSite = safeUrl(m.website).replace(/\/$/, '');
       [
         { labelNe: 'आधिकारिक वेबसाइट खोल्नुहोस् →', labelEn: 'Open Official Website →', href: baseSite },
+        { labelNe: 'सम्पर्क पृष्ठ (/contact) →', labelEn: 'Contact Page →', href: `${baseSite}/contact` },
         { labelNe: 'सूचना पाटी (/notices) →', labelEn: 'Notices Page →', href: `${baseSite}/notices` },
         { labelNe: `वडा नं. ${selectedWardNo} पृष्ठ खोज्नुहोस् →`, labelEn: `Search Ward ${selectedWardNo} Updates →`, href: `https://www.google.com/search?q=${encodeURIComponent(m.name_en + ' Ward ' + selectedWardNo + ' notice')}` }
       ].forEach(lk => {
@@ -2730,6 +3050,7 @@
     document.getElementById('btnKtmWard32').addEventListener('click', () => {
       if (ktmMatch) selectWardMunicipality(ktmMatch.id, 32);
     });
+    document.getElementById('securityContactSearch').addEventListener('input', renderSecurityContactsSection);
 
     function renderAll() {
       populateProvinceAndCategoryFilters();
