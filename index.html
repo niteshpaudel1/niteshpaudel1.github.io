@@ -2020,18 +2020,6 @@
             <span data-lang-block="ne">WhatsApp मा जोडिनुहोस्</span>
             <span data-lang-block="en">Chat on WhatsApp</span>
           </a>
-          <button type="button" id="printPdfBtn" class="btn btn-ghost">
-            <span data-lang-block="ne">बायोडाटा PDF / प्रिन्ट</span>
-            <span data-lang-block="en">Bio-Data PDF / Print</span>
-          </button>
-          <button type="button" id="saveVcfBtn" class="btn btn-ghost">
-            <span data-lang-block="ne">सम्पर्क सेभ (.vcf)</span>
-            <span data-lang-block="en">Save Contact (.vcf)</span>
-          </button>
-          <button type="button" id="saveCsvBtn" class="btn btn-ghost">
-            <span data-lang-block="ne">सम्पर्क सेभ (.csv)</span>
-            <span data-lang-block="en">Save Contact (.csv)</span>
-          </button>
           <button type="button" class="btn btn-ghost open-follow-trigger" style="border-color: rgba(251, 191, 36, 0.75); color: #fde68a;">
             <span data-lang-block="ne">&#128276; Follow &amp; २४ घण्टे अलर्ट</span>
             <span data-lang-block="en">&#128276; Follow &amp; 24H Alerts</span>
@@ -2255,13 +2243,13 @@
                 <span data-lang-block="en">Official Portal</span>
               </span>
             </div>
-            <h3 data-lang-block="ne">द्विभाषी प्रोफाइल, बायोडाटा PDF र प्रत्यक्ष सम्पर्क</h3>
-            <h3 data-lang-block="en">Bilingual Profile, Bio-Data PDF &amp; Direct Contact</h3>
+            <h3 data-lang-block="ne">द्विभाषी प्रोफाइल, २४ घण्टे समाचार र प्रत्यक्ष सम्पर्क</h3>
+            <h3 data-lang-block="en">Bilingual Profile, 24H News &amp; Direct Contact</h3>
             <p data-lang-block="ne">
-              नेपाली र English भाषा छनोट, फोटो ग्यालरी, बायोडाटा PDF प्रिन्ट, र WhatsApp / ईमेलमार्फत सिधै सुझाव पठाउने सुविधा अद्यावधिक गरिएको छ।
+              नेपाली र English भाषा छनोट, फोटो ग्यालरी, २४ घण्टे लाइभ नेपाल समाचार, र WhatsApp / Facebook / ईमेलमार्फत सिधै सुझाव पठाउने सुविधा अद्यावधिक गरिएको छ।
             </p>
             <p data-lang-block="en">
-              Includes Nepali/English language switching, photo gallery, printable Bio-Data PDF, vCard download, and direct messaging via WhatsApp and Email.
+              Includes Nepali/English language switching, photo gallery, 24-hour live Nepal news updates, and direct messaging via WhatsApp, Facebook, and Email.
             </p>
           </div>
           <div class="update-actions">
@@ -3913,56 +3901,6 @@
     // Footer year
     document.getElementById('yearNow').textContent = new Date().getFullYear();
 
-    // Print / Save PDF Bio-Data
-    document.getElementById('printPdfBtn').addEventListener('click', () => window.print());
-
-    // Download vCard (.vcf) contact
-    document.getElementById('saveVcfBtn').addEventListener('click', () => {
-      const vcf = [
-        'BEGIN:VCARD',
-        'VERSION:3.0',
-        'N:Paudel;Nitesh;;;',
-        'FN:Nitesh Paudel',
-        'ORG:Nepali Communist Party (NCP)',
-        'TITLE:Central Committee Member',
-        'TEL;TYPE=CELL:+9779851433993',
-        'EMAIL:nitesh.paudel@gmail.com',
-        'ADR;TYPE=HOME:;;Manoram Marg, Fulbari Tole, Koteshwor, Ward 32;Kathmandu;;;Nepal',
-        'URL:https://www.facebook.com/profile.php?id=100063527738629',
-        'END:VCARD'
-      ].join('\r\n');
-      const blob = new Blob([vcf], { type: 'text/vcard;charset=utf-8' });
-      const a = document.createElement('a');
-      a.href = URL.createObjectURL(blob);
-      a.download = 'Nitesh_Paudel.vcf';
-      a.click();
-      URL.revokeObjectURL(a.href);
-    });
-
-    // Download CSV (.csv) contact
-    document.getElementById('saveCsvBtn').addEventListener('click', () => {
-      const headers = ['Name', 'Role', 'Organization', 'Mobile', 'WhatsApp', 'Email', 'Address', 'Constituency', 'Facebook', 'Website'];
-      const row = [
-        'Nitesh Paudel',
-        'Central Committee Member',
-        'Nepali Communist Party (NCP)',
-        '+977-9851433993',
-        'https://wa.me/9779851433993',
-        'nitesh.paudel@gmail.com',
-        'Manoram Marg, Fulbari Tole, Koteshwor, Ward 32, Kathmandu, Nepal',
-        'Kathmandu-2',
-        'https://www.facebook.com/profile.php?id=100063527738629',
-        'https://niteshpaudel1.github.io/'
-      ];
-      const esc = (v) => '"' + String(v).replace(/"/g, '""') + '"';
-      const csvContent = '\uFEFF' + headers.map(esc).join(',') + '\r\n' + row.map(esc).join(',') + '\r\n';
-      const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8' });
-      const a = document.createElement('a');
-      a.href = URL.createObjectURL(blob);
-      a.download = 'Nitesh_Paudel_Contact.csv';
-      a.click();
-      URL.revokeObjectURL(a.href);
-    });
     // News & Condolence Popup Modal
     const newsPopupModal = document.getElementById('newsPopupModal');
     const newsPopupClose = document.getElementById('newsPopupClose');
