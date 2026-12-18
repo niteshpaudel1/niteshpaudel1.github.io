@@ -1744,6 +1744,61 @@
         max-width: 240px;
         margin: 0 auto;
       }
+      .aarthik-summary-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Aarthik News & Economic Summary Section */
+    .aarthik-summary-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1rem;
+      margin-bottom: 1.35rem;
+    }
+    .aarthik-sum-card {
+      background: linear-gradient(145deg, #ffffff, #f8fafc);
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--primary);
+      border-radius: 14px;
+      padding: 1rem 1.05rem;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+    }
+    .aarthik-sum-card.highlight-crimson { border-top-color: var(--crimson); }
+    .aarthik-sum-card.highlight-amber { border-top-color: var(--accent); }
+    .aarthik-sum-card.highlight-green { border-top-color: #15803d; }
+    .aarthik-sum-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.4rem;
+    }
+    .aarthik-topic-badge {
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 0.18rem 0.6rem;
+      border-radius: 999px;
+      background: #ecfdf5;
+      color: #065f46;
+      border: 1px solid #a7f3d0;
+    }
+    .aarthik-sum-card h3 {
+      font-size: 0.94rem;
+      color: var(--primary);
+      line-height: 1.4;
+    }
+    .aarthik-sum-card p {
+      font-size: 0.83rem;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+    @media (max-width: 1080px) {
+      .aarthik-summary-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
     }
   </style>
 </head>
@@ -1762,6 +1817,7 @@
           <a href="#statements" id="navStatementsLink"><span data-lang-block="ne">समाचार</span><span data-lang-block="en">News</span></a>
           <a href="#updates"><span data-lang-block="ne">अपडेट्स</span><span data-lang-block="en">Updates</span></a>
           <a href="#nepal-news"><span data-lang-block="ne">अपडेट्स र थप</span><span data-lang-block="en">Updates &amp; More</span></a>
+          <a href="#aarthik-news"><span data-lang-block="ne">आर्थिक सारांश</span><span data-lang-block="en">Aarthik Summary</span></a>
           <a href="#personal"><span data-lang-block="ne">व्यक्तिगत विवरण</span><span data-lang-block="en">Profile</span></a>
           <a href="#secretariat"><span data-lang-block="ne">राजकीय अनुभव</span><span data-lang-block="en">Secretariat</span></a>
           <a href="#career"><span data-lang-block="ne">राजनीतिक यात्रा</span><span data-lang-block="en">Career</span></a>
@@ -2138,8 +2194,8 @@
           <span data-lang-block="en">Digital &amp; Radio</span>
         </button>
         <button type="button" class="filter-btn n-filter" data-nsource="BizTechSports">
-          <span data-lang-block="ne">अर्थ / प्रविधि / खेल</span>
-          <span data-lang-block="en">Biz / Tech / Sports</span>
+          <span data-lang-block="ne">अर्थ र प्रविधि</span>
+          <span data-lang-block="en">Aarthik &amp; Tech</span>
         </button>
         <button type="button" class="filter-btn n-filter" data-nsource="English">
           <span data-lang-block="ne">English पोर्टल</span>
@@ -2257,6 +2313,59 @@
               <a class="portal-chip" href="https://english.onlinekhabar.com" target="_blank" rel="noopener noreferrer">Onlinekhabar English &rarr;</a>
             </div>
           </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- आर्थिक समाचार तथा सारांश / Aarthik News & Economic Summary -->
+    <section id="aarthik-news">
+      <div class="section-head">
+        <div>
+          <span class="section-tag">
+            <span data-lang-block="ne">अर्थतन्त्र, बजार र वित्तीय सारांश</span>
+            <span data-lang-block="en">Economy, Market &amp; Finance Digest</span>
+          </span>
+          <h2 data-lang-block="ne">नेपाल आर्थिक समाचार तथा सारांश (Aarthik News Summary)</h2>
+          <h2 data-lang-block="en">Nepal Aarthik News &amp; Executive Economic Summary</h2>
+        </div>
+        <p class="section-sub" data-lang-block="ne">
+          नेपाल राष्ट्र बैंक, सेयर बजार (NEPSE/IPO), बजेट, कर, राजस्व, रेमिट्यान्स, बैंक तथा ऊर्जा/व्यापार सम्बन्धी महत्वपूर्ण आर्थिक समाचार र तिनको संक्षिप्त सारांश मात्र (अप्रासंगिक समाचार हटाइएको)।
+        </p>
+        <p class="section-sub" data-lang-block="en">
+          Focused summary of Nepal Rastra Bank, NEPSE/IPO market, federal/local budgets, tax, remittance, banking, and trade news with irrelevant stories filtered out.
+        </p>
+      </div>
+
+      <div class="aarthik-summary-grid" id="aarthikSummaryGrid"></div>
+
+      <div class="nepal-news-bar">
+        <div class="nepal-news-status">
+          <span class="nepal-news-pill" style="background:#ecfdf5; border-color:#a7f3d0; color:#065f46;">
+            <span class="live-dot" style="background:#16a34a;" aria-hidden="true"></span>
+            <span data-lang-block="ne">आर्थिक सारांश लाइभ</span>
+            <span data-lang-block="en">Aarthik Live Summary</span>
+          </span>
+          <span id="aarthikStatusText">Loading Aarthik news...</span>
+        </div>
+        <div class="nepal-news-controls">
+          <div class="filter-bar" id="aarthikFilterBar" style="margin-bottom:0;">
+            <button type="button" class="filter-btn a-filter active" data-atopic="all"><span data-lang-block="ne">सबै आर्थिक</span><span data-lang-block="en">All Aarthik</span></button>
+            <button type="button" class="filter-btn a-filter" data-atopic="market"><span data-lang-block="ne">NEPSE / सेयर / IPO</span><span data-lang-block="en">NEPSE / Share</span></button>
+            <button type="button" class="filter-btn a-filter" data-atopic="bank"><span data-lang-block="ne">बैंक / राष्ट्र बैंक</span><span data-lang-block="en">NRB / Banking</span></button>
+            <button type="button" class="filter-btn a-filter" data-atopic="budget"><span data-lang-block="ne">बजेट / कर / अर्थतन्त्र</span><span data-lang-block="en">Budget / Economy</span></button>
+            <button type="button" class="filter-btn a-filter" data-atopic="trade"><span data-lang-block="ne">ऊर्जा / व्यापार / सुनचाँदी</span><span data-lang-block="en">Trade / Gold / Energy</span></button>
+          </div>
+          <button type="button" class="news-refresh-btn" id="refreshAarthikBtn">
+            <span data-lang-block="ne">आर्थिक रिफ्रेस</span>
+            <span data-lang-block="en">Refresh Aarthik</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="nepal-news-grid" id="aarthikNewsGrid">
+        <div class="card">
+          <h3 data-lang-block="ne">आर्थिक समाचार सारांश लोड हुँदैछ...</h3>
+          <h3 data-lang-block="en">Loading Aarthik news summary...</h3>
         </div>
       </div>
     </section>
@@ -3702,17 +3811,23 @@
       { name: 'DCNepal', group: 'Digital', rss: 'https://www.dcnepal.com/feed' },
       { name: 'Bizmandu', group: 'BizTechSports', rss: 'https://www.bizmandu.com/feed' },
       { name: 'Arthasarokar', group: 'BizTechSports', rss: 'https://www.arthasarokar.com/feed' },
+      { name: 'Nepal Aarthik Live', group: 'BizTechSports', rss: 'https://news.google.com/rss/search?q=%E0%A4%85%E0%A4%B0%E0%A5%8D%E0%A4%A5%E0%A4%A4%E0%A4%A8%E0%A5%8D%E0%A4%A4%E0%A5%8D%E0%A4%B0+OR+%E0%A4%A8%E0%A5%87%E0%A4%AA%E0%A5%8D%E0%A4%B8%E0%A5%87+OR+%E0%A4%B0%E0%A4%BE%E0%A4%B7%E0%A5%8D%E0%A4%9F%E0%A5%8D%E0%A4%B0+%E0%A4%AC%E0%A5%88%E0%A4%82%E0%A4%95+OR+%E0%A4%AC%E0%A4%9C%E0%A5%87%E0%A4%9F+OR+%E0%A4%B8%E0%A5%87%E0%A4%AF%E0%A4%B0+%E0%A4%AC%E0%A4%9C%E0%A4%BE%E0%A4%B0+OR+%E0%A4%B0%E0%A5%87%E0%A4%AE%E0%A4%BF%E0%A4%9F%E0%A5%8D%E0%A4%AF%E0%A4%BE%E0%A4%A8%E0%A5%8D%E0%A4%B8+Nepal&hl=ne&gl=NP&ceid=NP:ne' },
       { name: 'TechPana', group: 'BizTechSports', rss: 'https://www.techpana.com/feed' },
-      { name: 'HamroKhelkud', group: 'BizTechSports', rss: 'https://www.hamrokhelkud.com/feed' },
       { name: 'Onlinekhabar EN', group: 'English', rss: 'https://english.onlinekhabar.com/feed' },
       { name: 'Kathmandu Post', group: 'English', rss: 'https://kathmandupost.com/rss' },
       { name: 'Nepali Times', group: 'English', rss: 'https://www.nepalitimes.com/feed' },
       { name: 'Rising Nepal', group: 'English', rss: 'https://risingnepaldaily.com/rss' }
     ];
 
-    const NEWS_CACHE_KEY = 'np_nepal_24h_news_cache_v2';
+    const NEWS_CACHE_KEY = 'np_nepal_updates_cache_v3';
     const REFRESH_INTERVAL_SEC = 300;
+    const IRRELEVANT_NEWS_RE = /राशिफल|पञ्चाङ्ग|ज्योतिष|फिल्म|चलचित्र|अभिनेत्री|अभिनेता|बलिउड|हलिउड|गीत|म्युजिक|ट्रेलर|आदिपुरुष|बिग बोस|क्रिकेट|फुटबल|आइपिएल|\bipl\b|प्रिमियर लिग|बार्सिलोना|रियल मड्रिड|म्यानचेस्टर|चेल्सी|मेस्सी|रोन्डाल्डो|कोहली|घाना|बेलायत|लन्डन|युक्रेन|इजरायल|गाजा|रूस|पुटिन|ट्रम्प|horoscope|astrology|bollywood|hollywood|cricket|football|celebrity|viral video/i;
+    const AARTHIK_RE = /अर्थ|आर्थिक|बजेट|नेप्से|सेयर|शेयर|आईपीओ|आइपिओ|बैंक|राष्ट्र बैंक|ब्याज|कर्जा|राजस्व|कर|रेमिट्यान्स|व्यापार|उद्योग|जलविद्युत|ऊर्जा|सुन|चाँदी|मूल्य|डलर|लगानी|पुँजी|सेबोन|वित्तीय|मुद्रास्फीति|महँगी|मन्दी|अर्थमन्त्री|nepse|ipo|bank|nrb|budget|tax|remittance|economy|economic|business|share market|finance|sebon|hydropower|inflation|trade/i;
     const nepalNewsGrid = document.getElementById('nepalNewsGrid');
+    const aarthikNewsGrid = document.getElementById('aarthikNewsGrid');
+    const aarthikSummaryGrid = document.getElementById('aarthikSummaryGrid');
+    const aarthikStatusText = document.getElementById('aarthikStatusText');
+    const refreshAarthikBtn = document.getElementById('refreshAarthikBtn');
     const nepalTickerTrack = document.getElementById('nepalTickerTrack');
     const nepalNewsStatusText = document.getElementById('nepalNewsStatusText');
     const nepalNewsCountdown = document.getElementById('nepalNewsCountdown');
@@ -3722,6 +3837,7 @@
 
     let allNepalNews = [];
     let activeNewsSource = 'all';
+    let activeAarthikTopic = 'all';
     let onlyLast24h = true;
     let countdownSec = REFRESH_INTERVAL_SEC;
     let lastNewsUpdatedAt = null;
@@ -3786,14 +3902,14 @@
       if (data.status !== 'ok' || !Array.isArray(data.items)) {
         throw new Error('rss2json invalid');
       }
-      return data.items.slice(0, 10).map(item => ({
+      return data.items.slice(0, 12).map(item => ({
         source: feed.name,
         group: feed.group,
         title: stripHtmlText(item.title),
         link: safeHttpUrl(item.link),
-        desc: stripHtmlText(item.description || item.content).slice(0, 155),
+        desc: stripHtmlText(item.description || item.content).slice(0, 220),
         ts: parseDateMs(item.pubDate)
-      })).filter(it => it.title);
+      })).filter(it => it.title && !IRRELEVANT_NEWS_RE.test(it.title + ' ' + it.desc));
     }
 
     async function fetchFeedViaAllOrigins(feed) {
@@ -3802,7 +3918,7 @@
       if (!res.ok) throw new Error('allorigins HTTP ' + res.status);
       const xmlText = await res.text();
       const xml = new DOMParser().parseFromString(xmlText, 'text/xml');
-      const items = Array.from(xml.querySelectorAll('item, entry')).slice(0, 10);
+      const items = Array.from(xml.querySelectorAll('item, entry')).slice(0, 12);
       return items.map(node => {
         const title = node.querySelector('title')?.textContent || '';
         const linkNode = node.querySelector('link');
@@ -3814,10 +3930,149 @@
           group: feed.group,
           title: stripHtmlText(title),
           link: safeHttpUrl(link),
-          desc: stripHtmlText(desc).slice(0, 155),
+          desc: stripHtmlText(desc).slice(0, 220),
           ts: parseDateMs(pub)
         };
-      }).filter(it => it.title);
+      }).filter(it => it.title && !IRRELEVANT_NEWS_RE.test(it.title + ' ' + it.desc));
+    }
+
+    function getAarthikTopic(item) {
+      const txt = `${item.title} ${item.desc}`;
+      if (/नेप्से|सेयर|शेयर|आईपीओ|आइपिओ|सेबोन|पुँजी|nepse|ipo|share|sebon|stock/i.test(txt)) return 'market';
+      if (/बैंक|राष्ट्र बैंक|ब्याज|कर्जा|मुद्रास्फीति|तरलता|bank|nrb|interest|loan/i.test(txt)) return 'bank';
+      if (/सुन|चाँदी|डलर|जलविद्युत|ऊर्जा|आयात|निर्यात|व्यापार|पेट्रोल|gold|silver|trade|energy|hydro|export/i.test(txt)) return 'trade';
+      return 'budget';
+    }
+
+    function topicLabel(code, isNe) {
+      const map = {
+        market: isNe ? 'NEPSE / सेयर / IPO' : 'NEPSE / Share Market',
+        bank: isNe ? 'बैंक / राष्ट्र बैंक' : 'NRB / Banking',
+        trade: isNe ? 'ऊर्जा / व्यापार / सुनचाँदी' : 'Trade / Energy / Gold',
+        budget: isNe ? 'बजेट / कर / अर्थतन्त्र' : 'Budget / Economy'
+      };
+      return map[code] || map.budget;
+    }
+
+    function renderAarthikSection() {
+      if (!aarthikNewsGrid || !aarthikSummaryGrid) return;
+      const isNe = document.body.classList.contains('lang-ne');
+      const aarthikAll = allNepalNews.filter(it => {
+        if (IRRELEVANT_NEWS_RE.test(it.title + ' ' + it.desc)) return false;
+        return it.source === 'Bizmandu' || it.source === 'Arthasarokar' || it.source === 'Nepal Aarthik Live' || AARTHIK_RE.test(it.title + ' ' + it.desc);
+      });
+
+      const sectors = [
+        { code: 'market', cls: 'highlight-crimson', ne: 'सेयर बजार / NEPSE & IPO', en: 'Stock Market / NEPSE & IPO' },
+        { code: 'bank', cls: '', ne: 'बैंक, ब्याज र राष्ट्र बैंक', en: 'NRB, Banking & Rates' },
+        { code: 'budget', cls: 'highlight-amber', ne: 'बजेट, कर र समग्र अर्थतन्त्र', en: 'Budget, Tax & Macro Economy' },
+        { code: 'trade', cls: 'highlight-green', ne: 'व्यापार, ऊर्जा र सुनचाँदी', en: 'Trade, Hydro & Gold/Silver' }
+      ];
+
+      aarthikSummaryGrid.replaceChildren();
+      sectors.forEach(sec => {
+        const list = aarthikAll.filter(it => getAarthikTopic(it) === sec.code);
+        const top = list[0];
+        const card = document.createElement('article');
+        card.className = `aarthik-sum-card ${sec.cls}`.trim();
+
+        const topRow = document.createElement('div');
+        topRow.className = 'aarthik-sum-top';
+        const b = document.createElement('span');
+        b.className = 'aarthik-topic-badge';
+        b.textContent = isNe ? sec.ne : sec.en;
+        const cnt = document.createElement('span');
+        cnt.className = 'news-time-text';
+        cnt.textContent = isNe ? `${list.length} समाचार` : `${list.length} stories`;
+        topRow.appendChild(b);
+        topRow.appendChild(cnt);
+
+        const h3 = document.createElement('h3');
+        h3.textContent = top ? top.title : (isNe ? 'हाल यस क्षेत्रको ताजा अपडेट सिङ्क हुँदैछ' : 'Syncing latest stories for this sector');
+
+        const p = document.createElement('p');
+        p.textContent = top && top.desc
+          ? top.desc
+          : (list.slice(0, 2).map(x => x.title).join(' • ') || (isNe ? 'आर्थिक फिड अपडेट हुनासाथ सारांश देखिनेछ।' : 'Summary will appear as soon as feeds update.'));
+
+        card.appendChild(topRow);
+        card.appendChild(h3);
+        card.appendChild(p);
+        aarthikSummaryGrid.appendChild(card);
+      });
+
+      const filtered = aarthikAll.filter(it => activeAarthikTopic === 'all' || getAarthikTopic(it) === activeAarthikTopic);
+      aarthikNewsGrid.replaceChildren();
+      const disp = filtered.slice(0, 18);
+      if (!disp.length) {
+        const c = document.createElement('div');
+        c.className = 'card';
+        const p = document.createElement('p');
+        p.textContent = isNe ? 'आर्थिक समाचार लोड हुँदैछ — कृपया केही सेकेन्ड प्रतीक्षा गर्नुहोस् वा रिफ्रेस थिच्नुहोस्।' : 'Loading Aarthik news — please wait a moment or click Refresh.';
+        c.appendChild(p);
+        aarthikNewsGrid.appendChild(c);
+      } else {
+        const frag = document.createDocumentFragment();
+        disp.forEach(it => {
+          const card = document.createElement('article');
+          card.className = 'nepal-news-card';
+          const topDiv = document.createElement('div');
+
+          const meta = document.createElement('div');
+          meta.className = 'nepal-news-meta';
+          const mLeft = document.createElement('div');
+          mLeft.style.cssText = 'display:flex;gap:0.35rem;align-items:center;flex-wrap:wrap;';
+          const sSpan = document.createElement('span');
+          sSpan.className = 'news-source-tag';
+          sSpan.textContent = it.source;
+          const tSpan = document.createElement('span');
+          tSpan.className = 'aarthik-topic-badge';
+          tSpan.textContent = topicLabel(getAarthikTopic(it), isNe);
+          mLeft.appendChild(sSpan);
+          mLeft.appendChild(tSpan);
+
+          const tm = document.createElement('span');
+          tm.className = 'news-time-text';
+          tm.textContent = formatRelativeTime(it.ts, isNe);
+          meta.appendChild(mLeft);
+          meta.appendChild(tm);
+
+          const h3 = document.createElement('h3');
+          const a = document.createElement('a');
+          a.href = it.link;
+          a.target = '_blank';
+          a.rel = 'noopener noreferrer';
+          a.textContent = it.title;
+          h3.appendChild(a);
+
+          const p = document.createElement('p');
+          p.textContent = it.desc ? (it.desc.length >= 210 ? it.desc + '...' : it.desc) : (isNe ? 'पूरा आर्थिक विवरणका लागि क्लिक गर्नुहोस्।' : 'Click to read full economic details.');
+
+          topDiv.appendChild(meta);
+          topDiv.appendChild(h3);
+          topDiv.appendChild(p);
+
+          const foot = document.createElement('div');
+          foot.className = 'nepal-news-footer';
+          const ra = document.createElement('a');
+          ra.className = 'update-link';
+          ra.href = it.link;
+          ra.target = '_blank';
+          ra.rel = 'noopener noreferrer';
+          ra.textContent = isNe ? 'आर्थिक विवरण पढ्नुहोस् →' : 'Read Economic Story →';
+          foot.appendChild(ra);
+
+          card.appendChild(topDiv);
+          card.appendChild(foot);
+          frag.appendChild(card);
+        });
+        aarthikNewsGrid.appendChild(frag);
+      }
+      if (aarthikStatusText) {
+        aarthikStatusText.textContent = isNe
+          ? `फिल्टर गरिएको सान्दर्भिक आर्थिक समाचार: ${aarthikAll.length} (देखाइएको: ${disp.length})`
+          : `Relevant Aarthik stories: ${aarthikAll.length} (showing ${disp.length})`;
+      }
     }
 
     async function fetchSingleFeed(feed) {
@@ -3966,9 +4221,10 @@
           hour12: false
         }).format(lastNewsUpdatedAt);
         nepalNewsStatusText.textContent = isNe
-          ? `सक्रिय स्रोत: ${activeFeedCount}/${NEPAL_FEEDS.length} | जम्मा समाचार: ${allNepalNews.length} | अन्तिम अपडेट: ${tStr} NPT`
-          : `Active sources: ${activeFeedCount}/${NEPAL_FEEDS.length} | Headlines: ${allNepalNews.length} | Updated: ${tStr} NPT`;
+          ? `सक्रिय स्रोत: ${activeFeedCount}/${NEPAL_FEEDS.length} | सान्दर्भिक समाचार: ${filtered.length} | अन्तिम अपडेट: ${tStr} NPT`
+          : `Active sources: ${activeFeedCount}/${NEPAL_FEEDS.length} | Relevant stories: ${filtered.length} | Updated: ${tStr} NPT`;
       }
+      renderAarthikSection();
     }
 
     async function loadNepal24hNews() {
@@ -4019,6 +4275,7 @@
 
       countdownSec = REFRESH_INTERVAL_SEC;
       refreshNepalNewsBtn.disabled = false;
+      if (refreshAarthikBtn) refreshAarthikBtn.disabled = false;
     }
 
     // Portal directory search filter
@@ -4063,6 +4320,16 @@
       renderNepalNews();
     });
 
+    document.querySelectorAll('.a-filter').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.a-filter').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        activeAarthikTopic = btn.dataset.atopic;
+        renderAarthikSection();
+      });
+    });
+
+    if (refreshAarthikBtn) refreshAarthikBtn.addEventListener('click', loadNepal24hNews);
     refreshNepalNewsBtn.addEventListener('click', loadNepal24hNews);
 
     // Re-render news labels when language toggles

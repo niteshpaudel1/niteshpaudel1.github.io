@@ -78,9 +78,15 @@ ACTIVITY_RULES = [
     ("security", "सुरक्षा / अनुगमन / नियम", "Security / Regulation", re.compile(r"प्रहरी|पक्राउ|साइबर|कारबाही|अनुगमन|बजार|सेबोन|धितोपत्र|सुरक्षा|न्यायिक|उजुरी|police|arrest|cyber|monitor|inspection|sebon|security", re.I)),
     ("ecn", "निर्वाचन आयोग गतिविधि", "Election Commission", re.compile(r"निर्वाचन आयोग|मतदाता|उम्मेदवार|आचारसंहिता|उपनिर्वाचन|समानुपातिक|election commission|voter|ballot", re.I)),
     ("party", "राजनीतिक दल गतिविधि", "Political Party Update", re.compile(r"पार्टी|कांग्रेस|एमाले|माओवादी|रास्वपा|राप्रपा|जसपा|जनमत|लोसपा|समाजवादी|उन्मुक्ति|नेमकिपा|जनमोर्चा|अधिवेशन|महाधिवेशन|केन्द्रीय समिति|संसदीय दल", re.I)),
+    ("aarthik", "आर्थिक / बजार / अर्थतन्त्र", "Aarthik / Economy / Market", re.compile(r"अर्थ|आर्थिक|नेप्से|सेयर|शेयर|आईपीओ|आइपिओ|राष्ट्र बैंक|बैंक|ब्याज|रेमिट्यान्स|राजस्व|कर|व्यापार|जलविद्युत|सुनचाँदी|nepse|ipo|bank|nrb|economy|remittance|trade", re.I)),
 ]
 
-FOREIGN_EXCLUDE_RE = re.compile(r"घाना|बेलायत|लन्डन|रूस|युक्रेन|इजरायल|गाजा|पाकिस्तान|अफगानिस्तान|बङ्गलादेश|अमेरिकी राष्ट्रपति|ट्रम्प|पुटिन|आदिपुरुष|Adipurush|Ghana|House of Lords", re.I)
+IRRELEVANT_EXCLUDE_RE = re.compile(
+    r"घाना|बेलायत|लन्डन|रूस|युक्रेन|इजरायल|गाजा|पाकिस्तान|अफगानिस्तान|बङ्गलादेश|अमेरिकी राष्ट्रपति|ट्रम्प|पुटिन|आदिपुरुष|Adipurush|Ghana|House of Lords|"
+    r"हुस्सुकुहीरो|चिसो बढायो|राशिफल|पञ्चाङ्ग|ज्योतिष|फिल्म|चलचित्र|अभिनेत्री|अभिनेता|बलिउड|हलिउड|गीत|म्युजिक|ट्रेलर|"
+    r"टिप्परको ठक्कर|स्कुटर चालक|क्रिकेट|फुटबल|आइपिएल|\bipl\b|प्रिमियर लिग|बार्सिलोना|रियल मड्रिड|horoscope|cricket|football|celebrity",
+    re.I,
+)
 NEPALI_DIGITS = str.maketrans("०१२३४५६७८९", "0123456789")
 
 
@@ -351,7 +357,7 @@ def make_seed_item(category, source_en, source_ne, title, url, date_str="", deta
     detail = trim_sentence(detail, 460)
     if not title or len(title) < 6:
         return None
-    if FOREIGN_EXCLUDE_RE.search(title):
+    if IRRELEVANT_EXCLUDE_RE.search(title):
         return None
     return {
         "cat": category,
@@ -438,7 +444,7 @@ def fetch_gov_portal(cfg):
 
 
 CIVIC_OR_PARTY_KW = re.compile(
-    r"नगरपालिका|गाउँपालिका|महानगर|उपमहानगर|वडा|प्रदेश|निर्वाचन|मन्त्रिपरिषद्|संसद्|स्थानीय|आयोग|बोलपत्र|बजेट|शिलान्यास|उद्घाटन|कांग्रेस|एमाले|माओवादी|रास्वपा|राप्रपा|जसपा|जनमत|लोसपा|समाजवादी|उन्मुक्ति|नेमकिपा|जनमोर्चा|municipality|ward|province|election",
+    r"नगरपालिका|गाउँपालिका|महानगर|उपमहानगर|वडा|प्रदेश|निर्वाचन|मन्त्रिपरिषद्|संसद्|स्थानीय|आयोग|बोलपत्र|बजेट|शिलान्यास|उद्घाटन|कांग्रेस|एमाले|माओवादी|रास्वपा|राप्रपा|जसपा|जनमत|लोसपा|समाजवादी|उन्मुक्ति|नेमकिपा|जनमोर्चा|नेप्से|सेयर|राष्ट्र बैंक|रेमिट्यान्स|अर्थतन्त्र|राजस्व|municipality|ward|province|election|nepse|economy",
     re.I,
 )
 
@@ -455,7 +461,7 @@ def fetch_rss(cfg):
                 link = (item.findtext("link") or "").strip()
                 pub = (item.findtext("pubDate") or "").strip()
                 desc = clean_text(item.findtext("description") or "")
-                if FOREIGN_EXCLUDE_RE.search(title):
+                if IRRELEVANT_EXCLUDE_RE.search(title) or IRRELEVANT_EXCLUDE_RE.search(desc):
                     continue
                 if not force_keep and not (CIVIC_OR_PARTY_KW.search(title) or CIVIC_OR_PARTY_KW.search(desc)):
                     continue
@@ -465,8 +471,9 @@ def fetch_rss(cfg):
                     cat = "ecn" if re.search(r"निर्वाचन आयोग|मतदाता|election commission", title, re.I) else (
                         "local" if re.search(r"नगरपालिका|गाउँपालिका|महानगर|उपमहानगर|वडा|स्थानीय|ward|municipality", title, re.I) else (
                         "party" if p_ne else (
+                        "aarthik" if re.search(r"नेप्से|सेयर|शेयर|आइपिओ|राष्ट्र बैंक|बैंक|ब्याज|रेमिट्यान्स|अर्थतन्त्र|बजेट|कर|राजस्व|सुनचाँदी|nepse|economy|bank|budget", title, re.I) else (
                         "province" if re.search(r"प्रदेश|मुख्यमन्त्री|province", title, re.I) else "gov"
-                    )))
+                    ))))
                 g_src = ""
                 if ("Feed" in src_en or "लाइभ" in src_ne or "दल" in src_ne) and " - " in title:
                     parts = title.rsplit(" - ", 1)
@@ -504,6 +511,9 @@ def main():
         ("Ward Notices & Works Feed", "वडा नं. सूचना र काम", "https://news.google.com/rss/search?q=%22%E0%A4%B5%E0%A4%A1%E0%A4%BE+%E0%A4%A8%E0%A4%82%22+OR+%22%E0%A4%B5%E0%A4%A1%E0%A4%BE+%E0%A4%95%E0%A4%BE%E0%A4%B0%E0%A5%8D%E0%A4%AF%E0%A4%BE%E0%A4%B2%E0%A4%AF%22+OR+%E0%A4%AC%E0%A5%8B%E0%A4%B2%E0%A4%AA%E0%A4%A4%E0%A5%8D%E0%A4%B0+%E0%A4%B8%E0%A5%8D%E0%A4%A5%E0%A4%BE%E0%A4%A8%E0%A5%80%E0%A4%AF+%E0%A4%A4%E0%A4%B9&hl=ne&gl=NP&ceid=NP:ne", True, "local"),
         ("Province Gov Feed", "७ प्रदेश सरकार गतिविधि", "https://news.google.com/rss/search?q=%E0%A4%AA%E0%A5%8D%E0%A4%B0%E0%A4%A6%E0%A5%87%E0%A4%B6+%E0%A4%B8%E0%A4%B0%E0%A4%95%E0%A4%BE%E0%A4%B0+OR+%E0%A4%AE%E0%A5%81%E0%A4%96%E0%A5%8D%E0%A4%AF%E0%A4%AE%E0%A4%A8%E0%A5%8D%E0%A4%A4%E0%A5%8D%E0%A4%B0%E0%A5%80+Nepal&hl=ne&gl=NP&ceid=NP:ne", True, "province"),
         ("Election Commission News", "निर्वाचन आयोग समाचार", "https://news.google.com/rss/search?q=%E0%A4%A8%E0%A4%BF%E0%A4%B0%E0%A5%8D%E0%A4%B5%E0%A4%BE%E0%A4%9A%E0%A4%A8+%E0%A4%86%E0%A4%AF%E0%A5%8B%E0%A4%97+OR+%E0%A4%AE%E0%A4%A4%E0%A4%A6%E0%A4%BE%E0%A4%A4%E0%A4%BE+%E0%A4%A8%E0%A4%BE%E0%A4%AE%E0%A4%BE%E0%A4%B5%E0%A4%B2%E0%A5%80+Nepal&hl=ne&gl=NP&ceid=NP:ne", True, "ecn"),
+        ("Aarthik & NEPSE Feed", "नेपाल आर्थिक / नेप्से सारांश", "https://news.google.com/rss/search?q=%E0%A4%85%E0%A4%B0%E0%A5%8D%E0%A4%A5%E0%A4%A4%E0%A4%A8%E0%A5%8D%E0%A4%A4%E0%A5%8D%E0%A4%B0+OR+%E0%A4%A8%E0%A5%87%E0%A4%AA%E0%A5%8D%E0%A4%B8%E0%A5%87+OR+%E0%A4%B0%E0%A4%BE%E0%A4%B7%E0%A5%8D%E0%A4%9F%E0%A5%8D%E0%A4%B0+%E0%A4%AC%E0%A5%88%E0%A4%82%E0%A4%95+OR+%E0%A4%AC%E0%A4%9C%E0%A5%87%E0%A4%9F+Nepal&hl=ne&gl=NP&ceid=NP:ne", True, "aarthik"),
+        ("Bizmandu Aarthik", "बिजमाण्डू (आर्थिक)", "https://www.bizmandu.com/feed", True, "aarthik"),
+        ("Arthasarokar Aarthik", "अर्थसरोकार (आर्थिक)", "https://www.arthasarokar.com/feed", True, "aarthik"),
         # All Political Parties Live Updates
         ("Parties Feed (NC / UML / Maoist)", "राजनीतिक दल अपडेट (कांग्रेस/एमाले/माओवादी)", "https://news.google.com/rss/search?q=%E0%A4%A8%E0%A5%87%E0%A4%AA%E0%A4%BE%E0%A4%B2%E0%A5%80+%E0%A4%95%E0%A4%BE%E0%A4%82%E0%A4%97%E0%A5%8D%E0%A4%B0%E0%A5%87%E0%A4%B8+OR+%E0%A4%8F%E0%A4%AE%E0%A4%BE%E0%A4%B2%E0%A5%87+OR+%E0%A4%AE%E0%A4%BE%E0%A4%93%E0%A4%B5%E0%A4%BE%E0%A4%A6%E0%A5%80+Nepal&hl=ne&gl=NP&ceid=NP:ne", True, "party"),
         ("Parties Feed (RSP / RPP / JSP / US)", "राजनीतिक दल अपडेट (रास्वपा/राप्रपा/जसपा/समाजवादी)", "https://news.google.com/rss/search?q=%E0%A4%B0%E0%A4%BE%E0%A4%B8%E0%A5%8D%E0%A4%B5%E0%A4%AA%E0%A4%BE+OR+%E0%A4%B0%E0%A4%BE%E0%A4%AA%E0%A5%8D%E0%A4%B0%E0%A4%AA%E0%A4%BE+OR+%E0%A4%9C%E0%A4%B8%E0%A4%AA%E0%A4%BE+OR+%E0%A4%8F%E0%A4%95%E0%A5%80%E0%A4%95%E0%A5%83%E0%A4%A4+%E0%A4%B8%E0%A4%AE%E0%A4%BE%E0%A4%9C%E0%A4%B5%E0%A4%BE%E0%A4%A6%E0%A5%80&hl=ne&gl=NP&ceid=NP:ne", True, "party"),
@@ -538,7 +548,7 @@ def main():
     seen_titles = set()
     seen_urls = set()
     cat_counts = {}
-    cat_caps = {"local": 85, "ecn": 35, "province": 30, "gov": 35, "party": 65}
+    cat_caps = {"local": 75, "ecn": 30, "province": 25, "gov": 30, "party": 50, "aarthik": 45}
     for it in all_items:
         nt = re.sub(r"\W+", "", it["title"].lower())[:80]
         if not nt or nt in seen_titles or (it["url"] and it["url"] in seen_urls):

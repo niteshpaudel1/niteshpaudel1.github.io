@@ -340,6 +340,7 @@
     .badge.province { background: #dbeafe; color: #1e40af; }
     .badge.gov { background: var(--crimson-soft); color: var(--crimson); }
     .badge.party { background: #f3e8ff; color: #6b21a8; }
+    .badge.aarthik { background: #ecfdf5; color: #065f46; }
     .date-txt { font-size: 0.76rem; font-weight: 600; color: var(--muted); }
     .card h3 { font-size: 1rem; color: var(--primary); line-height: 1.42; }
     .card h3 a:hover { color: var(--crimson); text-decoration: underline; }
@@ -704,6 +705,7 @@
             <button type="button" class="filter-btn ncat" data-ncat="ecn"><span data-lang-block="ne">निर्वाचन आयोग</span><span data-lang-block="en">Election Comm.</span></button>
             <button type="button" class="filter-btn ncat" data-ncat="province"><span data-lang-block="ne">७ प्रदेश</span><span data-lang-block="en">7 Provinces</span></button>
             <button type="button" class="filter-btn ncat" data-ncat="party"><span data-lang-block="ne">राजनीतिक दलहरू</span><span data-lang-block="en">Political Parties</span></button>
+            <button type="button" class="filter-btn ncat" data-ncat="aarthik"><span data-lang-block="ne">आर्थिक सारांश</span><span data-lang-block="en">Aarthik Summary</span></button>
             <button type="button" class="filter-btn ncat" data-ncat="gov"><span data-lang-block="ne">संघीय / सुरक्षा</span><span data-lang-block="en">Federal / Security</span></button>
           </div>
           <div style="display:flex; gap:0.55rem; align-items:center; flex-wrap:wrap;">
@@ -720,6 +722,7 @@
           <button type="button" class="filter-btn nact" data-nact="ward"><span data-lang-block="ne">वडा गतिविधि / सेवा</span><span data-lang-block="en">Ward Services</span></button>
           <button type="button" class="filter-btn nact" data-nact="has_ward"><span data-lang-block="ne">वडा नं. सहितका मात्र</span><span data-lang-block="en">With Ward No. Only</span></button>
           <button type="button" class="filter-btn nact" data-nact="party"><span data-lang-block="ne">राजनीतिक दल गतिविधि</span><span data-lang-block="en">Party Activities</span></button>
+          <button type="button" class="filter-btn nact" data-nact="aarthik"><span data-lang-block="ne">आर्थिक / बजार</span><span data-lang-block="en">Aarthik / Market</span></button>
           <button type="button" class="filter-btn nact" data-nact="security"><span data-lang-block="ne">सुरक्षा / अनुगमन</span><span data-lang-block="en">Security / Action</span></button>
         </div>
       </div>
@@ -1102,6 +1105,8 @@
       if (!item.act_code) {
         if (item.cat === 'ecn' || /निर्वाचन आयोग|मतदाता|election commission/i.test(txt)) {
           actCode = 'ecn'; actNe = 'निर्वाचन आयोग गतिविधि'; actEn = 'Election Commission';
+        } else if (item.cat === 'aarthik' || /नेप्से|सेयर|शेयर|आइपिओ|राष्ट्र बैंक|रेमिट्यान्स|अर्थतन्त्र|ब्याज|nepse|ipo|economy|remittance/i.test(txt)) {
+          actCode = 'aarthik'; actNe = 'आर्थिक / बजार / अर्थतन्त्र'; actEn = 'Aarthik / Economy';
         } else if (item.cat === 'party' || partyNe || /पार्टी|महाधिवेशन|केन्द्रीय समिति|संसदीय दल/i.test(txt)) {
           actCode = 'party'; actNe = 'राजनीतिक दल गतिविधि'; actEn = 'Political Party Update';
         } else if (/निर्माण|सडक|पुल|आयोजना|योजना|उद्घाटन|शिलान्यास|खानेपानी|स्वास्थ्य|विद्यालय|सरसफाइ|अभियान|construction|road|project/i.test(txt)) {
@@ -1502,13 +1507,16 @@
         { name_en: 'Province & ECN Live', name_ne: 'प्रदेश र निर्वाचन लाइभ', rss: 'https://news.google.com/rss/search?q=%E0%A4%AA%E0%A5%8D%E0%A4%B0%E0%A4%A6%E0%A5%87%E0%A4%B6+%E0%A4%B8%E0%A4%B0%E0%A4%95%E0%A4%BE%E0%A4%B0+OR+%E0%A4%A8%E0%A4%BF%E0%A4%B0%E0%A5%8D%E0%A4%B5%E0%A4%BE%E0%A4%9A%E0%A4%A8+%E0%A4%86%E0%A4%AF%E0%A5%8B%E0%A4%97&hl=ne&gl=NP&ceid=NP:ne', force: true, cat: '' },
         { name_en: 'Political Parties Live', name_ne: 'राजनीतिक दल लाइभ', rss: 'https://news.google.com/rss/search?q=%E0%A4%A8%E0%A5%87%E0%A4%AA%E0%A4%BE%E0%A4%B2%E0%A5%80+%E0%A4%95%E0%A4%BE%E0%A4%82%E0%A4%97%E0%A5%8D%E0%A4%B0%E0%A5%87%E0%A4%B8+OR+%E0%A4%8F%E0%A4%AE%E0%A4%BE%E0%A4%B2%E0%A5%87+OR+%E0%A4%AE%E0%A4%BE%E0%A4%93%E0%A4%B5%E0%A4%BE%E0%A4%A6%E0%A5%80+OR+%E0%A4%B0%E0%A4%BE%E0%A4%B8%E0%A5%8D%E0%A4%B5%E0%A4%AA%E0%A4%BE+OR+%E0%A4%B0%E0%A4%BE%E0%A4%AA%E0%A5%8D%E0%A4%B0%E0%A4%AA%E0%A4%BE&hl=ne&gl=NP&ceid=NP:ne', force: true, cat: 'party' },
         { name_en: 'Other Parties Live', name_ne: 'जसपा/जनमत/लोसपा/समाजवादी', rss: 'https://news.google.com/rss/search?q=%E0%A4%9C%E0%A4%B8%E0%A4%AA%E0%A4%BE+OR+%E0%A4%9C%E0%A4%A8%E0%A4%AE%E0%A4%A4+%E0%A4%AA%E0%A4%BE%E0%A4%B0%E0%A5%8D%E0%A4%9F%E0%A5%80+OR+%E0%A4%B2%E0%A5%8B%E0%A4%B8%E0%A4%AA%E0%A4%BE+OR+%E0%A4%8F%E0%A4%95%E0%A5%80%E0%A4%95%E0%A5%83%E0%A4%A4+%E0%A4%B8%E0%A4%AE%E0%A4%BE%E0%A4%9C%E0%A4%B5%E0%A4%BE%E0%A4%A6%E0%A5%80+OR+%E0%A4%A8%E0%A4%BE%E0%A4%97%E0%A4%B0%E0%A4%BF%E0%A4%95+%E0%A4%89%E0%A4%A8%E0%A5%8D%E0%A4%AE%E0%A5%81%E0%A4%95%E0%A5%8D%E0%A4%A4%E0%A4%BF&hl=ne&gl=NP&ceid=NP:ne', force: true, cat: 'party' },
+        { name_en: 'Aarthik Live', name_ne: 'नेपाल आर्थिक / नेप्से', rss: 'https://news.google.com/rss/search?q=%E0%A4%85%E0%A4%B0%E0%A5%8D%E0%A4%A5%E0%A4%A4%E0%A4%A8%E0%A5%8D%E0%A4%A4%E0%A5%8D%E0%A4%B0+OR+%E0%A4%A8%E0%A5%87%E0%A4%AA%E0%A5%8D%E0%A4%B8%E0%A5%87+OR+%E0%A4%B0%E0%A4%BE%E0%A4%B7%E0%A5%8D%E0%A4%9F%E0%A5%8D%E0%A4%B0+%E0%A4%AC%E0%A5%88%E0%A4%82%E0%A4%95+OR+%E0%A4%AC%E0%A4%9C%E0%A5%87%E0%A4%9F+Nepal&hl=ne&gl=NP&ceid=NP:ne', force: true, cat: 'aarthik' },
+        { name_en: 'Bizmandu Aarthik', name_ne: 'बिजमाण्डू (आर्थिक)', rss: 'https://www.bizmandu.com/feed', force: true, cat: 'aarthik' },
         { name_en: 'Onlinekhabar Civic', name_ne: 'अनलाइनखबर (स्थानीय/सरकारी)', rss: 'https://www.onlinekhabar.com/feed', force: false, cat: '' },
         { name_en: 'Gorkhapatra Civic', name_ne: 'गोरखापत्र (सरकारी/स्थानीय)', rss: 'https://gorkhapatraonline.com/rss', force: false, cat: '' },
         { name_en: 'Setopati Civic', name_ne: 'सेतोपाटी (सरकारी/स्थानीय)', rss: 'https://www.setopati.com/feed', force: false, cat: '' },
         { name_en: 'Ratopati Civic', name_ne: 'रातोपाटी (सरकारी/स्थानीय)', rss: 'https://www.ratopati.com/feed', force: false, cat: '' },
         { name_en: 'Khabarhub Civic', name_ne: 'खबरहब (सरकारी/स्थानीय)', rss: 'https://www.khabarhub.com/feed', force: false, cat: '' }
       ];
-      const civicRe = /नगरपालिका|गाउँपालिका|महानगर|उपमहानगर|वडा|प्रदेश|निर्वाचन|सरकार|मन्त्रिपरिषद्|स्थानीय|आयोग|बोलपत्र|सूचना|बजेट|प्रहरी|कांग्रेस|एमाले|माओवादी|रास्वपा|राप्रपा|जसपा|जनमत|लोसपा|समाजवादी|उन्मुक्ति|नेमकिपा|जनमोर्चा|पार्टी|municipality|ward|province|election/i;
+      const civicRe = /नगरपालिका|गाउँपालिका|महानगर|उपमहानगर|वडा|प्रदेश|निर्वाचन|सरकार|मन्त्रिपरिषद्|स्थानीय|आयोग|बोलपत्र|सूचना|बजेट|प्रहरी|कांग्रेस|एमाले|माओवादी|रास्वपा|राप्रपा|जसपा|जनमत|लोसपा|समाजवादी|उन्मुक्ति|नेमकिपा|जनमोर्चा|पार्टी|नेप्से|सेयर|राष्ट्र बैंक|रेमिट्यान्स|अर्थतन्त्र|municipality|ward|province|election|nepse|economy/i;
+      const irrelevantRe = /राशिफल|पञ्चाङ्ग|फिल्म|अभिनेत्री|बलिउड|क्रिकेट|फुटबल|आइपिएल|घाना|बेलायत|युक्रेन|इजरायल|गाजा|आदिपुरुष|हुस्सुकुहीरो|ट्रम्प|पुटिन|horoscope|cricket|football|celebrity/i;
       const fresh = [];
 
       // Fetch all feeds concurrently
@@ -1519,6 +1527,7 @@
         items.forEach(it => {
           let title = (it.title || '').trim();
           if (!title) return;
+          if (irrelevantRe.test(title + ' ' + (it.detail || ''))) return;
           if (!f.force && !civicRe.test(title) && !civicRe.test(it.detail || '')) return;
           let srcEn = f.name_en;
           let srcNe = f.name_ne;
@@ -1533,6 +1542,7 @@
           }
           const cat = f.cat || (/निर्वाचन|election/i.test(title) ? 'ecn'
             : /नगरपालिका|गाउँपालिका|महानगर|उपमहानगर|वडा|स्थानीय|ward|municipality/i.test(title) ? 'local'
+            : /नेप्से|सेयर|राष्ट्र बैंक|रेमिट्यान्स|अर्थतन्त्र|बजेट|nepse|economy/i.test(title) ? 'aarthik'
             : /प्रदेश|मुख्यमन्त्री|province/i.test(title) ? 'province' : 'gov');
           fresh.push(enrichNoticeItem({
             cat,
