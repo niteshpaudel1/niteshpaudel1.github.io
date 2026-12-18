@@ -881,10 +881,12 @@
       <div class="brand-icon">NP</div>
       <div>
         <div class="brand-title">Smart Contacts &amp; Dialer</div>
-        <div class="brand-sub" id="syncStatusText">Saved privately on this device</div>
+        <div class="brand-sub" id="syncStatusText" style="cursor:pointer;" onclick="openCloudSyncModal()">Local only • Tap to enable Cloud Sync</div>
       </div>
     </div>
     <div class="topbar-actions">
+      <button class="chip" id="cloudSyncPill" onclick="openCloudSyncModal()" title="Live Cloud Sync across devices">☁️ Sync Off</button>
+      <button class="icon-btn hidden" id="syncNowBtn" onclick="syncNow(false)" title="Sync Now">🔄</button>
       <button class="btn-secondary hide-mobile" onclick="switchTab('csv')">📥 Import CSV</button>
       <button class="btn-primary hide-mobile" onclick="openContactModal()">+ Add Contact</button>
       <button class="icon-btn" id="themeBtn" title="Toggle Dark/Light Mode">🌙</button>
@@ -1261,16 +1263,68 @@
     </div>
   </div>
 
+  <!-- LIVE CLOUD SYNC MODAL -->
+  <div class="modal-backdrop" id="cloudSyncModal">
+    <div class="modal" style="max-width:500px;">
+      <div class="modal-header">
+        <h3>☁️ Live Cloud Sync (All Devices)</h3>
+        <button class="icon-btn" onclick="closeModal('cloudSyncModal')">✕</button>
+      </div>
+      <div class="modal-body">
+        <div style="padding:11px 13px;border-radius:12px;background:var(--surface-2);border:1px solid var(--border);font-size:13px;line-height:1.5;">
+          <strong>Access your contacts anywhere:</strong> Connect a free <strong>Private GitHub Gist</strong> so every number you add, edit, or import via CSV updates live on both your PC and phone. Your data stays <strong>100% private</strong>.
+        </div>
+
+        <div id="syncConnectedBox" class="hidden" style="padding:12px;border-radius:12px;background:var(--call-soft);border:1px solid var(--call);font-size:13px;">
+          <div style="font-weight:700;color:var(--call);margin-bottom:4px;">🟢 Live Cloud Sync is Active</div>
+          <div id="syncMetaInfo" style="color:var(--text);font-size:12.5px;margin-bottom:10px;"></div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button type="button" class="btn-primary" onclick="copyPhoneSyncLink()">📱 Copy Phone Setup Link</button>
+            <button type="button" class="btn-secondary" onclick="syncNow(false)">🔄 Sync Now</button>
+            <button type="button" class="btn-danger" onclick="disconnectCloudSync()">Disconnect</button>
+          </div>
+          <p style="font-size:11.5px;color:var(--muted);margin-top:8px;">
+            Send the copied link to your phone (e.g. WhatsApp/Email) and open it once — your phone will automatically connect and sync live!
+          </p>
+        </div>
+
+        <div class="form-group">
+          <label>1. GitHub Personal Access Token (needs <code>gist</code> scope)</label>
+          <input type="password" id="syncTokenInput" placeholder="ghp_... or github_pat_..." />
+          <a href="https://github.com/settings/tokens/new?scopes=gist&description=Smart+Contacts+Live+Sync" target="_blank" rel="noopener"
+             style="font-size:12px;color:var(--primary-2);font-weight:600;">
+            ↗️ Generate Token on GitHub (1-click pre-filled)
+          </a>
+        </div>
+
+        <div class="form-group">
+          <label>2. Secret Gist ID (leave blank on first device — auto-created!)</label>
+          <input type="text" id="syncGistIdInput" placeholder="Auto-created if left blank" />
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn-secondary" onclick="closeModal('cloudSyncModal')">Close</button>
+        <button class="btn-primary" onclick="connectCloudSync()">☁️ Connect &amp; Sync Live</button>
+      </div>
+    </div>
+  </div>
+
   <div class="toast" id="toast"></div>
 
   <script>
     const STORAGE_KEY = "np_smart_contacts_v1";
     const LOGS_KEY = "np_smart_call_logs_v1";
     const SETTINGS_KEY = "np_smart_settings_v1";
+    const DELETED_KEY = "np_smart_deleted_v1";
+    const CLOUD_KEY = "np_smart_cloud_v1";
 
     let contacts = [];
     let callLogs = [];
+    let deletedIds = {};
     let settings = { dark: false, countryCode: "977", pin: "" };
+    let cloudConfig = { token: "", gistId: "", lastSyncAt: 0 };
+    let cloudPushTimer = null;
+    let isSyncing = false;
     let activeTab = "contacts";
     let activeTagFilter = "ALL";
     let selectMode = false;
@@ -1302,11 +1356,16 @@
       try {
         contacts = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
         callLogs = JSON.parse(localStorage.getItem(LOGS_KEY) || "[]");
+        deletedIds = JSON.parse(localStorage.getItem(DELETED_KEY) || "{}");
         settings = Object.assign(settings, JSON.parse(localStorage.getItem(SETTINGS_KEY) || "{}"));
+        cloudConfig = Object.assign(cloudConfig, JSON.parse(localStorage.getItem(CLOUD_KEY) || "{}"));
       } catch (e) {
         contacts = [];
         callLogs = [];
+        deletedIds = {};
       }
+
+      const hashMatched = checkSyncHash();
 
       if (settings.dark) {
         document.body.classList.add("dark");
@@ -1318,15 +1377,23 @@
       }
 
       bindEvents();
-      renderAll();
+      renderAll(false);
+
+      if (cloudConfig.token && cloudConfig.gistId) {
+        syncNow(!hashMatched);
+      }
     }
 
-    function saveData() {
+    function saveData(triggerCloud = true) {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(contacts));
       localStorage.setItem(LOGS_KEY, JSON.stringify(callLogs));
+      localStorage.setItem(DELETED_KEY, JSON.stringify(deletedIds));
       localStorage.setItem(SETTINGS_KEY, JSON.stringify(settings));
-      document.getElementById("syncStatusText").textContent =
-        `${contacts.length} contacts saved on device`;
+      localStorage.setItem(CLOUD_KEY, JSON.stringify(cloudConfig));
+      updateSyncUI();
+      if (triggerCloud && cloudConfig.token && cloudConfig.gistId) {
+        scheduleCloudPush();
+      }
     }
 
     function bindEvents() {
@@ -1419,6 +1486,12 @@
         const file = e.target.files[0];
         if (!file) return;
         compressImage(file, 160, (b64) => { pendingPhotoBase64 = b64; });
+      });
+
+      document.addEventListener("visibilitychange", () => {
+        if (!document.hidden && cloudConfig.token && cloudConfig.gistId && !isSyncing) {
+          syncNow(true);
+        }
       });
     }
 
@@ -1526,8 +1599,8 @@
     }
 
     // ---------- RENDER ALL ----------
-    function renderAll() {
-      saveData();
+    function renderAll(triggerCloud = true) {
+      saveData(triggerCloud);
       renderStats();
       renderTagFilters();
       renderFavStrip();
@@ -1807,6 +1880,7 @@
         favorite: document.getElementById("fFavorite").checked,
         photo: pendingPhotoBase64 || (existing ? existing.photo : ""),
         createdAt: existing ? existing.createdAt : Date.now(),
+        updatedAt: Date.now(),
         lastCalledAt: existing ? existing.lastCalledAt : 0
       };
 
@@ -1827,11 +1901,13 @@
       const c = contacts.find((x) => x.id === id);
       if (!c) return;
       c.favorite = !c.favorite;
+      c.updatedAt = Date.now();
       renderAll();
     }
 
     function deleteContact(id) {
       if (!confirm("Delete this contact?")) return;
+      deletedIds[id] = Date.now();
       contacts = contacts.filter((c) => c.id !== id);
       closeModal("detailModal");
       renderAll();
@@ -1922,6 +1998,8 @@
     function bulkDelete() {
       if (!selectedIds.size) return;
       if (!confirm(`Delete ${selectedIds.size} selected contacts?`)) return;
+      const now = Date.now();
+      selectedIds.forEach((id) => { deletedIds[id] = now; });
       contacts = contacts.filter((c) => !selectedIds.has(c.id));
       clearSelection();
       renderAll();
@@ -1932,9 +2010,11 @@
       const tag = prompt("Enter tag name to add to selected contacts:");
       if (!tag || !tag.trim()) return;
       const t = tag.trim();
+      const now = Date.now();
       contacts.forEach((c) => {
         if (selectedIds.has(c.id)) {
           c.tags = Array.from(new Set([...(c.tags || []), t]));
+          c.updatedAt = now;
         }
       });
       clearSelection();
@@ -1962,6 +2042,8 @@
           target.notes = [target.notes, c.notes].filter(Boolean).join(" | ");
           target.tags = Array.from(new Set([...(target.tags || []), ...(c.tags || [])]));
           target.favorite = target.favorite || c.favorite;
+          target.updatedAt = Date.now();
+          deletedIds[c.id] = Date.now();
           mergedCount++;
         } else {
           if (primaryKey) seen.set(primaryKey, c);
@@ -2017,7 +2099,7 @@
         const fDate = document.getElementById("callFollowupInput").value;
         if (entry.contactId && fDate) {
           const c = contacts.find((x) => x.id === entry.contactId);
-          if (c) c.followup = fDate;
+          if (c) { c.followup = fDate; c.updatedAt = Date.now(); }
         }
       }
       closeModal("callLogModal");
@@ -2079,7 +2161,7 @@
 
     function clearContactFollowup(id) {
       const c = contacts.find((x) => x.id === id);
-      if (c) c.followup = "";
+      if (c) { c.followup = ""; c.updatedAt = Date.now(); }
       renderAll();
       showToast("Follow-up marked done");
     }
@@ -2324,6 +2406,7 @@
             match.address = match.address || val("address");
             match.notes = [match.notes, val("notes")].filter(Boolean).join(" | ");
             match.tags = Array.from(new Set([...(match.tags || []), ...tags]));
+            match.updatedAt = Date.now();
             updated++;
             return;
           }
@@ -2345,6 +2428,7 @@
           favorite: false,
           photo: "",
           createdAt: Date.now(),
+          updatedAt: Date.now(),
           lastCalledAt: 0
         };
         contacts.unshift(newContact);
@@ -2443,12 +2527,274 @@
 
     function wipeAllData() {
       if (!confirm("Are you sure? This will delete ALL contacts and call logs from this browser.")) return;
+      const now = Date.now();
+      contacts.forEach((c) => { deletedIds[c.id] = now; });
       contacts = [];
       callLogs = [];
       saveData();
       closeModal("settingsModal");
       renderAll();
       showToast("All data cleared");
+    }
+
+    // ---------- LIVE CLOUD SYNC (PRIVATE GITHUB GIST) ----------
+    const GIST_FILENAME = "smart-contacts-sync.json";
+
+    function checkSyncHash() {
+      const h = window.location.hash || "";
+      if (!h.startsWith("#sync=")) return false;
+      try {
+        const b64 = decodeURIComponent(h.slice(6));
+        const decoded = JSON.parse(decodeURIComponent(escape(atob(b64))));
+        if (decoded && decoded.t && decoded.g) {
+          cloudConfig.token = decoded.t;
+          cloudConfig.gistId = decoded.g;
+          localStorage.setItem(CLOUD_KEY, JSON.stringify(cloudConfig));
+          history.replaceState(null, "", window.location.pathname + window.location.search);
+          showToast("Phone/Device connected to Live Cloud Sync!");
+          return true;
+        }
+      } catch (e) {
+        console.error("Invalid sync link", e);
+      }
+      return false;
+    }
+
+    function updateSyncUI(statusMsg = "") {
+      const pill = document.getElementById("cloudSyncPill");
+      const syncBtn = document.getElementById("syncNowBtn");
+      const sub = document.getElementById("syncStatusText");
+      const connBox = document.getElementById("syncConnectedBox");
+      const meta = document.getElementById("syncMetaInfo");
+
+      if (cloudConfig.token && cloudConfig.gistId) {
+        syncBtn.classList.remove("hidden");
+        connBox.classList.remove("hidden");
+        if (isSyncing) {
+          pill.textContent = "🔄 Syncing...";
+          sub.textContent = "Syncing with cloud...";
+        } else if (statusMsg) {
+          pill.textContent = statusMsg;
+          sub.textContent = `${contacts.length} contacts • ${statusMsg}`;
+        } else {
+          const when = cloudConfig.lastSyncAt ? new Date(cloudConfig.lastSyncAt).toLocaleTimeString() : "Ready";
+          pill.textContent = "🟢 Live Sync";
+          sub.textContent = `${contacts.length} contacts • Synced ${when}`;
+        }
+        meta.textContent = `Gist ID: ${cloudConfig.gistId} • Last synced: ${cloudConfig.lastSyncAt ? new Date(cloudConfig.lastSyncAt).toLocaleString() : "Never"}`;
+      } else {
+        pill.textContent = "☁️ Sync Off";
+        syncBtn.classList.add("hidden");
+        connBox.classList.add("hidden");
+        sub.textContent = `${contacts.length} contacts on this device (Tap to sync)`;
+      }
+    }
+
+    function openCloudSyncModal() {
+      document.getElementById("syncTokenInput").value = cloudConfig.token || "";
+      document.getElementById("syncGistIdInput").value = cloudConfig.gistId || "";
+      updateSyncUI();
+      openModal("cloudSyncModal");
+    }
+
+    async function connectCloudSync() {
+      const token = document.getElementById("syncTokenInput").value.trim();
+      let gistId = document.getElementById("syncGistIdInput").value.trim();
+      if (!token) {
+        alert("Please enter your GitHub Personal Access Token (with gist scope).");
+        return;
+      }
+
+      isSyncing = true;
+      updateSyncUI();
+
+      try {
+        if (!gistId) {
+          const payload = {
+            description: "Personal Smart Contacts & Dialer Live Sync",
+            public: false,
+            files: {
+              [GIST_FILENAME]: {
+                content: JSON.stringify({ updatedAt: Date.now(), contacts, callLogs, deletedIds })
+              }
+            }
+          };
+          const res = await fetch("https://api.github.com/gists", {
+            method: "POST",
+            headers: {
+              "Authorization": `Bearer ${token}`,
+              "Accept": "application/vnd.github+json",
+              "Content-Type": "application/json"
+            },
+            body: JSON.stringify(payload)
+          });
+          if (!res.ok) throw new Error(`GitHub rejected token (${res.status})`);
+          const data = await res.json();
+          gistId = data.id;
+          cloudConfig = { token, gistId, lastSyncAt: Date.now() };
+          document.getElementById("syncGistIdInput").value = gistId;
+          saveData(false);
+          showToast("Private Cloud Sync created & uploaded!");
+        } else {
+          cloudConfig = { token, gistId, lastSyncAt: 0 };
+          await syncNow(false);
+        }
+      } catch (err) {
+        alert("Cloud Sync Error: " + err.message);
+      } finally {
+        isSyncing = false;
+        updateSyncUI();
+      }
+    }
+
+    function disconnectCloudSync() {
+      if (!confirm("Disconnect Cloud Sync from this browser? Your local contacts will remain.")) return;
+      cloudConfig = { token: "", gistId: "", lastSyncAt: 0 };
+      localStorage.removeItem(CLOUD_KEY);
+      updateSyncUI();
+      showToast("Cloud Sync disconnected");
+    }
+
+    function copyPhoneSyncLink() {
+      if (!cloudConfig.token || !cloudConfig.gistId) return;
+      const jsonStr = JSON.stringify({ g: cloudConfig.gistId, t: cloudConfig.token });
+      const b64 = btoa(unescape(encodeURIComponent(jsonStr)));
+      const url = `${window.location.origin}${window.location.pathname}#sync=${encodeURIComponent(b64)}`;
+      navigator.clipboard?.writeText(url);
+      showToast("Phone Setup Link copied! Open it on your phone.");
+    }
+
+    function scheduleCloudPush() {
+      clearTimeout(cloudPushTimer);
+      cloudPushTimer = setTimeout(() => {
+        pushCloudState(true);
+      }, 900);
+    }
+
+    function mergeCloudState(remote) {
+      if (!remote || typeof remote !== "object") return false;
+      let changed = false;
+
+      const rDel = remote.deletedIds || {};
+      Object.keys(rDel).forEach((id) => {
+        if (!deletedIds[id] || rDel[id] > deletedIds[id]) {
+          deletedIds[id] = rDel[id];
+        }
+      });
+
+      const byId = new Map();
+      contacts.forEach((c) => byId.set(c.id, c));
+
+      (remote.contacts || []).forEach((rc) => {
+        const delAt = deletedIds[rc.id] || 0;
+        const rUpd = rc.updatedAt || rc.createdAt || 0;
+        if (delAt > rUpd) return;
+
+        const lc = byId.get(rc.id);
+        if (!lc) {
+          byId.set(rc.id, rc);
+          changed = true;
+        } else {
+          const lUpd = lc.updatedAt || lc.createdAt || 0;
+          if (rUpd > lUpd) {
+            byId.set(rc.id, rc);
+            changed = true;
+          }
+        }
+      });
+
+      const mergedContacts = [];
+      byId.forEach((c, id) => {
+        const delAt = deletedIds[id] || 0;
+        const cUpd = c.updatedAt || c.createdAt || 0;
+        if (delAt > cUpd) {
+          changed = true;
+        } else {
+          mergedContacts.push(c);
+        }
+      });
+      contacts = mergedContacts;
+
+      const logMap = new Map();
+      callLogs.forEach((l) => logMap.set(l.id, l));
+      (remote.callLogs || []).forEach((rl) => {
+        if (!logMap.has(rl.id)) {
+          logMap.set(rl.id, rl);
+          changed = true;
+        }
+      });
+      callLogs = Array.from(logMap.values())
+        .sort((a, b) => (b.time || 0) - (a.time || 0))
+        .slice(0, 500);
+
+      return changed;
+    }
+
+    async function syncNow(silent = false) {
+      if (!cloudConfig.token || !cloudConfig.gistId || isSyncing) return;
+      isSyncing = true;
+      updateSyncUI();
+
+      try {
+        const res = await fetch(`https://api.github.com/gists/${cloudConfig.gistId}`, {
+          headers: {
+            "Authorization": `Bearer ${cloudConfig.token}`,
+            "Accept": "application/vnd.github+json"
+          },
+          cache: "no-store"
+        });
+        if (!res.ok) throw new Error(`Sync fetch failed (${res.status})`);
+        const gist = await res.json();
+        const fileObj = gist.files && gist.files[GIST_FILENAME];
+        let remote = null;
+        if (fileObj && fileObj.content) {
+          remote = JSON.parse(fileObj.content);
+        }
+
+        const localHad = contacts.length + callLogs.length;
+        mergeCloudState(remote);
+        cloudConfig.lastSyncAt = Date.now();
+        renderAll(false);
+
+        if (localHad > 0 || !remote) {
+          await pushCloudState(true);
+        }
+        if (!silent) showToast("Synced live with cloud!");
+      } catch (err) {
+        updateSyncUI("⚠️ Sync Err");
+        if (!silent) alert("Sync Error: " + err.message);
+      } finally {
+        isSyncing = false;
+        updateSyncUI();
+      }
+    }
+
+    async function pushCloudState(silent = true) {
+      if (!cloudConfig.token || !cloudConfig.gistId) return;
+      try {
+        const res = await fetch(`https://api.github.com/gists/${cloudConfig.gistId}`, {
+          method: "PATCH",
+          headers: {
+            "Authorization": `Bearer ${cloudConfig.token}`,
+            "Accept": "application/vnd.github+json",
+            "Content-Type": "application/json"
+          },
+          body: JSON.stringify({
+            files: {
+              [GIST_FILENAME]: {
+                content: JSON.stringify({ updatedAt: Date.now(), contacts, callLogs, deletedIds })
+              }
+            }
+          })
+        });
+        if (!res.ok) throw new Error(`Push failed (${res.status})`);
+        cloudConfig.lastSyncAt = Date.now();
+        localStorage.setItem(CLOUD_KEY, JSON.stringify(cloudConfig));
+        updateSyncUI();
+      } catch (err) {
+        updateSyncUI("⚠️ Sync Err");
+        if (!silent) showToast("Cloud push failed: " + err.message);
+      }
     }
 
     init();
