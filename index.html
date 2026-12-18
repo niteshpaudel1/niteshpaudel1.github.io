@@ -102,11 +102,11 @@
     nav {
       display: flex;
       align-items: center;
-      gap: 1.15rem;
+      gap: 0.9rem;
     }
 
     nav a {
-      font-size: 0.92rem;
+      font-size: 0.89rem;
       font-weight: 700;
       color: var(--muted);
       transition: color 0.2s ease;
@@ -452,6 +452,375 @@
       box-shadow: var(--shadow);
     }
 
+    /* Statement / Tribute Card */
+    .tribute-card {
+      background: linear-gradient(135deg, #f8fafc 0%, #ffffff 100%);
+      border: 1.5px solid #cbd5e1;
+      border-left: 6px solid var(--primary);
+      border-radius: var(--radius);
+      padding: 1.85rem;
+      box-shadow: var(--shadow);
+    }
+
+    .tribute-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-bottom: 0.9rem;
+    }
+
+    .tribute-badge {
+      display: inline-block;
+      background: var(--primary);
+      color: #ffffff;
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 0.3rem 0.9rem;
+      border-radius: 999px;
+    }
+
+    .tribute-date {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    .tribute-card h3 {
+      color: var(--primary);
+      font-size: 1.32rem;
+      margin-bottom: 0.9rem;
+    }
+
+    .tribute-layout {
+      display: grid;
+      grid-template-columns: 220px 1fr;
+      gap: 1.6rem;
+      align-items: start;
+    }
+
+    .tribute-photo-wrap {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 0.65rem;
+      box-shadow: 0 6px 18px rgba(15, 41, 74, 0.08);
+      text-align: center;
+    }
+
+    .tribute-photo {
+      width: 100%;
+      aspect-ratio: 4 / 4.2;
+      object-fit: cover;
+      object-position: center top;
+      border-radius: 8px;
+      display: block;
+      border: 2px solid #334155;
+    }
+
+    .tribute-caption {
+      margin-top: 0.55rem;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--primary);
+      line-height: 1.4;
+    }
+
+    .tribute-body p {
+      color: var(--text);
+      font-size: 0.99rem;
+      line-height: 1.82;
+      margin-bottom: 0.95rem;
+    }
+
+    .tribute-body p:last-child {
+      margin-bottom: 0;
+    }
+
+    .tribute-sign {
+      margin-top: 1.15rem;
+      padding-top: 0.9rem;
+      border-top: 1px solid var(--border);
+      font-weight: 700;
+      color: var(--primary);
+      font-size: 0.96rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .popup-reopen-btn {
+      border: 1px solid var(--primary);
+      background: var(--surface-alt);
+      color: var(--primary);
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 700;
+      padding: 0.42rem 0.9rem;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .popup-reopen-btn:hover {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    /* News & Condolence Popup Modal */
+    @keyframes newsFadeIn {
+      from { opacity: 0; transform: translateY(10px) scale(0.985); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .news-popup-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(11, 31, 58, 0.78);
+      backdrop-filter: blur(4px);
+      display: none;
+      place-items: center;
+      padding: 1rem;
+      z-index: 250;
+    }
+
+    .news-popup-overlay.open {
+      display: grid;
+    }
+
+    .news-popup-box {
+      background: #ffffff;
+      border-radius: 16px;
+      max-width: 840px;
+      width: 100%;
+      max-height: 90vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.45);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      animation: newsFadeIn 0.28s ease;
+    }
+
+    .news-popup-header {
+      background: linear-gradient(135deg, #0f294a 0%, #1c4173 62%, #8f1d2c 100%);
+      color: #ffffff;
+      padding: 0.95rem 1.35rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      flex-shrink: 0;
+    }
+
+    .news-popup-header-left {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.65rem;
+    }
+
+    .news-live-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      background: var(--crimson);
+      color: #ffffff;
+      font-size: 0.8rem;
+      font-weight: 800;
+      padding: 0.28rem 0.8rem;
+      border-radius: 999px;
+      letter-spacing: 0.3px;
+    }
+
+    .news-live-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #fde047;
+    }
+
+    .news-popup-date {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: #e2e8f0;
+    }
+
+    .news-popup-close {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      background: rgba(255, 255, 255, 0.14);
+      color: #ffffff;
+      font-size: 1.35rem;
+      line-height: 1;
+      font-weight: 700;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      transition: background 0.2s ease;
+    }
+
+    .news-popup-close:hover {
+      background: var(--crimson);
+    }
+
+    .news-popup-content {
+      padding: 1.5rem;
+      overflow-y: auto;
+    }
+
+    .news-popup-content h3 {
+      color: var(--primary);
+      font-size: 1.38rem;
+      margin-bottom: 0.85rem;
+    }
+
+    .news-popup-footer {
+      padding: 0.9rem 1.35rem;
+      background: var(--surface-alt);
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      flex-shrink: 0;
+    }
+
+    .news-popup-sign {
+      font-weight: 700;
+      color: var(--primary);
+      font-size: 0.95rem;
+    }
+
+    .news-popup-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+    }
+
+    .news-popup-btn {
+      padding: 0.55rem 1.15rem;
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: all 0.2s ease;
+    }
+
+    .news-popup-btn-primary {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    .news-popup-btn-primary:hover {
+      background: var(--primary-light);
+    }
+
+    .news-popup-btn-outline {
+      background: #ffffff;
+      color: var(--primary);
+      border-color: var(--border);
+    }
+
+    .news-popup-btn-outline:hover {
+      border-color: var(--primary);
+    }
+
+    /* Latest Updates Section */
+    .updates-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.25rem;
+    }
+
+    .update-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--primary);
+      border-radius: var(--radius);
+      padding: 1.4rem;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 0.85rem;
+    }
+
+    .update-card.featured {
+      border-top-color: var(--crimson);
+      background: linear-gradient(180deg, #fffafa 0%, #ffffff 100%);
+    }
+
+    .update-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+
+    .update-tag {
+      display: inline-block;
+      font-size: 0.76rem;
+      font-weight: 800;
+      padding: 0.24rem 0.72rem;
+      border-radius: 999px;
+      background: var(--surface-alt);
+      color: var(--primary);
+    }
+
+    .update-card.featured .update-tag {
+      background: var(--crimson-soft);
+      color: var(--crimson);
+    }
+
+    .update-date {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    .update-card h3 {
+      color: var(--primary);
+      font-size: 1.08rem;
+      line-height: 1.45;
+      margin-bottom: 0.4rem;
+    }
+
+    .update-card p {
+      color: var(--muted);
+      font-size: 0.92rem;
+      line-height: 1.65;
+    }
+
+    .update-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.65rem;
+      padding-top: 0.65rem;
+      border-top: 1px solid var(--border);
+    }
+
+    .update-link {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--crimson);
+    }
+
+    .update-link:hover {
+      text-decoration: underline;
+    }
+
     .election-badge {
       display: inline-block;
       background: var(--crimson);
@@ -609,6 +978,8 @@
       overflow: hidden;
       box-shadow: var(--shadow);
       cursor: pointer;
+      display: flex;
+      flex-direction: column;
       transition: transform 0.2s ease, box-shadow 0.2s ease;
     }
 
@@ -622,6 +993,32 @@
       aspect-ratio: 4 / 5;
       background: #e2e8f0;
       overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .photo-card.landscape .photo-thumb {
+      aspect-ratio: 3 / 2;
+    }
+
+    .photo-card.wide-banner {
+      grid-column: span 2;
+    }
+
+    .photo-card.wide-banner .photo-thumb {
+      aspect-ratio: 16 / 9;
+    }
+
+    .photo-card.wide-banner .photo-thumb img {
+      object-position: center 35%;
+    }
+
+    .photo-card.poster .photo-thumb {
+      background: #f8fafc;
+    }
+
+    .photo-card.poster .photo-thumb img {
+      object-fit: contain;
+      object-position: center;
     }
 
     .photo-card.featured-wide {
@@ -727,6 +1124,10 @@
     @media (max-width: 540px) {
       .gallery-grid {
         grid-template-columns: 1fr;
+      }
+
+      .photo-card.wide-banner {
+        grid-column: auto;
       }
     }
 
@@ -835,7 +1236,7 @@
 
     /* Clean Print / PDF Bio-Data Layout */
     @media print {
-      header, .btn-row, .filter-bar, .floating-actions, #gallery, #contact form, footer, .lightbox {
+      header, .btn-row, .filter-bar, .floating-actions, #gallery, #contact form, footer, .lightbox, .news-popup-overlay, .popup-reopen-btn {
         display: none !important;
       }
       body {
@@ -850,7 +1251,7 @@
         print-color-adjust: exact;
         padding: 1.5rem !important;
       }
-      .card, .timeline-item, .info-item, .election-card {
+      .card, .timeline-item, .info-item, .election-card, .tribute-card, .update-card {
         box-shadow: none !important;
         break-inside: avoid;
       }
@@ -896,8 +1297,14 @@
       .hero-grid,
       .grid-2,
       .grid-3,
-      .info-grid {
+      .info-grid,
+      .tribute-layout,
+      .updates-grid {
         grid-template-columns: 1fr;
+      }
+      .tribute-photo-wrap {
+        max-width: 240px;
+        margin: 0 auto;
       }
       .menu-btn {
         display: inline-block;
@@ -932,6 +1339,8 @@
       </a>
       <div class="nav-right">
         <nav id="navMenu">
+          <a href="#statements"><span data-lang-block="ne">समाचार</span><span data-lang-block="en">News</span></a>
+          <a href="#updates"><span data-lang-block="ne">अपडेट्स</span><span data-lang-block="en">Updates</span></a>
           <a href="#personal"><span data-lang-block="ne">व्यक्तिगत विवरण</span><span data-lang-block="en">Profile</span></a>
           <a href="#secretariat"><span data-lang-block="ne">राजकीय अनुभव</span><span data-lang-block="en">Secretariat</span></a>
           <a href="#career"><span data-lang-block="ne">राजनीतिक यात्रा</span><span data-lang-block="en">Career</span></a>
@@ -1035,6 +1444,203 @@
   </section>
 
   <main>
+    <!-- समाचार तथा श्रद्धाञ्जली / News & Condolences -->
+    <section id="statements">
+      <div class="section-head">
+        <div>
+          <span class="section-tag">
+            <span data-lang-block="ne">ताजा समाचार तथा समवेदना</span>
+            <span data-lang-block="en">News &amp; Condolences</span>
+          </span>
+          <h2 data-lang-block="ne">समाचार तथा श्रद्धाञ्जली</h2>
+          <h2 data-lang-block="en">News &amp; Condolences</h2>
+        </div>
+      </div>
+
+      <article class="tribute-card">
+        <div class="tribute-meta">
+          <span class="tribute-badge">
+            <span data-lang-block="ne">हार्दिक श्रद्धाञ्जली</span>
+            <span data-lang-block="en">Heartfelt Tribute</span>
+          </span>
+          <span class="tribute-date">
+            <span data-lang-block="ne">मिति: २०८३ पुस ३ गते</span>
+            <span data-lang-block="en">Date: Poush 3, 2083 B.S. (December 18, 2026)</span>
+          </span>
+        </div>
+
+        <div class="tribute-layout">
+          <figure class="tribute-photo-wrap">
+            <img class="tribute-photo" src="./assets/mahantha-thakur.jpg" alt="Mahantha Thakur" />
+            <figcaption class="tribute-caption">
+              <span data-lang-block="ne">वरिष्ठ राजनीतिज्ञ महन्थ ठाकुर</span>
+              <span data-lang-block="en">Senior Politician Mahantha Thakur</span>
+            </figcaption>
+          </figure>
+
+          <div>
+            <h3 data-lang-block="ne">हार्दिक श्रद्धाञ्जली</h3>
+            <h3 data-lang-block="en">Heartfelt Tribute &amp; Condolence</h3>
+
+            <div class="tribute-body" data-lang-block="ne">
+              <p>
+                वरिष्ठ राजनीतिज्ञ महन्थ ठाकुरको आज राति करिब १ बजे सुमेरु अस्पतालमा निधन भएको खबरले मलाई अत्यन्त मर्माहत बनाएको छ। उहाँको निधनले नेपाली राजनीति र मधेसको अधिकार, पहिचान तथा सम्मानका लागि लामो समयदेखि आवाज उठाउँदै आएको आन्दोलनलाई अपूरणीय क्षति पुगेको छ।
+              </p>
+              <p>
+                विद्यार्थी जीवनदेखि नै लोकतान्त्रिक राजनीतिमा सक्रिय रहनुभएका उहाँले नेपाली कांग्रेसमा लामो समय काम गर्दै पार्टीको नेतृत्व तहसम्म पुग्नुभयो। पछि मधेसकेन्द्रित राजनीतिमा लागेर तराई–मधेस लोकतान्त्रिक पार्टी स्थापना गर्नुभयो र मधेसका मुद्दालाई राष्ट्रिय राजनीतिक बहसको केन्द्रमा ल्याउन महत्वपूर्ण भूमिका निर्वाह गर्नुभयो। मधेस आन्दोलनका क्रममा उहाँले संघीयता, समावेशिता, समान प्रतिनिधित्व र मधेसी समुदायको अधिकारका पक्षमा निरन्तर आवाज उठाउनुभयो। संवाद र राजनीतिक प्रक्रियामार्फत आफ्ना माग अघि बढाउने उहाँको प्रयास पनि उहाँको सार्वजनिक जीवनको महत्वपूर्ण पाटो रह्यो।
+              </p>
+              <p>
+                उहाँका विचार र राजनीतिक निर्णयबारे फरक मत हुन सक्छन्, तर लोकतान्त्रिक आन्दोलन, मधेसको राजनीतिक चेतना र राष्ट्रिय राजनीतिमा उहाँले पुर्‍याउनुभएको योगदान स्मरणीय रहनेछ। उहाँको लामो राजनीतिक यात्रा र सार्वजनिक जीवनका अनुभवले नेपाली राजनीतिमा आफ्नो छुट्टै छाप छोडेका छन्।
+              </p>
+              <p>
+                यस दुःखद घडीमा शोकसन्तप्त परिवारजन, आफन्त, सहकर्मी, समर्थक र शुभेच्छुकहरूप्रति हार्दिक समवेदना व्यक्त गर्दछु। दिवंगत आत्माको चिरशान्तिको कामना गर्दै उहाँका परिवारजनलाई यो अपूरणीय क्षति सहन सक्ने शक्ति मिलोस् भनी प्रार्थना गर्दछु। उहाँले मधेसको अधिकार, पहिचान र समावेशिताका लागि गर्नुभएको संघर्ष तथा योगदान सधैँ स्मरणीय रहनेछ।
+              </p>
+            </div>
+
+            <div class="tribute-body" data-lang-block="en">
+              <p>
+                I am deeply grieved by the news of the passing of senior politician Mahantha Thakur at around 1:00 AM last night at Sumeru Hospital. His demise is an irreparable loss to Nepali politics and to the movement that has long raised its voice for the rights, identity, and dignity of Madhesh.
+              </p>
+              <p>
+                Active in democratic politics since his student days, he worked for a long time in the Nepali Congress and rose to the party's leadership level. Later, entering Madhesh-centric politics, he founded the Tarai-Madhesh Loktantrik Party and played a vital role in bringing Madhesh issues to the center of national political discourse. During the Madhesh movement, he consistently raised his voice for federalism, inclusion, equal representation, and the rights of the Madheshi community. His efforts to advance demands through dialogue and the political process also remained an important part of his public life.
+              </p>
+              <p>
+                There may be differing opinions regarding his views and political decisions, yet his contributions to the democratic movement, Madhesh's political consciousness, and national politics will remain memorable. His long political journey and experiences in public life have left a distinct mark on Nepali politics.
+              </p>
+              <p>
+                In this hour of grief, I extend my heartfelt condolences to the bereaved family, relatives, colleagues, supporters, and well-wishers. Praying for the eternal peace of the departed soul, I wish his family strength to bear this irreparable loss. His struggle and contributions for the rights, identity, and inclusion of Madhesh will always be remembered.
+              </p>
+            </div>
+
+            <div class="tribute-sign">
+              <div>
+                <span data-lang-block="ne">&mdash; नितेश पौडेल</span>
+                <span data-lang-block="en">&mdash; Nitesh Paudel</span>
+              </div>
+              <button type="button" id="openNewsPopupBtn" class="popup-reopen-btn">
+                <span data-lang-block="ne">समाचार पपअपमा हेर्नुहोस्</span>
+                <span data-lang-block="en">Open News Popup</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- अपडेट्स / Latest Updates -->
+    <section id="updates">
+      <div class="section-head">
+        <div>
+          <span class="section-tag">
+            <span data-lang-block="ne">ताजा जानकारी</span>
+            <span data-lang-block="en">Latest Updates</span>
+          </span>
+          <h2 data-lang-block="ne">अपडेट्स (Latest Updates)</h2>
+          <h2 data-lang-block="en">Latest Updates</h2>
+        </div>
+        <p class="section-sub" data-lang-block="ne">
+          नितेश पौडेलका समसामयिक वक्तव्य, गतिविधि र ताजा अपडेटहरू यहाँ क्रमशः राखिन्छन्।
+        </p>
+        <p class="section-sub" data-lang-block="en">
+          Recent statements, activities, and latest updates from Nitesh Paudel are posted here.
+        </p>
+      </div>
+
+      <div class="updates-grid">
+        <!-- भविष्यका ताजा अपडेटहरू यहाँ माथि थप्नुहोस् / Add future latest updates at the top here -->
+        <article class="update-card featured">
+          <div>
+            <div class="update-top">
+              <span class="update-tag">
+                <span data-lang-block="ne">ताजा अपडेट &bull; श्रद्धाञ्जली</span>
+                <span data-lang-block="en">Latest &bull; Condolence</span>
+              </span>
+              <span class="update-date">
+                <span data-lang-block="ne">२०८३ पुस ३ गते</span>
+                <span data-lang-block="en">Poush 3, 2083 B.S.</span>
+              </span>
+            </div>
+            <h3 data-lang-block="ne">वरिष्ठ राजनीतिज्ञ महन्थ ठाकुरप्रति हार्दिक श्रद्धाञ्जली</h3>
+            <h3 data-lang-block="en">Heartfelt Tribute to Senior Politician Mahantha Thakur</h3>
+            <p data-lang-block="ne">
+              वरिष्ठ राजनीतिज्ञ महन्थ ठाकुरको निधनप्रति गहिरो दुःख व्यक्त गर्दै लोकतान्त्रिक आन्दोलन र मधेसको अधिकारका लागि उहाँले पुर्‍याउनुभएको योगदानको स्मरणसहित हार्दिक समवेदना।
+            </p>
+            <p data-lang-block="en">
+              Expressing deep sorrow on the passing of senior politician Mahantha Thakur and remembering his lifelong contribution to Nepal's democratic movement and Madhesh's rights.
+            </p>
+          </div>
+          <div class="update-actions">
+            <button type="button" class="popup-reopen-btn open-news-popup-trigger">
+              <span data-lang-block="ne">पपअपमा हेर्नुहोस्</span>
+              <span data-lang-block="en">Read in Popup</span>
+            </button>
+            <a href="#statements" class="update-link">
+              <span data-lang-block="ne">पूरा सन्देश पढ्नुहोस् &rarr;</span>
+              <span data-lang-block="en">Read Full Note &rarr;</span>
+            </a>
+          </div>
+        </article>
+
+        <article class="update-card">
+          <div>
+            <div class="update-top">
+              <span class="update-tag">
+                <span data-lang-block="ne">सङ्गठन र जनसंवाद</span>
+                <span data-lang-block="en">Organisation &amp; Outreach</span>
+              </span>
+              <span class="update-date">
+                <span data-lang-block="ne">काठमाडौँ–२</span>
+                <span data-lang-block="en">Kathmandu–2</span>
+              </span>
+            </div>
+            <h3 data-lang-block="ne">केन्द्रीय समिति तथा क्षेत्रीय जनसम्पर्क अभियान</h3>
+            <h3 data-lang-block="en">Central Committee &amp; Constituency Outreach</h3>
+            <p data-lang-block="ne">
+              नेपाली कम्युनिस्ट पार्टी (नेकपा) को केन्द्रीय समिति सदस्यको रूपमा पुस्तान्तरण, सुशासन र सामाजिक न्यायका एजेन्डासहित काठमाडौँ–२ मा निरन्तर जनसंवाद।
+            </p>
+            <p data-lang-block="en">
+              Active public engagement in Kathmandu–2 as a Central Committee Member of the Nepali Communist Party (NCP), advocating generational leadership, good governance, and social justice.
+            </p>
+          </div>
+          <div class="update-actions">
+            <a href="#career" class="update-link">
+              <span data-lang-block="ne">राजनीतिक यात्रा हेर्नुहोस् &rarr;</span>
+              <span data-lang-block="en">Explore Career &rarr;</span>
+            </a>
+          </div>
+        </article>
+
+        <article class="update-card">
+          <div>
+            <div class="update-top">
+              <span class="update-tag">
+                <span data-lang-block="ne">वेबसाइट अपडेट</span>
+                <span data-lang-block="en">Website Update</span>
+              </span>
+              <span class="update-date">
+                <span data-lang-block="ne">आधिकारिक पोर्टल</span>
+                <span data-lang-block="en">Official Portal</span>
+              </span>
+            </div>
+            <h3 data-lang-block="ne">द्विभाषी प्रोफाइल, बायोडाटा PDF र प्रत्यक्ष सम्पर्क</h3>
+            <h3 data-lang-block="en">Bilingual Profile, Bio-Data PDF &amp; Direct Contact</h3>
+            <p data-lang-block="ne">
+              नेपाली र English भाषा छनोट, फोटो ग्यालरी, बायोडाटा PDF प्रिन्ट, र WhatsApp / ईमेलमार्फत सिधै सुझाव पठाउने सुविधा अद्यावधिक गरिएको छ।
+            </p>
+            <p data-lang-block="en">
+              Includes Nepali/English language switching, photo gallery, printable Bio-Data PDF, vCard download, and direct messaging via WhatsApp and Email.
+            </p>
+          </div>
+          <div class="update-actions">
+            <a href="#contact" class="update-link">
+              <span data-lang-block="ne">सम्पर्क गर्नुहोस् &rarr;</span>
+              <span data-lang-block="en">Contact Now &rarr;</span>
+            </a>
+          </div>
+        </article>
+      </div>
+    </section>
+
     <!-- १. व्यक्तिगत विवरण / 1. Personal Profile -->
     <section id="personal">
       <div class="section-head">
@@ -1390,13 +1996,16 @@
         </div>
         <div class="filter-bar" role="tablist" aria-label="Gallery filter">
           <button class="filter-btn g-filter active" data-gfilter="all">
-            <span data-lang-block="ne">सबै (१०)</span><span data-lang-block="en">All (10)</span>
+            <span data-lang-block="ne">सबै (४५)</span><span data-lang-block="en">All (45)</span>
           </button>
           <button class="filter-btn g-filter" data-gfilter="portrait">
-            <span data-lang-block="ne">व्यक्तिगत पोर्ट्रेट</span><span data-lang-block="en">Portraits</span>
+            <span data-lang-block="ne">व्यक्तिगत पोर्ट्रेट (८)</span><span data-lang-block="en">Portraits (8)</span>
           </button>
           <button class="filter-btn g-filter" data-gfilter="election">
-            <span data-lang-block="ne">निर्वाचन २०८२</span><span data-lang-block="en">Election 2082</span>
+            <span data-lang-block="ne">निर्वाचन र घरदैलो (२२)</span><span data-lang-block="en">Election &amp; Campaign (22)</span>
+          </button>
+          <button class="filter-btn g-filter" data-gfilter="program">
+            <span data-lang-block="ne">सभा र कार्यक्रम (१५)</span><span data-lang-block="en">Rallies &amp; Programs (15)</span>
           </button>
         </div>
       </div>
@@ -1426,6 +2035,7 @@
           </div>
         </article>
 
+        <!-- व्यक्तिगत पोर्ट्रेट / Personal Portraits -->
         <article class="photo-card" data-gcat="portrait" data-title-ne="नमस्ते पोज — स्टुडियो पोर्ट्रेट" data-title-en="Namaste Pose — Studio Portrait">
           <div class="photo-thumb">
             <img src="./assets/profile-namaste.jpg" alt="Nitesh Paudel Namaste Portrait" />
@@ -1438,21 +2048,33 @@
           </div>
         </article>
 
-        <article class="photo-card" data-gcat="election" data-title-ne="प्रतिनिधि सभा निर्वाचन २०८२ — काठमाडौँ क्षेत्र नं. २ पोस्टर" data-title-en="House of Representatives Election 2082 — Kathmandu-2 Poster">
+        <article class="photo-card" data-gcat="portrait" data-title-ne="औपचारिक कालो ब्लेजर पोर्ट्रेट" data-title-en="Formal Black Blazer Portrait">
           <div class="photo-thumb">
-            <img src="./assets/election-poster.jpg" alt="Nitesh Paudel 2082 Election Poster" />
+            <img loading="lazy" src="./assets/portrait-black-blazer.jpg" alt="Nitesh Paudel Black Blazer Portrait" />
           </div>
           <div class="photo-caption">
-            <strong data-lang-block="ne">निर्वाचन २०८२ पोस्टर</strong>
-            <strong data-lang-block="en">Election 2082 Poster</strong>
-            <span data-lang-block="ne">काठमाडौँ क्षेत्र नं. २ (तारा चिन्ह)</span>
-            <span data-lang-block="en">Kathmandu-2 (Star Symbol)</span>
+            <strong data-lang-block="ne">कालो ब्लेजर पोर्ट्रेट</strong>
+            <strong data-lang-block="en">Black Blazer Portrait</strong>
+            <span data-lang-block="ne">औपचारिक व्यक्तिगत तस्बिर</span>
+            <span data-lang-block="en">Formal Personal Portrait</span>
+          </div>
+        </article>
+
+        <article class="photo-card" data-gcat="portrait" data-title-ne="पहाडी दृश्यावलोकन तथा बाहिरी पोर्ट्रेट" data-title-en="Hillside Scenic Outdoor Portrait">
+          <div class="photo-thumb">
+            <img loading="lazy" src="./assets/portrait-hillside.jpg" alt="Nitesh Paudel Hillside Portrait" />
+          </div>
+          <div class="photo-caption">
+            <strong data-lang-block="ne">प्रकृति र बाहिरी पोर्ट्रेट</strong>
+            <strong data-lang-block="en">Outdoor Scenic Portrait</strong>
+            <span data-lang-block="ne">फिल्ड भ्रमणको अवसरमा लिइएको तस्बिर</span>
+            <span data-lang-block="en">Candid Field Visit Portrait</span>
           </div>
         </article>
 
         <article class="photo-card" data-gcat="portrait" data-title-ne="औपचारिक ब्लेजर पोर्ट्रेट" data-title-en="Formal Blazer Portrait">
           <div class="photo-thumb">
-            <img src="./assets/blazer-portrait.jpg" alt="Nitesh Paudel Formal Blazer" />
+            <img loading="lazy" src="./assets/blazer-portrait.jpg" alt="Nitesh Paudel Formal Blazer" />
           </div>
           <div class="photo-caption">
             <strong data-lang-block="ne">औपचारिक पोर्ट्रेट</strong>
@@ -1464,7 +2086,7 @@
 
         <article class="photo-card" data-gcat="portrait" data-title-ne="रातो तारा टोपीसहित पोर्ट्रेट" data-title-en="Portrait with Red Star Cap">
           <div class="photo-thumb">
-            <img src="./assets/red-star-cap.jpg" alt="Nitesh Paudel Red Star Cap" />
+            <img loading="lazy" src="./assets/red-star-cap.jpg" alt="Nitesh Paudel Red Star Cap" />
           </div>
           <div class="photo-caption">
             <strong data-lang-block="ne">रातो तारा टोपी पोर्ट्रेट</strong>
@@ -1476,7 +2098,7 @@
 
         <article class="photo-card" data-gcat="portrait" data-title-ne="मुस्कानसहितको स्टुडियो पोर्ट्रेट" data-title-en="Smiling Studio Portrait">
           <div class="photo-thumb">
-            <img src="./assets/studio-smile.jpg" alt="Nitesh Paudel Smiling Portrait" />
+            <img loading="lazy" src="./assets/studio-smile.jpg" alt="Nitesh Paudel Smiling Portrait" />
           </div>
           <div class="photo-caption">
             <strong data-lang-block="ne">स्टुडियो क्लोजअप पोर्ट्रेट</strong>
@@ -1486,21 +2108,9 @@
           </div>
         </article>
 
-        <article class="photo-card" data-gcat="election" data-title-ne="काठमाडौँ क्षेत्र नं. २ — निर्वाचन आयोग उम्मेदवार विवरण (२०८२)" data-title-en="Kathmandu Constituency-2 — Election Commission Candidate Infographic (2082)">
-          <div class="photo-thumb">
-            <img style="object-fit:contain; background:#f8fafc;" src="./assets/ktm2-candidates.jpg" alt="KTM-2 Candidate List 2082" />
-          </div>
-          <div class="photo-caption">
-            <strong data-lang-block="ne">काठमाडौँ–२ उम्मेदवार नामावली</strong>
-            <strong data-lang-block="en">KTM-2 Candidate List (2082)</strong>
-            <span data-lang-block="ne">निर्वाचन आयोग इन्फोग्राफिक</span>
-            <span data-lang-block="en">Election Commission Data</span>
-          </div>
-        </article>
-
         <article class="photo-card" data-gcat="portrait" data-title-ne="औपचारिक ज्याकेट पोर्ट्रेट" data-title-en="Jacket Studio Portrait">
           <div class="photo-thumb">
-            <img src="./assets/jacket-portrait.jpg" alt="Nitesh Paudel Jacket Portrait" />
+            <img loading="lazy" src="./assets/jacket-portrait.jpg" alt="Nitesh Paudel Jacket Portrait" />
           </div>
           <div class="photo-caption">
             <strong data-lang-block="ne">ज्याकेट स्टुडियो पोर्ट्रेट</strong>
@@ -1510,15 +2120,438 @@
           </div>
         </article>
 
-        <article class="photo-card" data-gcat="election" data-title-ne="उम्मेदवार आधिकारिक हेडशट" data-title-en="Official Candidate Headshot">
+        <!-- निर्वाचन पोस्टर तथा सामग्री / Election Posters & Visuals -->
+        <article class="photo-card poster" data-gcat="election" data-title-ne="उम्मेदवार आधिकारिक हेडशट" data-title-en="Official Candidate Headshot">
           <div class="photo-thumb">
-            <img src="./assets/official-headshot.jpg" alt="Nitesh Paudel Official Headshot" />
+            <img loading="lazy" src="./assets/official-headshot.jpg" alt="Nitesh Paudel Official Headshot" />
           </div>
           <div class="photo-caption">
             <strong data-lang-block="ne">आधिकारिक उम्मेदवार हेडशट</strong>
             <strong data-lang-block="en">Official Candidate Headshot</strong>
             <span data-lang-block="ne">निर्वाचन तथा कागजात प्रयोजन</span>
             <span data-lang-block="en">Official Portrait</span>
+          </div>
+        </article>
+
+        <article class="photo-card poster" data-gcat="election" data-title-ne="प्रतिनिधि सभा निर्वाचन २०८२ — काठमाडौँ क्षेत्र नं. २ पोस्टर" data-title-en="House of Representatives Election 2082 — Kathmandu-2 Poster">
+          <div class="photo-thumb">
+            <img loading="lazy" src="./assets/election-poster.jpg" alt="Nitesh Paudel 2082 Election Poster" />
+          </div>
+          <div class="photo-caption">
+            <strong data-lang-block="ne">निर्वाचन २०८२ पोस्टर</strong>
+            <strong data-lang-block="en">Election 2082 Poster</strong>
+            <span data-lang-block="ne">काठमाडौँ क्षेत्र नं. २ (तारा चिन्ह)</span>
+            <span data-lang-block="en">Kathmandu-2 (Star Symbol)</span>
+          </div>
+        </article>
+
+        <article class="photo-card poster" data-gcat="election" data-title-ne="भनिदिनु हजुर सारालाई, यसपाली भोट तारालाई — रातो तारा पोस्टर" data-title-en="Vote for Star — Kathmandu-2 Red Star Campaign Poster">
+          <div class="photo-thumb">
+            <img loading="lazy" src="./assets/poster-red-star.jpg" alt="Nitesh Paudel Red Star Poster" />
+          </div>
+          <div class="photo-caption">
+            <strong data-lang-block="ne">भोट तारालाई — चुनावी पोस्टर</strong>
+            <strong data-lang-block="en">Red Star Campaign Poster</strong>
+            <span data-lang-block="ne">काठमाडौँ क्षेत्र नं. २ (नेकपा)</span>
+            <span data-lang-block="en">Kathmandu-2 Candidate Poster</span>
+          </div>
+        </article>
+
+        <article class="photo-card poster" data-gcat="election" data-title-ne="लोकतन्त्र, सुशासन र समाजवाद प्रतिबद्धता पोस्टर" data-title-en="Democracy, Good Governance &amp; Socialism Pledge Poster">
+          <div class="photo-thumb">
+            <img loading="lazy" src="./assets/poster-manifesto-pledge.jpg" alt="Nitesh Paudel Manifesto Pledge Poster" />
+          </div>
+          <div class="photo-caption">
+            <strong data-lang-block="ne">सङ्कल्प तथा प्रतिबद्धता पोस्टर</strong>
+            <strong data-lang-block="en">Manifesto Pledge Poster</strong>
+            <span data-lang-block="ne">सुशासन, रोजगारी र सामाजिक रूपान्तरण</span>
+            <span data-lang-block="en">Good Governance &amp; Transformation</span>
+          </div>
+        </article>
+
+        <article class="photo-card poster" data-gcat="election" data-title-ne="यसपाली भोट तारालाई — नीलो पृष्ठभूमि मतपत्र पोस्टर" data-title-en="Vote for Star — Campaign &amp; Ballot Symbol Poster">
+          <div class="photo-thumb">
+            <img loading="lazy" src="./assets/poster-blue-ballot.jpg" alt="Nitesh Paudel Blue Ballot Poster" />
+          </div>
+          <div class="photo-caption">
+            <strong data-lang-block="ne">तारा र मतपत्र चिन्ह पोस्टर</strong>
+            <strong data-lang-block="en">Star &amp; Ballot Symbol Poster</strong>
+            <span data-lang-block="ne">काठमाडौँ क्षेत्र नं. २ अभियान</span>
+            <span data-lang-block="en">Kathmandu-2 Campaign Graphic</span>
+          </div>
+        </article>
+
+        <article class="photo-card poster" data-gcat="election" data-title-ne="फागुन २१ — तारामा मतदान प्रत्यक्ष उम्मेदवार पोस्टर" data-title-en="Fagun 21 — Vote for Star Direct Candidate Poster">
+          <div class="photo-thumb">
+            <img loading="lazy" src="./assets/poster-fagun21-vote.jpg" alt="Nitesh Paudel Fagun 21 Vote Poster" />
+          </div>
+          <div class="photo-caption">
+            <strong data-lang-block="ne">फागुन २१ — तारामा मतदान</strong>
+            <strong data-lang-block="en">Fagun 21 Vote Poster</strong>
+            <span data-lang-block="ne">प्रत्यक्ष उम्मेदवार, काठमाडौँ–२</span>
+            <span data-lang-block="en">Direct Candidate, Kathmandu-2</span>
+          </div>
+        </article>
+
+        <article class="photo-card poster" data-gcat="election" data-title-ne="भनिदिनु हजुर सारालाई — गोल्डन स्टार पोस्टर" data-title-en="Golden Star Election Poster — Kathmandu-2">
+          <div class="photo-thumb">
+            <img loading="lazy" src="./assets/poster-star-gold.jpg" alt="Nitesh Paudel Golden Star Poster" />
+          </div>
+          <div class="photo-caption">
+            <strong data-lang-block="ne">गोल्डन स्टार चुनावी पोस्टर</strong>
+            <strong data-lang-block="en">Golden Star Poster</strong>
+            <span data-lang-block="ne">तारा चिन्ह निर्वाचन प्रचार</span>
+            <span data-lang-block="en">Star Symbol Campaign Design</span>
+          </div>
+        </article>
+
+        <article class="photo-card poster" data-gcat="election" data-title-ne="विकासको आधार, समृद्ध काठमाडौँको शिल्पकार — QR पोस्टर" data-title-en="Architect of Prosperous Kathmandu — QR Campaign Poster">
+          <div class="photo-thumb">
+            <img loading="lazy" src="./assets/poster-shilpakar-qr.jpg" alt="Nitesh Paudel Shilpakar QR Poster" />
+          </div>
+          <div class="photo-caption">
+            <strong data-lang-block="ne">समृद्ध काठमाडौँको शिल्पकार</strong>
+            <strong data-lang-block="en">Prosperous Kathmandu Poster</strong>
+            <span data-lang-block="ne">प्रतिनिधि सभा उम्मेदवार (काठमाडौँ–२)</span>
+            <span data-lang-block="en">Candidate Vision Graphic</span>
+          </div>
+        </article>
+
+        <!-- घरदैलो तथा चुनावी जनसम्पर्क / Door-to-Door & Campaign Field Photos -->
+        <article class="photo-card landscape" data-gcat="election" data-title-ne="काठमाडौँ क्षेत्र नं. २ — निर्वाचन आयोग उम्मेदवार विवरण (२०८२)" data-title-en="Kathmandu Constituency-2 — Election Commission Candidate Infographic (2082)">
+          <div class="photo-thumb" style="background:#f8fafc;">
+            <img loading="lazy" style="object-fit:contain; object-position:center;" src="./assets/ktm2-candidates.jpg" alt="KTM-2 Candidate List 2082" />
+          </div>
+          <div class="photo-caption">
+            <strong data-lang-block="ne">काठमाडौँ–२ उम्मेदवार नामावली</strong>
+            <strong data-lang-block="en">KTM-2 Candidate List (2082)</strong>
+            <span data-lang-block="ne">निर्वाचन आयोग इन्फोग्राफिक</span>
+            <span data-lang-block="en">Election Commission Data</span>
+          </div>
+        </article>
+
+        <article class="photo-card landscape" data-gcat="election" data-title-ne="घरदैलो अभियान — स्थानीय नागरिकसँग अभिवादन" data-title-en="Door-to-Door Campaign — Greeting Local Citizens">
+          <div class="photo-thumb">
+            <img loading="lazy" src="./assets/campaign-doortodoor-1.jpg" alt="Door to door campaign greeting citizens" />
+          </div>
+          <div class="photo-caption">
+            <strong data-lang-block="ne">घरदैलो अभियान — जनसम्पर्क</strong>
+            <strong data-lang-block="en">Door-to-Door Outreach</strong>
+            <span data-lang-block="ne">टोल–टोलमा मतदातासँग प्रत्यक्ष भेटघाट</span>
+            <span data-lang-block="en">Direct Interaction with Voters</span>
+          </div>
+        </article>
+
+        <article class="photo-card landscape" data-gcat="election" data-title-ne="स्थानीय मतदाता र महिलाहरूसँग आत्मीय भेटघाट" data-title-en="Warm Interaction with Local Voters During Campaign">
+          <div class="photo-thumb">
+            <img loading="lazy" src="./assets/campaign-doortodoor-2.jpg" alt="Meeting local voters during campaign" />
+          </div>
+          <div class="photo-caption">
+            <strong data-lang-block="ne">मतदातासँग आत्मीय संवाद</strong>
+            <strong data-lang-block="en">Voter Dialogue &amp; Smile</strong>
+            <span data-lang-block="ne">घरदैलोका क्रममा जनसमर्थन र उत्साह</span>
+            <span data-lang-block="en">Community Warmth During Walk</span>
+          </div>
+        </article>
+
+        <article class="photo-card landscape" data-gcat="election" data-title-ne="काठमाडौँ महानगर–३२ निर्वाचन परिचालन र्‍याली" data-title-en="Kathmandu Ward-32 Election Mobilization Rally">
+          <div class="photo-thumb">
+            <img loading="lazy" src="./assets/campaign-ward32-banner.jpg" alt="Kathmandu Ward 32 campaign banner rally" />
+          </div>
+          <div class="photo-caption">
+            <strong data-lang-block="ne">वडा नं. ३२ निर्वाचन परिचालन र्‍याली</strong>
+            <strong data-lang-block="en">Ward-32 Mobilization Rally</strong>
+            <span data-lang-block="ne">ब्यानर र तारा झण्डासहित चुनावी अभियान</span>
+            <span data-lang-block="en">Campaign Banner &amp; Star Flags</span>
+          </div>
+        </article>
+
+        <article class="photo-card landscape" data-gcat="election" data-title-ne="ज्येष्ठ नागरिकसँग नमस्ते र आत्मीय संवाद" data-title-en="Greeting Senior Citizen During Door-to-Door Visit">
+          <div class="photo-thumb">
+            <img loading="lazy" src="./assets/campaign-elder-greeting.jpg" alt="Greeting senior citizen in campaign" />
+          </div>
+          <div class="photo-caption">
+            <strong data-lang-block="ne">ज्येष्ठ नागरिकसँग अभिवादन</strong>
+            <strong data-lang-block="en">Senior Citizen Greeting</strong>
+            <span data-lang-block="ne">सडक र बजार क्षेत्रमा जनसम्पर्क</span>
+            <span data-lang-block="en">Respectful Street Outreach</span>
+          </div>
+        </article>
+
+        <article class="photo-card landscape" data-gcat="election" data-title-ne="कोटेश्वर घरदैलो तथा टोल जनसम्पर्क" data-title-en="Koteshwor Home-to-Home Campaign Visit">
+          <div class="photo-thumb">
+            <img loading="lazy" src="./assets/campaign-home-gate.jpg" alt="Home gate campaign greeting" />
+          </div>
+          <div class="photo-caption">
+            <strong data-lang-block="ne">टोल–घरदैलो जनसम्पर्क</strong>
+            <strong data-lang-block="en">Home-to-Home Outreach</strong>
+            <span data-lang-block="ne">घरआँगनमै पुगेर मतदातासँग भेटघाट</span>
+            <span data-lang-block="en">Meeting Residents at Doorstep</span>
+          </div>
+        </article>
+
+        <article class="photo-card landscape" data-gcat="election" data-title-ne="तारा झण्डा र समर्थकसहितको विशाल र्‍याली" data-title-en="Campaign Rally with Star Flags &amp; Supporters">
+          <div class="photo-thumb">
+            <img loading="lazy" src="./assets/campaign-star-flags.jpg" alt="Group rally with star flags" />
+          </div>
+          <div class="photo-caption">
+            <strong data-lang-block="ne">समर्थक र झण्डासहित चुनावी र्‍याली</strong>
+            <strong data-lang-block="en">Supporters &amp; Flag March</strong>
+            <span data-lang-block="ne">स्थानीय युवा र कार्यकर्ताको उत्साहजनक साथ</span>
+            <span data-lang-block="en">Collective Campaign Mobilization</span>
+          </div>
+        </article>
+
+        <article class="photo-card landscape" data-gcat="election" data-title-ne="काठमाडौँ–२ को ग्रामीण भेगमा ज्येष्ठ नागरिकसँग भेटघाट" data-title-en="Meeting Village Elders in Rural Kathmandu-2">
+          <div class="photo-thumb">
+            <img loading="lazy" src="./assets/campaign-hill-elder.jpg" alt="Meeting elder in hill village" />
+          </div>
+          <div class="photo-caption">
+            <strong data-lang-block="ne">बस्ती र गाउँमा जनसम्पर्क</strong>
+            <strong data-lang-block="en">Rural Settlement Outreach</strong>
+            <span data-lang-block="ne">अभिभावकहरूको अनुभव र सुझाव सुन्दै</span>
+            <span data-lang-block="en">Listening to Village Elders</span>
+          </div>
+        </article>
+
+        <article class="photo-card landscape" data-gcat="election" data-title-ne="ज्येष्ठ नागरिकबाट खादा र आशीर्वाद ग्रहण" data-title-en="Receiving Khada &amp; Blessings from Senior Elder">
+          <div class="photo-thumb">
+            <img loading="lazy" src="./assets/campaign-blessing-khada.jpg" alt="Elder honoring Nitesh Paudel with khada" />
+          </div>
+          <div class="photo-caption">
+            <strong data-lang-block="ne">खादा तथा आशीर्वाद ग्रहण</strong>
+            <strong data-lang-block="en">Khada &amp; Elder Blessings</strong>
+            <span data-lang-block="ne">स्थानीय अभिभावकबाट सम्मान र शुभेच्छा</span>
+            <span data-lang-block="en">Warm Community Welcome</span>
+          </div>
+        </article>
+
+        <article class="photo-card landscape" data-gcat="election" data-title-ne="अभिभावकको चरणस्पर्श र विजयको आशीर्वाद" data-title-en="Bowing for Blessings from Senior Elder">
+          <div class="photo-thumb">
+            <img loading="lazy" src="./assets/campaign-blessing-bow.jpg" alt="Bowing for blessing from elder" />
+          </div>
+          <div class="photo-caption">
+            <strong data-lang-block="ne">अभिभावकबाट विजयको आशीर्वाद</strong>
+            <strong data-lang-block="en">Seeking Elder Blessings</strong>
+            <span data-lang-block="ne">संस्कार, सम्मान र जनआशीर्वाद</span>
+            <span data-lang-block="en">Tradition, Respect &amp; Support</span>
+          </div>
+        </article>
+
+        <article class="photo-card landscape" data-gcat="election" data-title-ne="ज्येष्ठ नागरिकबाट टीका र माला ग्रहण" data-title-en="Receiving Tika &amp; Garland Blessings Indoors">
+          <div class="photo-thumb">
+            <img loading="lazy" src="./assets/campaign-blessing-tika.jpg" alt="Receiving tika blessing from senior elder" />
+          </div>
+          <div class="photo-caption">
+            <strong data-lang-block="ne">टीका, माला र शुभकामना</strong>
+            <strong data-lang-block="en">Tika &amp; Garland Blessings</strong>
+            <span data-lang-block="ne">घरभित्रै ज्येष्ठ नागरिकको आशीर्वाद</span>
+            <span data-lang-block="en">Heartfelt Blessing Ceremony</span>
+          </div>
+        </article>
+
+        <article class="photo-card landscape" data-gcat="election" data-title-ne="अभियानका क्रममा सक्रिय महिला समर्थकसँग तस्बिर" data-title-en="Campaign Moment with Party Supporter">
+          <div class="photo-thumb">
+            <img loading="lazy" src="./assets/campaign-supporter-duo.jpg" alt="With supporter wearing red star cap" />
+          </div>
+          <div class="photo-caption">
+            <strong data-lang-block="ne">समर्थक र कार्यकर्तासँग साथ</strong>
+            <strong data-lang-block="en">Side by Side with Supporters</strong>
+            <span data-lang-block="ne">टीका र मालासहित अभियानको उत्साह</span>
+            <span data-lang-block="en">Campaign Spirit on the Ground</span>
+          </div>
+        </article>
+
+        <article class="photo-card landscape" data-gcat="election" data-title-ne="समर्थक समूह र युवा कार्यकर्ताहरूसँग सामूहिक तस्बिर" data-title-en="Group Photo with Campaign Supporters &amp; Youth">
+          <div class="photo-thumb">
+            <img loading="lazy" src="./assets/campaign-supporters-group.jpg" alt="Group photo with campaign supporters" />
+          </div>
+          <div class="photo-caption">
+            <strong data-lang-block="ne">समर्थक समूहसँग सामूहिक तस्बिर</strong>
+            <strong data-lang-block="en">Supporters Team Moment</strong>
+            <span data-lang-block="ne">अभियानमा जुटेको स्थानीय टोली</span>
+            <span data-lang-block="en">Dedicated Local Campaign Team</span>
+          </div>
+        </article>
+
+        <!-- सभा, र्‍याली र सङ्गठनात्मक कार्यक्रम / Rallies, Meetings & Programs -->
+        <article class="photo-card wide-banner" data-gcat="program" data-title-ne="बजार तथा टोल जनसम्पर्क र्‍याली" data-title-en="Market &amp; Community Outreach Walk">
+          <div class="photo-thumb">
+            <img loading="lazy" src="./assets/rally-bazaar.jpg" alt="Community outreach walk in market" />
+          </div>
+          <div class="photo-caption">
+            <strong data-lang-block="ne">जनसम्पर्क तथा सद्भाव पदयात्रा</strong>
+            <strong data-lang-block="en">Community Outreach Walk</strong>
+            <span data-lang-block="ne">स्थानीय व्यवसायी र नागरिकहरूसँग भेटघाट</span>
+            <span data-lang-block="en">Public Engagement with Locals</span>
+          </div>
+        </article>
+
+        <article class="photo-card wide-banner" data-gcat="program" data-title-ne="जनजागरण र्‍याली र जनसहभागिता" data-title-en="Public Awareness March &amp; Participation">
+          <div class="photo-thumb">
+            <img loading="lazy" src="./assets/rally-march.jpg" alt="Public awareness march" />
+          </div>
+          <div class="photo-caption">
+            <strong data-lang-block="ne">जनजागरण पदयात्रा</strong>
+            <strong data-lang-block="en">Public Awareness March</strong>
+            <span data-lang-block="ne">नागरिक र कार्यकर्ताको उल्लेख्य उपस्थिति</span>
+            <span data-lang-block="en">Active Community Mobilization</span>
+          </div>
+        </article>
+
+        <article class="photo-card wide-banner" data-gcat="program" data-title-ne="जनता जागरण अभियान तथा सद्भाव र्‍याली" data-title-en="People's Awareness Campaign &amp; Harmony Rally">
+          <div class="photo-thumb">
+            <img loading="lazy" src="./assets/rally-banner.jpg" alt="People's awareness campaign banner rally" />
+          </div>
+          <div class="photo-caption">
+            <strong data-lang-block="ne">जनता जागरण अभियान र्‍याली</strong>
+            <strong data-lang-block="en">Awareness Campaign Rally</strong>
+            <span data-lang-block="ne">ब्यानरसहितको जनचेतनामूलक अभियान</span>
+            <span data-lang-block="en">Banner-Led Public Campaign</span>
+          </div>
+        </article>
+
+        <article class="photo-card wide-banner" data-gcat="program" data-title-ne="परम्परागत भेषभूषा र सांस्कृतिक समुदायसँग सहभागिता" data-title-en="Cultural &amp; Community Gathering with Traditional Dress">
+          <div class="photo-thumb">
+            <img loading="lazy" src="./assets/community-cultural.jpg" alt="Cultural community gathering" />
+          </div>
+          <div class="photo-caption">
+            <strong data-lang-block="ne">सांस्कृतिक तथा सामुदायिक ऐक्यबद्धता</strong>
+            <strong data-lang-block="en">Cultural &amp; Community Solidarity</strong>
+            <span data-lang-block="ne">विविध समुदाय र संस्कृतिप्रतिको सम्मान</span>
+            <span data-lang-block="en">Engaging Diverse Communities</span>
+          </div>
+        </article>
+
+        <article class="photo-card landscape" data-gcat="program" data-title-ne="युवा तथा विद्यार्थी नवप्रवर्तन प्रदर्शनी अवलोकन" data-title-en="Visiting Youth &amp; Student Innovation Exhibition">
+          <div class="photo-thumb">
+            <img loading="lazy" src="./assets/exhibition-model-1.jpg" alt="Inspecting infrastructure model exhibition" />
+          </div>
+          <div class="photo-caption">
+            <strong data-lang-block="ne">विकास नमुना प्रदर्शनी अवलोकन</strong>
+            <strong data-lang-block="en">Infrastructure Model Exhibition</strong>
+            <span data-lang-block="ne">युवा र विद्यार्थीका सिर्जनात्मक परियोजना</span>
+            <span data-lang-block="en">Reviewing Student Engineering Models</span>
+          </div>
+        </article>
+
+        <article class="photo-card landscape" data-gcat="program" data-title-ne="सहरी पूर्वाधार र प्रविधि नमुना प्रदर्शनी" data-title-en="Urban Infrastructure &amp; Tech Model Showcase">
+          <div class="photo-thumb">
+            <img loading="lazy" src="./assets/exhibition-model-2.jpg" alt="Urban development model display with youth" />
+          </div>
+          <div class="photo-caption">
+            <strong data-lang-block="ne">सहरी विकास र युवा नवप्रवर्तन</strong>
+            <strong data-lang-block="en">Youth Innovation Showcase</strong>
+            <span data-lang-block="ne">भविष्यमुखी पूर्वाधारबारे युवाहरूसँग संवाद</span>
+            <span data-lang-block="en">Dialogue on Future Infrastructure</span>
+          </div>
+        </article>
+
+        <article class="photo-card landscape" data-gcat="program" data-title-ne="सङ्गठनात्मक सभा तथा कार्यक्रममा सहभागिता" data-title-en="Participation in Organisational Assembly">
+          <div class="photo-thumb">
+            <img loading="lazy" src="./assets/program-hall-seated.jpg" alt="Seated in organisational assembly hall" />
+          </div>
+          <div class="photo-caption">
+            <strong data-lang-block="ne">सङ्गठनात्मक सभा सहभागिता</strong>
+            <strong data-lang-block="en">Organisational Assembly</strong>
+            <span data-lang-block="ne">नेतृत्व तथा कार्यकर्ताहरूसँग मञ्च सहभागिता</span>
+            <span data-lang-block="en">Joint Participation at Assembly</span>
+          </div>
+        </article>
+
+        <article class="photo-card landscape" data-gcat="program" data-title-ne="काठमाडौँ जिल्ला कमिटीद्वारा आयोजित अगुवा कार्यकर्ता भेला" data-title-en="Kathmandu District Committee Lead Cadre Assembly">
+          <div class="photo-thumb">
+            <img loading="lazy" src="./assets/cadre-meeting-stage.jpg" alt="Kathmandu district lead cadre assembly stage" />
+          </div>
+          <div class="photo-caption">
+            <strong data-lang-block="ne">काठमाडौँ अगुवा कार्यकर्ता भेला</strong>
+            <strong data-lang-block="en">Kathmandu Cadre Assembly</strong>
+            <span data-lang-block="ne">जिल्ला कमिटी मञ्च र सम्बोधन</span>
+            <span data-lang-block="en">District Committee Stage Program</span>
+          </div>
+        </article>
+
+        <article class="photo-card landscape" data-gcat="program" data-title-ne="पार्टी नेतृत्वसँगको नीतिगत बैठक तथा संवाद" data-title-en="Policy Dialogue &amp; Organisational Meeting">
+          <div class="photo-thumb">
+            <img loading="lazy" src="./assets/leadership-dialogue.jpg" alt="Organisational meeting and dialogue" />
+          </div>
+          <div class="photo-caption">
+            <strong data-lang-block="ne">सङ्गठनात्मक बैठक तथा संवाद</strong>
+            <strong data-lang-block="en">Leadership Discussion Meeting</strong>
+            <span data-lang-block="ne">कार्ययोजना र भावी रणनीतिबारे विमर्श</span>
+            <span data-lang-block="en">Strategic Planning Discussion</span>
+          </div>
+        </article>
+
+        <article class="photo-card landscape" data-gcat="program" data-title-ne="शीर्ष नेतृत्वसँगको राजनीतिक परामर्श र भेटघाट" data-title-en="Political Consultation with Senior Leadership">
+          <div class="photo-thumb">
+            <img loading="lazy" src="./assets/senior-leaders-meeting.jpg" alt="Political meeting with senior leadership" />
+          </div>
+          <div class="photo-caption">
+            <strong data-lang-block="ne">शीर्ष नेतृत्वसँगको भेटघाट</strong>
+            <strong data-lang-block="en">Senior Leadership Consultation</strong>
+            <span data-lang-block="ne">समसामयिक राजनीति र सङ्गठनबारे छलफल</span>
+            <span data-lang-block="en">High-Level Political Dialogue</span>
+          </div>
+        </article>
+
+        <article class="photo-card landscape" data-gcat="program" data-title-ne="सङ्गठनात्मक प्रशिक्षण तथा कार्यकर्ता भेला" data-title-en="Cadre Training &amp; Assembly Participants">
+          <div class="photo-thumb">
+            <img loading="lazy" src="./assets/cadre-audience-1.jpg" alt="Cadre training participants" />
+          </div>
+          <div class="photo-caption">
+            <strong data-lang-block="ne">कार्यकर्ता प्रशिक्षण सत्र</strong>
+            <strong data-lang-block="en">Cadre Training Session</strong>
+            <span data-lang-block="ne">नेता तथा कार्यकर्ताहरूको सक्रिय सहभागिता</span>
+            <span data-lang-block="en">Engaged Organisational Participation</span>
+          </div>
+        </article>
+
+        <article class="photo-card landscape" data-gcat="program" data-title-ne="कार्यकर्ता भेला तथा प्रशिक्षणमा सहभागिता" data-title-en="Participation in District Cadre Training">
+          <div class="photo-thumb">
+            <img loading="lazy" src="./assets/cadre-closeup.jpg" alt="Nitesh Paudel at district cadre assembly" />
+          </div>
+          <div class="photo-caption">
+            <strong data-lang-block="ne">प्रशिक्षण तथा अन्तर्क्रिया</strong>
+            <strong data-lang-block="en">Training &amp; Interaction</strong>
+            <span data-lang-block="ne">जिल्ला कमिटी भेलामा सहभागिता</span>
+            <span data-lang-block="en">Attending District Committee Session</span>
+          </div>
+        </article>
+
+        <article class="photo-card landscape" data-gcat="program" data-title-ne="सभागृहमा आयोजित विस्तारित कार्यकर्ता भेला" data-title-en="Expanded Cadre Assembly Hall View">
+          <div class="photo-thumb">
+            <img loading="lazy" src="./assets/hall-assembly-1.jpg" alt="Expanded assembly hall view 1" />
+          </div>
+          <div class="photo-caption">
+            <strong data-lang-block="ne">विस्तारित भेला — सभागृह दृश्य</strong>
+            <strong data-lang-block="en">Expanded Assembly Hall</strong>
+            <span data-lang-block="ne">काठमाडौँ जिल्ला कमिटी कार्यक्रम</span>
+            <span data-lang-block="en">District Convention Gathering</span>
+          </div>
+        </article>
+
+        <article class="photo-card landscape" data-gcat="program" data-title-ne="कार्यकर्ता प्रशिक्षण र संवाद कार्यक्रम" data-title-en="Cadre Training &amp; Dialogue Program">
+          <div class="photo-thumb">
+            <img loading="lazy" src="./assets/hall-assembly-2.jpg" alt="Expanded assembly hall view 2" />
+          </div>
+          <div class="photo-caption">
+            <strong data-lang-block="ne">सङ्गठनात्मक भेला तथा संवाद</strong>
+            <strong data-lang-block="en">Organisational Dialogue Hall</strong>
+            <span data-lang-block="ne">व्यापक जन तथा कार्यकर्ता सहभागिता</span>
+            <span data-lang-block="en">Full-Capacity Hall Session</span>
+          </div>
+        </article>
+
+        <article class="photo-card landscape" data-gcat="program" data-title-ne="काठमाडौँ जिल्ला कार्यकर्ता भेलाको सामूहिक दृश्य" data-title-en="Wide View of Kathmandu District Assembly">
+          <div class="photo-thumb">
+            <img loading="lazy" src="./assets/hall-assembly-3.jpg" alt="Expanded assembly hall view 3" />
+          </div>
+          <div class="photo-caption">
+            <strong data-lang-block="ne">कार्यकर्ता भेला — पूर्ण हल</strong>
+            <strong data-lang-block="en">Full Hall Assembly View</strong>
+            <span data-lang-block="ne">सङ्गठन सुदृढीकरण अभियान</span>
+            <span data-lang-block="en">Organisational Strengthening Drive</span>
           </div>
         </article>
       </div>
@@ -1657,6 +2690,90 @@
     </a>
   </div>
 
+  <!-- News & Condolence Popup Modal -->
+  <div class="news-popup-overlay" id="newsPopupModal" role="dialog" aria-modal="true" aria-labelledby="newsPopupTitle" aria-hidden="true">
+    <div class="news-popup-box">
+      <div class="news-popup-header">
+        <div class="news-popup-header-left">
+          <span class="news-live-pill">
+            <span class="news-live-dot" aria-hidden="true"></span>
+            <span data-lang-block="ne">समाचार तथा समवेदना</span>
+            <span data-lang-block="en">News &amp; Condolence</span>
+          </span>
+          <span class="news-popup-date">
+            <span data-lang-block="ne">मिति: २०८३ पुस ३ गते</span>
+            <span data-lang-block="en">Date: Poush 3, 2083 B.S. (December 18, 2026)</span>
+          </span>
+        </div>
+        <button type="button" class="news-popup-close" id="newsPopupClose" aria-label="Close">&times;</button>
+      </div>
+
+      <div class="news-popup-content">
+        <div class="tribute-layout">
+          <figure class="tribute-photo-wrap">
+            <img class="tribute-photo" src="./assets/mahantha-thakur.jpg" alt="Mahantha Thakur" />
+            <figcaption class="tribute-caption">
+              <span data-lang-block="ne">वरिष्ठ राजनीतिज्ञ महन्थ ठाकुर</span>
+              <span data-lang-block="en">Senior Politician Mahantha Thakur</span>
+            </figcaption>
+          </figure>
+
+          <div>
+            <h3 id="newsPopupTitle" data-lang-block="ne">हार्दिक श्रद्धाञ्जली</h3>
+            <h3 data-lang-block="en">Heartfelt Tribute &amp; Condolence</h3>
+
+            <div class="tribute-body" data-lang-block="ne">
+              <p>
+                वरिष्ठ राजनीतिज्ञ महन्थ ठाकुरको आज राति करिब १ बजे सुमेरु अस्पतालमा निधन भएको खबरले मलाई अत्यन्त मर्माहत बनाएको छ। उहाँको निधनले नेपाली राजनीति र मधेसको अधिकार, पहिचान तथा सम्मानका लागि लामो समयदेखि आवाज उठाउँदै आएको आन्दोलनलाई अपूरणीय क्षति पुगेको छ।
+              </p>
+              <p>
+                विद्यार्थी जीवनदेखि नै लोकतान्त्रिक राजनीतिमा सक्रिय रहनुभएका उहाँले नेपाली कांग्रेसमा लामो समय काम गर्दै पार्टीको नेतृत्व तहसम्म पुग्नुभयो। पछि मधेसकेन्द्रित राजनीतिमा लागेर तराई–मधेस लोकतान्त्रिक पार्टी स्थापना गर्नुभयो र मधेसका मुद्दालाई राष्ट्रिय राजनीतिक बहसको केन्द्रमा ल्याउन महत्वपूर्ण भूमिका निर्वाह गर्नुभयो। मधेस आन्दोलनका क्रममा उहाँले संघीयता, समावेशिता, समान प्रतिनिधित्व र मधेसी समुदायको अधिकारका पक्षमा निरन्तर आवाज उठाउनुभयो। संवाद र राजनीतिक प्रक्रियामार्फत आफ्ना माग अघि बढाउने उहाँको प्रयास पनि उहाँको सार्वजनिक जीवनको महत्वपूर्ण पाटो रह्यो।
+              </p>
+              <p>
+                उहाँका विचार र राजनीतिक निर्णयबारे फरक मत हुन सक्छन्, तर लोकतान्त्रिक आन्दोलन, मधेसको राजनीतिक चेतना र राष्ट्रिय राजनीतिमा उहाँले पुर्‍याउनुभएको योगदान स्मरणीय रहनेछ। उहाँको लामो राजनीतिक यात्रा र सार्वजनिक जीवनका अनुभवले नेपाली राजनीतिमा आफ्नो छुट्टै छाप छोडेका छन्।
+              </p>
+              <p>
+                यस दुःखद घडीमा शोकसन्तप्त परिवारजन, आफन्त, सहकर्मी, समर्थक र शुभेच्छुकहरूप्रति हार्दिक समवेदना व्यक्त गर्दछु। दिवंगत आत्माको चिरशान्तिको कामना गर्दै उहाँका परिवारजनलाई यो अपूरणीय क्षति सहन सक्ने शक्ति मिलोस् भनी प्रार्थना गर्दछु। उहाँले मधेसको अधिकार, पहिचान र समावेशिताका लागि गर्नुभएको संघर्ष तथा योगदान सधैँ स्मरणीय रहनेछ।
+              </p>
+            </div>
+
+            <div class="tribute-body" data-lang-block="en">
+              <p>
+                I am deeply grieved by the news of the passing of senior politician Mahantha Thakur at around 1:00 AM last night at Sumeru Hospital. His demise is an irreparable loss to Nepali politics and to the movement that has long raised its voice for the rights, identity, and dignity of Madhesh.
+              </p>
+              <p>
+                Active in democratic politics since his student days, he worked for a long time in the Nepali Congress and rose to the party's leadership level. Later, entering Madhesh-centric politics, he founded the Tarai-Madhesh Loktantrik Party and played a vital role in bringing Madhesh issues to the center of national political discourse. During the Madhesh movement, he consistently raised his voice for federalism, inclusion, equal representation, and the rights of the Madheshi community. His efforts to advance demands through dialogue and the political process also remained an important part of his public life.
+              </p>
+              <p>
+                There may be differing opinions regarding his views and political decisions, yet his contributions to the democratic movement, Madhesh's political consciousness, and national politics will remain memorable. His long political journey and experiences in public life have left a distinct mark on Nepali politics.
+              </p>
+              <p>
+                In this hour of grief, I extend my heartfelt condolences to the bereaved family, relatives, colleagues, supporters, and well-wishers. Praying for the eternal peace of the departed soul, I wish his family strength to bear this irreparable loss. His struggle and contributions for the rights, identity, and inclusion of Madhesh will always be remembered.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="news-popup-footer">
+        <div class="news-popup-sign">
+          <span data-lang-block="ne">&mdash; नितेश पौडेल</span>
+          <span data-lang-block="en">&mdash; Nitesh Paudel</span>
+        </div>
+        <div class="news-popup-actions">
+          <a href="#statements" id="newsPopupSectionBtn" class="news-popup-btn news-popup-btn-outline">
+            <span data-lang-block="ne">समाचार खण्डमा हेर्नुहोस्</span>
+            <span data-lang-block="en">View in News Section</span>
+          </a>
+          <button type="button" id="newsPopupDismissBtn" class="news-popup-btn news-popup-btn-primary">
+            <span data-lang-block="ne">बन्द गर्नुहोस्</span>
+            <span data-lang-block="en">Close</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- Lightbox Modal -->
   <div class="lightbox" id="lightbox" aria-hidden="true">
     <div class="lightbox-inner">
@@ -1757,7 +2874,7 @@
         btn.classList.add('active');
         const gf = btn.dataset.gfilter;
         photoCards.forEach(card => {
-          card.style.display = (gf === 'all' || card.dataset.gcat === gf) ? 'block' : 'none';
+          card.style.display = (gf === 'all' || card.dataset.gcat === gf) ? '' : 'none';
         });
       });
     });
@@ -1870,6 +2987,49 @@
       a.click();
       URL.revokeObjectURL(a.href);
     });
+    // News & Condolence Popup Modal
+    const newsPopupModal = document.getElementById('newsPopupModal');
+    const newsPopupClose = document.getElementById('newsPopupClose');
+    const newsPopupDismissBtn = document.getElementById('newsPopupDismissBtn');
+    const newsPopupSectionBtn = document.getElementById('newsPopupSectionBtn');
+    const openNewsPopupBtn = document.getElementById('openNewsPopupBtn');
+
+    function openNewsPopup() {
+      newsPopupModal.classList.add('open');
+      newsPopupModal.setAttribute('aria-hidden', 'false');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeNewsPopup() {
+      newsPopupModal.classList.remove('open');
+      newsPopupModal.setAttribute('aria-hidden', 'true');
+      document.body.style.overflow = '';
+    }
+
+    newsPopupClose.addEventListener('click', closeNewsPopup);
+    newsPopupDismissBtn.addEventListener('click', closeNewsPopup);
+    newsPopupSectionBtn.addEventListener('click', closeNewsPopup);
+    openNewsPopupBtn.addEventListener('click', openNewsPopup);
+    document.querySelectorAll('.open-news-popup-trigger').forEach(btn => {
+      btn.addEventListener('click', openNewsPopup);
+    });
+
+    newsPopupModal.addEventListener('click', (e) => {
+      if (e.target === newsPopupModal) closeNewsPopup();
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        if (newsPopupModal.classList.contains('open')) closeNewsPopup();
+        if (lightbox.classList.contains('open')) lightbox.classList.remove('open');
+      }
+    });
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', () => setTimeout(openNewsPopup, 300));
+    } else {
+      setTimeout(openNewsPopup, 300);
+    }
   </script>
 </body>
 </html>
