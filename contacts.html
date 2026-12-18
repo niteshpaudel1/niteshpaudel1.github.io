@@ -226,29 +226,35 @@
       color: var(--text);
     }
 
-    /* Stats strip */
+    /* Stats strip - compact clickable summary bar */
     .stats-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 10px;
-      margin-bottom: 16px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
     }
     .stat-card {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 12px 14px;
+      border-radius: 999px;
+      padding: 6px 12px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      transition: 0.14s;
     }
-    .stat-val { font-size: 20px; font-weight: 800; line-height: 1.2; }
-    .stat-lbl { font-size: 12px; color: var(--muted); margin-top: 2px; }
+    .stat-card:hover { border-color: var(--primary-2); }
+    .stat-val { font-size: 14px; font-weight: 800; line-height: 1; color: var(--primary); }
+    .stat-lbl { font-size: 12px; font-weight: 600; color: var(--muted); margin-top: 0; }
 
     /* Search & Filter bar */
     .toolbar {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 12px;
-      margin-bottom: 14px;
+      padding: 10px 12px;
+      margin-bottom: 10px;
       display: flex;
       flex-direction: column;
       gap: 10px;
@@ -258,11 +264,12 @@
       display: flex;
       gap: 8px;
       flex-wrap: wrap;
+      align-items: center;
     }
 
     .search-input-wrap {
       flex: 1;
-      min-width: 210px;
+      min-width: 200px;
       position: relative;
     }
 
@@ -292,6 +299,70 @@
       color: var(--muted);
       font-size: 16px;
       display: none;
+    }
+
+    .filter-toggle-btn {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 9px 13px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 13px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+      transition: 0.14s;
+    }
+    .filter-toggle-btn:hover { border-color: var(--primary-2); }
+    .filter-toggle-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+    .filter-badge {
+      background: var(--primary-2);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 1px 6px;
+      border-radius: 999px;
+      display: none;
+    }
+    .filter-toggle-btn.active .filter-badge {
+      background: rgba(255,255,255,0.25);
+    }
+    .filter-badge.show { display: inline-block; }
+
+    .filter-drawer {
+      display: none;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 12px;
+      padding: 12px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+    }
+    .filter-drawer.open { display: flex; }
+    .filter-drawer-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+    .filter-drawer-title {
+      font-size: 13.5px;
+      font-weight: 700;
+    }
+    .filter-sub-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
     }
 
     .select-box {
@@ -340,23 +411,25 @@
     }
     .bulk-bar.show { display: flex; }
 
-    /* Sections Bar */
+    /* Quick Category Strip (clean single scrollable row) */
     .sections-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
-      gap: 8px;
-      margin-bottom: 14px;
+      display: flex;
+      gap: 7px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      margin-bottom: 10px;
+      scrollbar-width: thin;
     }
     .sec-card {
+      flex: 0 0 auto;
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 10px 12px;
-      display: flex;
+      border-radius: 999px;
+      padding: 7px 12px;
+      display: inline-flex;
       align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      text-align: left;
+      gap: 6px;
+      white-space: nowrap;
       transition: 0.14s;
     }
     .sec-card:hover { border-color: var(--primary-2); }
@@ -364,16 +437,16 @@
       background: var(--primary);
       color: #fff;
       border-color: var(--primary);
-      box-shadow: 0 4px 12px rgba(15, 41, 74, 0.25);
+      box-shadow: 0 4px 12px rgba(15, 41, 74, 0.2);
     }
-    .sec-card-title { font-size: 13px; font-weight: 700; line-height: 1.25; }
+    .sec-card-title { font-size: 12.5px; font-weight: 700; line-height: 1.2; }
     .sec-card-cnt {
-      font-size: 11.5px;
+      font-size: 11px;
       font-weight: 700;
-      padding: 2px 7px;
+      padding: 1px 6px;
       border-radius: 999px;
       background: var(--surface-2);
-      color: var(--text);
+      color: var(--muted);
     }
     .sec-card.active .sec-card-cnt {
       background: rgba(255,255,255,0.22);
@@ -410,14 +483,13 @@
 
     /* Cascading Province -> Jila -> City Cards */
     .geo-box {
-      background: var(--surface);
+      background: var(--surface-2);
       border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 12px;
-      margin-bottom: 12px;
+      border-radius: 12px;
+      padding: 10px;
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 8px;
     }
     .geo-level-hdr {
       display: flex;
@@ -465,25 +537,6 @@
       color: #fff;
     }
 
-    /* 3-Level Hierarchy Explorer (Ministry -> Department -> Sub-Part) */
-    .hier-panel {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 12px;
-      margin-bottom: 12px;
-      display: grid;
-      grid-template-columns: repeat(3, 1fr) auto;
-      gap: 8px;
-      align-items: end;
-    }
-    .hier-col { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
-    .hier-col label { font-size: 11px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.4px; }
-    .hier-col select { width: 100%; }
-    @media (max-width: 720px) {
-      .hier-panel { grid-template-columns: 1fr; }
-    }
-
     /* Favorites Horizontal Strip */
     .fav-strip {
       display: flex;
@@ -516,10 +569,10 @@
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 16px 14px 14px;
+      padding: 13px 14px;
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 9px;
       transition: transform 0.12s, box-shadow 0.12s;
       position: relative;
     }
@@ -533,11 +586,11 @@
 
     .card-photo-hero {
       display: flex;
-      flex-direction: column;
+      flex-direction: row;
       align-items: center;
-      text-align: center;
-      gap: 8px;
-      padding-top: 4px;
+      text-align: left;
+      gap: 12px;
+      padding-right: 34px;
     }
 
     .avatar {
@@ -553,18 +606,17 @@
       overflow: hidden;
     }
     .avatar.hero-has-photo {
-      width: 112px;
-      height: 112px;
-      border-radius: 20px;
-      border: 3px solid var(--border);
-      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.14);
-      font-size: 32px;
+      width: 58px;
+      height: 58px;
+      border-radius: 15px;
+      border: 2px solid var(--border);
+      font-size: 20px;
     }
     .avatar.hero-initials {
-      width: 72px;
-      height: 72px;
-      border-radius: 20px;
-      font-size: 24px;
+      width: 54px;
+      height: 54px;
+      border-radius: 15px;
+      font-size: 19px;
     }
     .avatar img {
       width: 100%;
@@ -573,14 +625,11 @@
       display: block;
     }
 
-    .card-info { width: 100%; min-width: 0; text-align: center; }
+    .card-info { flex: 1; min-width: 0; text-align: left; }
     .card-name {
       font-weight: 700;
-      font-size: 16px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
+      font-size: 15.5px;
+      line-height: 1.25;
       word-break: break-word;
     }
     .card-role {
@@ -593,12 +642,11 @@
     }
     .card-phone {
       font-size: 13.5px;
-      font-weight: 600;
+      font-weight: 700;
       color: var(--primary-2);
-      margin-top: 5px;
+      margin-top: 4px;
       display: flex;
       align-items: center;
-      justify-content: center;
       gap: 6px;
       flex-wrap: wrap;
     }
@@ -648,21 +696,21 @@
 
     .card-actions {
       display: grid;
-      grid-template-columns: 1.15fr 0.9fr 0.85fr 0.95fr 0.78fr;
-      gap: 5px;
-      padding-top: 6px;
+      grid-template-columns: 1.2fr 1fr 1fr 0.85fr;
+      gap: 6px;
+      padding-top: 8px;
       border-top: 1px solid var(--border);
     }
 
     .act-btn {
-      padding: 8px 5px;
+      padding: 8px 6px;
       border-radius: 9px;
-      font-size: 12px;
+      font-size: 12.5px;
       font-weight: 600;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 3px;
+      gap: 4px;
       text-decoration: none;
       white-space: nowrap;
       transition: 0.12s;
@@ -676,8 +724,8 @@
     .act-more { background: var(--surface-2); border: 1px solid var(--border); color: var(--text); }
 
     @media (max-width: 420px) {
-      .card-actions { gap: 4px; }
-      .act-btn { padding: 7px 3px; font-size: 11px; gap: 2px; }
+      .card-actions { gap: 5px; }
+      .act-btn { padding: 8px 4px; font-size: 12px; gap: 3px; }
     }
 
     /* Simple Contact Share Modal */
@@ -1094,7 +1142,6 @@
     .hidden { display: none !important; }
 
     @media (max-width: 720px) {
-      .stats-grid { grid-template-columns: repeat(2, 1fr); }
       .desktop-tabs { display: none; }
       .bottom-nav { display: flex; }
       .form-grid { grid-template-columns: 1fr; }
@@ -1133,7 +1180,6 @@
     <div class="topbar-actions">
       <button class="chip" id="cloudSyncPill" onclick="openCloudSyncModal()" title="Live Cloud Sync across devices">☁️ Sync Off</button>
       <button class="icon-btn hidden" id="syncNowBtn" onclick="syncNow(false)" title="Sync Now">🔄</button>
-      <button class="btn-secondary hide-mobile" onclick="switchTab('csv')">📥 Import CSV</button>
       <button class="btn-primary hide-mobile" onclick="openContactModal()">+ Add Contact</button>
       <button class="icon-btn" id="themeBtn" title="Toggle Dark/Light Mode">🌙</button>
       <button class="icon-btn" id="settingsBtn" title="Security &amp; Settings">⚙️</button>
@@ -1149,95 +1195,82 @@
       <button class="tab-pill" data-tab="csv" onclick="switchTab('csv')">📊 CSV Import / Export &amp; Backup</button>
     </div>
 
-    <!-- Stats -->
+    <!-- Stats (Compact Clickable Summary Pills) -->
     <section class="stats-grid" id="statsSection">
-      <div class="stat-card">
-        <div class="stat-val" id="statTotal">0</div>
-        <div class="stat-lbl">Total Contacts</div>
-      </div>
-      <div class="stat-card">
-        <div class="stat-val" id="statFav">0</div>
-        <div class="stat-lbl">Favorites / Speed Dial</div>
-      </div>
-      <div class="stat-card">
-        <div class="stat-val" id="statFollowups">0</div>
-        <div class="stat-lbl">Pending Follow-ups</div>
-      </div>
-      <div class="stat-card">
-        <div class="stat-val" id="statCallsToday">0</div>
-        <div class="stat-lbl">Calls Logged</div>
-      </div>
+      <button type="button" class="stat-card" onclick="resetHierarchy()">
+        <span class="stat-val" id="statTotal">0</span>
+        <span class="stat-lbl">Contacts</span>
+      </button>
+      <button type="button" class="stat-card" onclick="setTagFilter('FAV')">
+        <span class="stat-val" id="statFav">0</span>
+        <span class="stat-lbl">⭐ Favorites</span>
+      </button>
+      <button type="button" class="stat-card" onclick="setTagFilter('FOLLOWUP')">
+        <span class="stat-val" id="statFollowups">0</span>
+        <span class="stat-lbl">⏰ Follow-ups</span>
+      </button>
+      <button type="button" class="stat-card" onclick="switchTab('logs')">
+        <span class="stat-val" id="statCallsToday">0</span>
+        <span class="stat-lbl">📞 Calls</span>
+      </button>
     </section>
 
     <!-- TAB 1: CONTACTS -->
     <section id="tab-contacts">
-      <!-- Cascading Province -> District (Jila) -> City Cards AT TOP -->
-      <div class="geo-box" id="geoBox">
-        <div>
-          <div class="geo-level-hdr">
-            <span>📍 1. Select Province / Pradesh</span>
-            <button class="chip" onclick="selectProvince('')" style="padding:2px 9px;">Show All Nepal</button>
-          </div>
-          <div class="geo-cards" id="provCardsGrid"></div>
-        </div>
-        <div id="distCardsWrap" class="hidden" style="border-top:1px solid var(--border);padding-top:9px;">
-          <div class="geo-level-hdr">
-            <span id="distLevelLabel">🗺️ 2. Select District (Jila)</span>
-            <button class="chip" onclick="selectDistrict('')" style="padding:2px 9px;">All Districts</button>
-          </div>
-          <div class="geo-cards" id="distCardsGrid"></div>
-        </div>
-        <div id="cityCardsWrap" class="hidden" style="border-top:1px solid var(--border);padding-top:9px;">
-          <div class="geo-level-hdr">
-            <span id="cityLevelLabel">🏙️ 3. Select City / Palika / Office</span>
-            <button class="chip" onclick="selectCity('')" style="padding:2px 9px;">All Cities</button>
-          </div>
-          <div class="geo-cards" id="cityCardsGrid"></div>
-        </div>
-      </div>
-
-      <!-- Dedicated Contact Sections (CDO, SP, Ward Karyalaya, etc.) -->
-      <div class="sections-grid" id="sectionsGrid"></div>
-
-      <!-- 3-Level Ministry -> Department -> Sub-Part Explorer -->
-      <div class="hier-panel" id="hierarchyPanel">
-        <div class="hier-col">
-          <label>1. Ministry / Wing</label>
-          <select class="select-box" id="hierMinistry" onchange="onHierChange(1)"></select>
-        </div>
-        <div class="hier-col">
-          <label>2. Department / District / Office</label>
-          <select class="select-box" id="hierDept" onchange="onHierChange(2)"></select>
-        </div>
-        <div class="hier-col">
-          <label>3. Sub-Part / Branch / Ward</label>
-          <select class="select-box" id="hierSubpart" onchange="onHierChange(3)"></select>
-        </div>
-        <button class="btn-secondary" onclick="resetHierarchy()">↺ Reset</button>
-      </div>
-
-      <div class="section-banner" id="activeSectionBanner">
-        <div>
-          <strong id="activeSectionTitle">All Contacts</strong>
-          <span id="activeSectionCount" style="font-size:12.5px;color:var(--muted);margin-left:6px;"></span>
-        </div>
-        <button class="btn-secondary" onclick="resetHierarchy()">Show All</button>
-      </div>
-
-      <!-- Favorites Speed Dial Strip -->
-      <div id="favStripWrap" class="hidden">
-        <div style="font-size:12.5px;font-weight:700;color:var(--muted);margin-bottom:6px;">⭐ SPEED DIAL FAVORITES</div>
-        <div class="fav-strip" id="favStrip"></div>
-      </div>
-
-      <!-- Search & Filter Toolbar -->
+      <!-- Search & Quick Tools First -->
       <div class="toolbar">
         <div class="search-row">
           <div class="search-input-wrap">
             <span class="search-icon">🔍</span>
-            <input type="text" id="searchInput" placeholder="Search name, phone, role (CDO, DSP, Ward), district, tag..." />
+            <input type="text" id="searchInput" placeholder="Search name, phone, district, CDO, SP, ward..." />
             <button class="clear-search" id="clearSearchBtn" title="Clear">✕</button>
           </div>
+          <button type="button" class="filter-toggle-btn" id="filterDrawerBtn" onclick="toggleFilterDrawer()">
+            🎛️ Filters <span class="filter-badge" id="filterCountBadge">0</span>
+          </button>
+          <button type="button" class="btn-secondary" id="toggleSelectModeBtn">☑️ Select</button>
+        </div>
+      </div>
+
+      <!-- Single Clean Quick-Category Strip -->
+      <div class="sections-grid" id="sectionsGrid"></div>
+
+      <!-- Collapsible Advanced Filters (Area, Tags, Sort) -->
+      <div class="filter-drawer" id="filterDrawer">
+        <div class="filter-drawer-head">
+          <span class="filter-drawer-title">📍 Filter by Area, Tags &amp; Sort</span>
+          <div style="display:flex;gap:6px;">
+            <button type="button" class="btn-secondary" style="padding:5px 10px;font-size:12px;" onclick="resetHierarchy()">↺ Reset All</button>
+            <button type="button" class="btn-secondary" style="padding:5px 10px;font-size:12px;" onclick="toggleFilterDrawer(false)">Done</button>
+          </div>
+        </div>
+
+        <!-- Cascading Province -> District -> City -->
+        <div class="geo-box" id="geoBox">
+          <div>
+            <div class="geo-level-hdr">
+              <span>📍 1. Province / Pradesh</span>
+              <button class="chip" onclick="selectProvince('')" style="padding:2px 9px;">All Nepal</button>
+            </div>
+            <div class="geo-cards" id="provCardsGrid"></div>
+          </div>
+          <div id="distCardsWrap" class="hidden" style="border-top:1px solid var(--border);padding-top:9px;">
+            <div class="geo-level-hdr">
+              <span id="distLevelLabel">🗺️ 2. District (Jila)</span>
+              <button class="chip" onclick="selectDistrict('')" style="padding:2px 9px;">All Districts</button>
+            </div>
+            <div class="geo-cards" id="distCardsGrid"></div>
+          </div>
+          <div id="cityCardsWrap" class="hidden" style="border-top:1px solid var(--border);padding-top:9px;">
+            <div class="geo-level-hdr">
+              <span id="cityLevelLabel">🏙️ 3. City / Palika / Office</span>
+              <button class="chip" onclick="selectCity('')" style="padding:2px 9px;">All Cities</button>
+            </div>
+            <div class="geo-cards" id="cityCardsGrid"></div>
+          </div>
+        </div>
+
+        <div class="filter-sub-row">
           <select class="select-box" id="allTagsSelect" onchange="if(this.value)setTagFilter(this.value)">
             <option value="ALL">🏷️ All Roles / Tags</option>
           </select>
@@ -1248,10 +1281,23 @@
             <option value="called">Sort: Last Called</option>
             <option value="followup">Sort: Follow-up Due</option>
           </select>
-          <button class="btn-secondary" id="toggleSelectModeBtn">☑️ Select</button>
-          <button class="btn-secondary" id="findDupBtn" title="Find duplicate phone numbers">🧹 Duplicates</button>
+          <button type="button" class="btn-secondary" id="findDupBtn" title="Find duplicate phone numbers">🧹 Duplicates</button>
         </div>
         <div class="tag-filter-row" id="tagFilterRow"></div>
+      </div>
+
+      <div class="section-banner" id="activeSectionBanner">
+        <div>
+          <strong id="activeSectionTitle">All Contacts</strong>
+          <span id="activeSectionCount" style="font-size:12.5px;color:var(--muted);margin-left:6px;"></span>
+        </div>
+        <button class="btn-secondary" onclick="resetHierarchy()">✕ Clear</button>
+      </div>
+
+      <!-- Favorites Speed Dial Strip -->
+      <div id="favStripWrap" class="hidden">
+        <div style="font-size:12px;font-weight:700;color:var(--muted);margin-bottom:6px;">⭐ SPEED DIAL</div>
+        <div class="fav-strip" id="favStrip"></div>
       </div>
 
       <!-- Bulk Actions -->
@@ -1667,9 +1713,6 @@
     let selProvince = "";
     let selDistrict = "";
     let selCity = "";
-    let selMinistry = "";
-    let selDept = "";
-    let selSubpart = "";
     let visibleLimit = 80;
     let selectMode = false;
     let selectedIds = new Set();
@@ -1834,6 +1877,8 @@
       document.getElementById("toggleSelectModeBtn").addEventListener("click", () => {
         selectMode = !selectMode;
         if (!selectMode) selectedIds.clear();
+        const btn = document.getElementById("toggleSelectModeBtn");
+        btn.textContent = selectMode ? "✕ Done" : "☑️ Select";
         renderContacts();
       });
 
@@ -2009,7 +2054,6 @@
       renderStats();
       renderGeoCards();
       renderSectionsGrid();
-      renderHierarchyControls();
       renderTagFilters();
       renderFavStrip();
       renderContacts();
@@ -2128,97 +2172,65 @@
       renderContacts();
     }
 
-    function getContactHierarchy(c) {
-      const m = c.ministry || (c.section === "CDO / DAO" ? "Ministry of Home Affairs (MoHA) & DAO"
-        : c.section === "SP / Police" ? "Nepal Police, APF & Security"
-        : c.section === "Ward Karyalaya" ? "Local Gov & Ward Karyalaya"
-        : c.section === "Nepal Gov / Ministry" ? "Central Ministries & Commissions"
-        : "Personal & General Contacts");
-      const d = c.department || c.company || c.section || "General";
-      const s = c.subpart || c.role || "General";
-      return { m, d, s };
-    }
-
-    function renderHierarchyControls() {
-      const minCounts = {};
-      contacts.forEach((c) => {
-        const { m } = getContactHierarchy(c);
-        minCounts[m] = (minCounts[m] || 0) + 1;
-      });
-      const mins = Object.keys(minCounts).sort((a, b) => minCounts[b] - minCounts[a]);
-      document.getElementById("hierMinistry").innerHTML =
-        `<option value="">All Ministries &amp; Wings (${contacts.length})</option>` +
-        mins.map((m) => `<option value="${esc(m)}" ${selMinistry === m ? "selected" : ""}>${esc(m)} (${minCounts[m]})</option>`).join("");
-
-      const deptCounts = {};
-      contacts.forEach((c) => {
-        const { m, d } = getContactHierarchy(c);
-        if (!selMinistry || m === selMinistry) {
-          deptCounts[d] = (deptCounts[d] || 0) + 1;
-        }
-      });
-      const depts = Object.keys(deptCounts).sort((a, b) => deptCounts[b] - deptCounts[a]);
-      document.getElementById("hierDept").innerHTML =
-        `<option value="">All Departments / Districts (${depts.length})</option>` +
-        depts.map((d) => `<option value="${esc(d)}" ${selDept === d ? "selected" : ""}>${esc(d)} (${deptCounts[d]})</option>`).join("");
-
-      const subCounts = {};
-      contacts.forEach((c) => {
-        const { m, d, s } = getContactHierarchy(c);
-        if ((!selMinistry || m === selMinistry) && (!selDept || d === selDept)) {
-          subCounts[s] = (subCounts[s] || 0) + 1;
-        }
-      });
-      const subs = Object.keys(subCounts).sort((a, b) => subCounts[b] - subCounts[a]);
-      document.getElementById("hierSubpart").innerHTML =
-        `<option value="">All Sub-Parts / Branches (${subs.length})</option>` +
-        subs.map((s) => `<option value="${esc(s)}" ${selSubpart === s ? "selected" : ""}>${esc(s)} (${subCounts[s]})</option>`).join("");
-    }
-
-    function onHierChange(level) {
-      if (level === 1) {
-        selMinistry = document.getElementById("hierMinistry").value;
-        selDept = "";
-        selSubpart = "";
-      } else if (level === 2) {
-        selDept = document.getElementById("hierDept").value;
-        selSubpart = "";
-      } else {
-        selSubpart = document.getElementById("hierSubpart").value;
-      }
-      visibleLimit = 80;
-      renderHierarchyControls();
-      renderContacts();
-    }
-
     function resetHierarchy() {
       selProvince = "";
       selDistrict = "";
       selCity = "";
-      selMinistry = "";
-      selDept = "";
-      selSubpart = "";
       activeTagFilter = "ALL";
+      const sortEl = document.getElementById("sortSelect");
+      if (sortEl) sortEl.value = "name-asc";
       visibleLimit = 80;
       renderGeoCards();
       renderSectionsGrid();
-      renderHierarchyControls();
       renderTagFilters();
       renderContacts();
     }
 
     const SECTION_DEFS = [
-      { key: "ALL", icon: "👥", title: "All Contacts", match: () => true },
+      { key: "ALL", icon: "👥", title: "All", match: () => true },
+      { key: "FAV", icon: "⭐", title: "Favorites", match: (c) => !!c.favorite },
+      { key: "FOLLOWUP", icon: "⏰", title: "Follow-up", match: (c) => !!c.followup },
       { key: "SEC:CDO", icon: "🏛️", title: "CDO / DAO", match: (c) => c.section === "CDO / DAO" || (c.tags || []).includes("DAO-CDO") },
       { key: "SEC:SP", icon: "🚓", title: "SP / Police", match: (c) => c.section === "SP / Police" || (c.tags || []).includes("Police-Security") },
-      { key: "SEC:WARD", icon: "🏢", title: "Ward Karyalaya", match: (c) => c.section === "Ward Karyalaya" || (c.tags || []).includes("Ward-LocalGov") },
-      { key: "SEC:GOV", icon: "⚖️", title: "Nepal Gov / Ministry", match: (c) => c.section === "Nepal Gov / Ministry" },
-      { key: "SEC:PARTY", icon: "🚩", title: "Political / Party", match: (c) => (c.tags || []).includes("Political-Party") },
-      { key: "SEC:MED", icon: "🩺", title: "Medical / Doctor", match: (c) => (c.tags || []).includes("Medical") },
-      { key: "SEC:MEDIA", icon: "📰", title: "Media / Press", match: (c) => (c.tags || []).includes("Media-Press") },
-      { key: "SEC:FAM", icon: "👨‍👩‍👧", title: "Family / Personal", match: (c) => (c.tags || []).includes("Family-Personal") },
-      { key: "PHOTO", icon: "📷", title: "With Photos", match: (c) => !!c.photo }
+      { key: "SEC:WARD", icon: "🏢", title: "Ward", match: (c) => c.section === "Ward Karyalaya" || (c.tags || []).includes("Ward-LocalGov") },
+      { key: "SEC:GOV", icon: "⚖️", title: "Gov / Ministry", match: (c) => c.section === "Nepal Gov / Ministry" },
+      { key: "SEC:PARTY", icon: "🚩", title: "Party", match: (c) => (c.tags || []).includes("Political-Party") },
+      { key: "SEC:MED", icon: "🩺", title: "Medical", match: (c) => (c.tags || []).includes("Medical") },
+      { key: "SEC:MEDIA", icon: "📰", title: "Media", match: (c) => (c.tags || []).includes("Media-Press") },
+      { key: "SEC:FAM", icon: "👨‍👩‍👧", title: "Family", match: (c) => (c.tags || []).includes("Family-Personal") },
+      { key: "PHOTO", icon: "📷", title: "Photos", match: (c) => !!c.photo }
     ];
+
+    function toggleFilterDrawer(force) {
+      const drawer = document.getElementById("filterDrawer");
+      const btn = document.getElementById("filterDrawerBtn");
+      if (!drawer || !btn) return;
+      const open = typeof force === "boolean" ? force : !drawer.classList.contains("open");
+      drawer.classList.toggle("open", open);
+      btn.classList.toggle("active", open || countActiveDrawerFilters() > 0);
+    }
+
+    function countActiveDrawerFilters() {
+      let count = 0;
+      if (selProvince) count++;
+      if (selDistrict) count++;
+      if (selCity) count++;
+      if (activeTagFilter && activeTagFilter.startsWith("TAG:")) count++;
+      const sortEl = document.getElementById("sortSelect");
+      if (sortEl && sortEl.value !== "name-asc") count++;
+      return count;
+    }
+
+    function updateFilterBadge() {
+      const badge = document.getElementById("filterCountBadge");
+      const btn = document.getElementById("filterDrawerBtn");
+      const drawer = document.getElementById("filterDrawer");
+      if (!badge || !btn) return;
+      const count = countActiveDrawerFilters();
+      badge.textContent = count;
+      badge.classList.toggle("show", count > 0);
+      btn.classList.toggle("active", (drawer && drawer.classList.contains("open")) || count > 0);
+    }
 
     function renderSectionsGrid() {
       const grid = document.getElementById("sectionsGrid");
@@ -2286,15 +2298,8 @@
 
     function setTagFilter(key) {
       activeTagFilter = key;
-      if (key === "ALL") { selMinistry = ""; selDept = ""; selSubpart = ""; }
-      else if (key === "SEC:CDO") { selMinistry = "Ministry of Home Affairs (MoHA) & DAO"; selDept = ""; selSubpart = ""; }
-      else if (key === "SEC:SP") { selMinistry = "Nepal Police, APF & Security"; selDept = ""; selSubpart = ""; }
-      else if (key === "SEC:WARD") { selMinistry = "Local Gov & Ward Karyalaya"; selDept = ""; selSubpart = ""; }
-      else if (key === "SEC:GOV") { selMinistry = "Central Ministries & Commissions"; selDept = ""; selSubpart = ""; }
-      else if (key === "SEC:PARTY") { selMinistry = "Political & Party Leadership"; selDept = ""; selSubpart = ""; }
       visibleLimit = 80;
       renderSectionsGrid();
-      renderHierarchyControls();
       renderTagFilters();
       renderContacts();
     }
@@ -2340,12 +2345,6 @@
         if (selProvince && (c.province || "Personal / General") !== selProvince) return false;
         if (selDistrict && c.district !== selDistrict) return false;
         if (selCity && (c.city || `${selDistrict} (General)`) !== selCity) return false;
-        if (selMinistry || selDept || selSubpart) {
-          const { m, d, s } = getContactHierarchy(c);
-          if (selMinistry && m !== selMinistry) return false;
-          if (selDept && d !== selDept) return false;
-          if (selSubpart && s !== selSubpart) return false;
-        }
         if (secDef && activeTagFilter !== "ALL") {
           if (!secDef.match(c)) return false;
         } else {
@@ -2383,6 +2382,7 @@
     }
 
     function renderContacts() {
+      updateFilterBadge();
       const grid = document.getElementById("contactsGrid");
       const list = getFilteredContacts();
 
@@ -2390,11 +2390,10 @@
       const secDef = SECTION_DEFS.find((s) => s.key === activeTagFilter);
       if (banner) {
         const hasGeo = !!(selProvince || selDistrict || selCity);
-        const hasHier = !!(selMinistry || selDept || selSubpart);
-        const showBanner = activeTagFilter !== "ALL" || hasHier || hasGeo;
+        const showBanner = activeTagFilter !== "ALL" || hasGeo;
         banner.classList.toggle("show", showBanner);
         if (showBanner) {
-          const pathParts = [selProvince, selDistrict, selCity, selMinistry, selDept, selSubpart].filter(Boolean);
+          const pathParts = [selProvince, selDistrict, selCity].filter(Boolean);
           if (secDef && activeTagFilter !== "ALL") pathParts.push(`${secDef.icon} ${secDef.title}`);
           else if (activeTagFilter.startsWith("TAG:")) pathParts.push(activeTagFilter.replace("TAG:", "🏷️ "));
           document.getElementById("activeSectionTitle").textContent = pathParts.join(" › ");
@@ -2453,9 +2452,7 @@
               </div>
               <div class="card-info">
                 <div class="card-name">${esc(c.name)}</div>
-                ${subtitle ? `<div class="card-role">${esc(subtitle)}</div>` : ""}
-                ${hierSub ? `<div class="card-role" style="font-size:11.5px;opacity:0.85;">${esc(hierSub)}</div>` : ""}
-                ${secLabel ? `<div><span class="sec-badge ${secCls}">${esc(secLabel)}</span></div>` : ""}
+                ${subtitle ? `<div class="card-role">${esc(subtitle)}</div>` : (hierSub ? `<div class="card-role">${esc(hierSub)}</div>` : "")}
                 <div class="card-phone">
                   <span>${primaryPhone ? esc(primaryPhone) : "No number"}</span>
                   ${secondPhone ? `<span class="tag-badge">${esc(secondPhone)}</span>` : ""}
@@ -2464,10 +2461,11 @@
               </div>
             </div>
 
-            ${(c.tags && c.tags.length) || c.followup ? `
-              <div class="card-tags" style="justify-content:center;">
+            ${secLabel || c.followup || (c.tags && c.tags.length) ? `
+              <div class="card-tags">
+                ${secLabel ? `<span class="sec-badge ${secCls}" style="margin-top:0;">${esc(secLabel)}</span>` : ""}
                 ${c.followup ? `<span class="tag-badge followup">⏰ ${esc(c.followup)}</span>` : ""}
-                ${(c.tags || []).slice(0, 4).map((t) => `<span class="tag-badge">${esc(t)}</span>`).join("")}
+                ${(c.tags || []).slice(0, 2).map((t) => `<span class="tag-badge">${esc(t)}</span>`).join("")}
               </div>
             ` : ""}
 
@@ -2477,9 +2475,8 @@
                    onclick="recordCallTrigger('${escJs(c.id)}','${escJs(primaryPhone)}','call')">📞 Call</a>
                 <a class="act-btn act-wa" href="https://wa.me/${esc(waNum)}" target="_blank" rel="noopener"
                    onclick="recordCallTrigger('${escJs(c.id)}','${escJs(primaryPhone)}','whatsapp')">💬 WA</a>
-                <a class="act-btn act-sms" href="sms:${esc(normalizePhone(primaryPhone))}">✉️ SMS</a>
               ` : `
-                <button class="act-btn act-sms" style="grid-column:span 3;" onclick="openContactModal('${escJs(c.id)}')">+ Add Number</button>
+                <button class="act-btn act-sms" style="grid-column:span 2;" onclick="openContactModal('${escJs(c.id)}')">+ Add Number</button>
               `}
               <button class="act-btn act-share" onclick="openShareModal('${escJs(c.id)}')">📤 Share</button>
               <button class="act-btn act-more" onclick="openDetail('${escJs(c.id)}')">View</button>
@@ -2672,6 +2669,7 @@
                  onclick="recordCallTrigger('${escJs(c.id)}','${escJs(p.number)}','call')">📞 Call</a>
               <a class="act-btn act-wa" style="padding:7px 10px;" href="https://wa.me/${esc(wa)}" target="_blank" rel="noopener"
                  onclick="recordCallTrigger('${escJs(c.id)}','${escJs(p.number)}','whatsapp')">💬</a>
+              <a class="act-btn act-sms" style="padding:7px 10px;" href="sms:${esc(normalizePhone(p.number))}">✉️</a>
               <button class="act-btn act-sms" style="padding:7px 10px;" onclick="copyText('${escJs(p.number)}')">📋</button>
             </div>
           </div>
@@ -2905,6 +2903,8 @@
     function clearSelection() {
       selectedIds.clear();
       selectMode = false;
+      const btn = document.getElementById("toggleSelectModeBtn");
+      if (btn) btn.textContent = "☑️ Select";
       renderContacts();
     }
     function bulkDelete() {
