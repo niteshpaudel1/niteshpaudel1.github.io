@@ -122,6 +122,99 @@ def extract_ward_no(text):
     return "", ""
 
 
+PREETI_HINT_RE = re.compile(r"\b(?:g\]kfn|;/sf/|sfof\{no|ldlt|k\|x/L|k\|slzt|;\"rgf|cfXjfg)\b")
+PREETI_MULTI = [
+    ("k|", "प्र"), ("q+", "त्र"), ("q", "त्र"), ("1", "ज्ञ"), ("If", "क्ष"),
+    ("G`", "ङ्ग"), ("t|", "त्र"), ("b|", "द्र"), ("w|", "ध्र"), ("z|", "श्र"),
+    ("d|", "म्र"), ("s|", "क्र"), ("r|", "च्र"), ("h|", "ज्र"), ("g|", "न्र"),
+    ("T|", "त्र"), ("B|", "ध्र"), ("cf]", "ओ"), ("cf}", "औ"), ("cf", "आ"),
+    ("O{", "ई"), ("O", "इ"), ("p]", "ऊ"), ("pm", "ऊ"), ("p", "उ"),
+    ("P]", "ऐ"), ("P", "ए"), ("c+", "अं"), ("c", "अ"), ("km", "फ"),
+    ("]", "े"), ("}", "ै"), ("f]", "ो"), ("f}", "ौ"), ("f", "ा"),
+    ("'", "ु"), ('"', "ू"), ("\\", "्"), ("+", "ं"), ("M", "ः"),
+    ("F", "ँ"), ("÷", "/"), ("–", "-"), ("—", "-"),
+]
+PREETI_SINGLE = {
+    "s": "क", "v": "ख", "u": "ग", "3": "घ", "ª": "ङ",
+    "r": "च", "5": "छ", "h": "ज", "´": "झ", "`": "ञ",
+    "6": "ट", "7": "ठ", "8": "ड", "9": "ढ", "0": "ण",
+    "t": "त", "y": "थ", "b": "द", "w": "ध", "g": "न",
+    "k": "प", "a": "ब", "e": "भ", "d": "म",
+    "o": "य", "/": "र", "n": "ल", "j": "व", "z": "श",
+    "i": "ष्", ";": "स", "x": "ह",
+    "S": "क्", "V": "ख्", "U": "ग्", "R": "च्", "H": "ज्",
+    "T": "त्", "Y": "थ्", "W": "ध्", "G": "न्", "K": "प्",
+    "A": "ब्", "E": "भ्", "D": "म्", "O": "इ", "N": "ल्",
+    "J": "व्", "Z": "श्", ":": "स्", "X": "ह्", "‚": "स्",
+    "L": "ी", "C": "ृ", "[": "ृ", "Í": "ङ्ग", "~": "ञ्", "ƒ": "र",
+    ")": "०", "!": "१", "@": "२", "#": "३", "$": "४",
+    "%": "५", "^": "६", "&": "७", "*": "८", "(": "९",
+    ".": "।",
+}
+
+
+def maybe_fix_preeti_text(txt):
+    if not txt or not PREETI_HINT_RE.search(txt):
+        return txt
+    tokens = []
+    i = 0
+    n = len(txt)
+    while i < n:
+        if txt[i:i + 4] in ("http", "www.") or re.match(r"^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+", txt[i:]):
+            m = re.match(r"\S+", txt[i:])
+            tokens.append(("RAW", m.group(0)))
+            i += len(m.group(0))
+            continue
+        matched = False
+        for k, v in PREETI_MULTI:
+            if txt.startswith(k, i):
+                tokens.append(("UNI", v))
+                i += len(k)
+                matched = True
+                break
+        if matched:
+            continue
+        ch = txt[i]
+        if ch == "l":
+            tokens.append(("IMATRA", "ि"))
+        elif ch == "{":
+            tokens.append(("REPH", "र्"))
+        elif ch in PREETI_SINGLE:
+            tokens.append(("UNI", PREETI_SINGLE[ch]))
+        else:
+            tokens.append(("RAW", ch))
+        i += 1
+
+    res = []
+    idx = 0
+    while idx < len(tokens):
+        kind, val = tokens[idx]
+        if kind == "IMATRA" and idx + 1 < len(tokens):
+            cluster = []
+            j = idx + 1
+            while j < len(tokens) and tokens[j][0] == "UNI" and tokens[j][1].endswith("्"):
+                cluster.append(tokens[j][1])
+                j += 1
+            if j < len(tokens) and tokens[j][0] == "UNI":
+                cluster.append(tokens[j][1])
+                j += 1
+            res.append("".join(cluster) + "ि")
+            idx = j
+            continue
+        if kind == "REPH" and res:
+            tail = []
+            while res and res[-1] in ("ा", "ि", "ी", "ु", "ू", "े", "ै", "ो", "ौ", "ं", "ः", "ँ"):
+                tail.append(res.pop())
+            if res:
+                tail.append(res.pop())
+            res.append("र्" + "".join(reversed(tail)))
+            idx += 1
+            continue
+        res.append(val)
+        idx += 1
+    return clean_text("".join(res))
+
+
 def is_readable_extracted_text(txt):
     if not txt or len(txt) < 25:
         return False
@@ -143,7 +236,7 @@ def extract_pdf_text_bytes(raw_bytes):
             t = (p.extract_text() or "").strip()
             if t:
                 pages_txt.append(t)
-        joined = clean_text(" ".join(pages_txt))
+        joined = maybe_fix_preeti_text(clean_text(" ".join(pages_txt)))
         if is_readable_extracted_text(joined):
             return trim_sentence(joined, 1800)
     except Exception:

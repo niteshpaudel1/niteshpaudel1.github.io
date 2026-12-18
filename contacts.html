@@ -1,0 +1,2457 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Smart Contacts &amp; Dialer — Nitesh Paudel</title>
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="theme-color" content="#0f294a" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%230f294a'/%3E%3Cstop offset='1' stop-color='%2316a34a'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Cpath d='M22 18c1.5-1.5 4-1.2 5.2.6l3 4.5c1 1.5.7 3.5-.7 4.6l-1.8 1.5c1.7 3.3 4.4 6 7.7 7.7l1.5-1.8c1.1-1.4 3.1-1.7 4.6-.7l4.5 3c1.8 1.2 2.1 3.7.6 5.2l-2.6 2.6c-2.2 2.2-5.5 2.9-8.4 1.6-7.7-3.4-14.2-9.9-17.6-17.6-1.3-2.9-.6-6.2 1.6-8.4L22 18z' fill='white'/%3E%3C/svg%3E" />
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --surface-2: #f8fafc;
+      --primary: #0f294a;
+      --primary-2: #1d4ed8;
+      --call: #16a34a;
+      --call-hover: #15803d;
+      --call-soft: #dcfce7;
+      --wa: #128c7e;
+      --wa-soft: #d1fae5;
+      --danger: #dc2626;
+      --danger-soft: #fee2e2;
+      --warn: #d97706;
+      --warn-soft: #fef3c7;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+      --radius: 14px;
+    }
+
+    body.dark {
+      --bg: #0b1220;
+      --surface: #111b2e;
+      --surface-2: #162238;
+      --primary: #3b82f6;
+      --primary-2: #60a5fa;
+      --call: #22c55e;
+      --call-hover: #16a34a;
+      --call-soft: rgba(34, 197, 94, 0.16);
+      --wa: #2dd4bf;
+      --wa-soft: rgba(45, 212, 191, 0.15);
+      --danger: #f87171;
+      --danger-soft: rgba(248, 113, 113, 0.15);
+      --warn: #fbbf24;
+      --warn-soft: rgba(251, 191, 36, 0.15);
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --border: #23324d;
+      --shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+    body {
+      font-family: "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      padding-bottom: 84px;
+    }
+
+    button, input, select, textarea {
+      font: inherit;
+      color: inherit;
+    }
+
+    button { cursor: pointer; border: none; background: none; }
+
+    /* Top Bar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.04);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
+      background: linear-gradient(135deg, #0f294a, #16a34a);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 16px;
+      flex-shrink: 0;
+    }
+
+    .brand-title { font-size: 16px; font-weight: 700; line-height: 1.2; }
+    .brand-sub { font-size: 12px; color: var(--muted); }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .icon-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      display: grid;
+      place-items: center;
+      font-size: 17px;
+      transition: 0.15s;
+    }
+    .icon-btn:hover { border-color: var(--primary-2); }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+      padding: 9px 14px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 13.5px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: 0.15s;
+    }
+    .btn-primary:hover { opacity: 0.92; }
+
+    .btn-secondary {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 8px 13px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 13px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .btn-secondary:hover { border-color: var(--primary-2); }
+
+    .btn-call {
+      background: var(--call);
+      color: #fff;
+      padding: 8px 13px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 13px;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      text-decoration: none;
+    }
+    .btn-call:hover { background: var(--call-hover); }
+
+    .btn-danger {
+      background: var(--danger-soft);
+      color: var(--danger);
+      padding: 8px 13px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 13px;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    /* Container */
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 16px;
+    }
+
+    /* Desktop Tabs */
+    .desktop-tabs {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 16px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+    }
+
+    .tab-pill {
+      padding: 9px 15px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      font-weight: 600;
+      font-size: 13.5px;
+      color: var(--muted);
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .tab-pill.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .badge-count {
+      background: rgba(255,255,255,0.2);
+      padding: 1px 7px;
+      border-radius: 999px;
+      font-size: 11px;
+    }
+    .tab-pill:not(.active) .badge-count {
+      background: var(--surface-2);
+      color: var(--text);
+    }
+
+    /* Stats strip */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .stat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px 14px;
+    }
+    .stat-val { font-size: 20px; font-weight: 800; line-height: 1.2; }
+    .stat-lbl { font-size: 12px; color: var(--muted); margin-top: 2px; }
+
+    /* Search & Filter bar */
+    .toolbar {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px;
+      margin-bottom: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .search-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .search-input-wrap {
+      flex: 1;
+      min-width: 210px;
+      position: relative;
+    }
+
+    .search-input-wrap input {
+      width: 100%;
+      padding: 10px 36px 10px 36px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      outline: none;
+      font-size: 14px;
+    }
+    .search-input-wrap input:focus { border-color: var(--primary-2); }
+    .search-icon {
+      position: absolute;
+      left: 11px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--muted);
+      pointer-events: none;
+    }
+    .clear-search {
+      position: absolute;
+      right: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--muted);
+      font-size: 16px;
+      display: none;
+    }
+
+    .select-box {
+      padding: 9px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      font-size: 13px;
+      outline: none;
+    }
+
+    .tag-filter-row {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 2px;
+    }
+    .chip {
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--muted);
+      white-space: nowrap;
+    }
+    .chip.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    /* Bulk action bar */
+    .bulk-bar {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      background: var(--primary);
+      color: #fff;
+      padding: 10px 14px;
+      border-radius: 12px;
+      margin-bottom: 14px;
+    }
+    .bulk-bar.show { display: flex; }
+
+    /* Favorites Horizontal Strip */
+    .fav-strip {
+      display: flex;
+      gap: 10px;
+      overflow-x: auto;
+      padding-bottom: 8px;
+      margin-bottom: 14px;
+    }
+    .fav-pill {
+      flex: 0 0 auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 10px 12px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 190px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.03);
+    }
+
+    /* Contact Cards Grid */
+    .contacts-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 12px;
+    }
+
+    .contact-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      transition: transform 0.12s, box-shadow 0.12s;
+      position: relative;
+    }
+    .contact-card:hover {
+      box-shadow: var(--shadow);
+    }
+    .contact-card.selected {
+      border-color: var(--primary-2);
+      box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.25);
+    }
+
+    .card-top {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .avatar {
+      width: 46px;
+      height: 46px;
+      border-radius: 13px;
+      display: grid;
+      place-items: center;
+      color: #fff;
+      font-weight: 800;
+      font-size: 17px;
+      flex-shrink: 0;
+      overflow: hidden;
+    }
+    .avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .card-info { flex: 1; min-width: 0; }
+    .card-name {
+      font-weight: 700;
+      font-size: 15.5px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      word-break: break-word;
+    }
+    .card-role {
+      font-size: 12.5px;
+      color: var(--muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .card-phone {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--primary-2);
+      margin-top: 3px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .card-top-right {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .star-btn {
+      font-size: 18px;
+      padding: 4px;
+      color: #cbd5e1;
+    }
+    .star-btn.fav { color: #f59e0b; }
+
+    .select-check {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+
+    .card-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+    .tag-badge {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--muted);
+    }
+    .tag-badge.followup {
+      background: var(--warn-soft);
+      color: var(--warn);
+      border-color: transparent;
+    }
+
+    .card-actions {
+      display: grid;
+      grid-template-columns: 1.3fr 1fr 0.9fr 0.8fr;
+      gap: 6px;
+      padding-top: 6px;
+      border-top: 1px solid var(--border);
+    }
+
+    .act-btn {
+      padding: 8px 6px;
+      border-radius: 9px;
+      font-size: 12.5px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      text-decoration: none;
+      transition: 0.12s;
+    }
+    .act-call { background: var(--call); color: #fff; }
+    .act-call:hover { background: var(--call-hover); }
+    .act-wa { background: var(--wa-soft); color: var(--wa); }
+    .act-sms { background: var(--surface-2); border: 1px solid var(--border); color: var(--text); }
+    .act-more { background: var(--surface-2); border: 1px solid var(--border); color: var(--text); }
+
+    /* Dialer Pad */
+    .dialer-wrap {
+      max-width: 420px;
+      margin: 0 auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 18px;
+      box-shadow: var(--shadow);
+    }
+    .dial-display {
+      width: 100%;
+      font-size: 26px;
+      font-weight: 700;
+      text-align: center;
+      padding: 12px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      letter-spacing: 1px;
+      margin-bottom: 8px;
+      outline: none;
+    }
+    .dial-match {
+      text-align: center;
+      min-height: 22px;
+      font-size: 13px;
+      color: var(--call);
+      font-weight: 600;
+      margin-bottom: 12px;
+    }
+    .dial-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .dial-key {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 13px 8px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      transition: 0.1s;
+    }
+    .dial-key:active { transform: scale(0.96); background: var(--border); }
+    .dial-num { font-size: 22px; font-weight: 700; line-height: 1.1; }
+    .dial-sub { font-size: 10px; color: var(--muted); letter-spacing: 1px; }
+
+    .dial-bottom {
+      display: grid;
+      grid-template-columns: 1fr 1.6fr 1fr;
+      gap: 10px;
+      align-items: center;
+    }
+    .dial-call-btn {
+      background: var(--call);
+      color: #fff;
+      padding: 14px;
+      border-radius: 14px;
+      font-size: 16px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      text-decoration: none;
+    }
+
+    /* CSV & Backup Panels */
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      margin-bottom: 16px;
+    }
+    .panel h3 {
+      font-size: 16px;
+      margin-bottom: 6px;
+    }
+    .panel p.desc {
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 14px;
+    }
+
+    .dropzone {
+      border: 2px dashed var(--primary-2);
+      border-radius: 14px;
+      padding: 26px 16px;
+      text-align: center;
+      background: var(--surface-2);
+      cursor: pointer;
+      transition: 0.15s;
+    }
+    .dropzone.dragover {
+      background: rgba(59, 130, 246, 0.12);
+    }
+
+    .map-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+      gap: 10px;
+      margin: 14px 0;
+    }
+    .map-item {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px;
+    }
+    .map-item label {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 5px;
+    }
+    .map-item select {
+      width: 100%;
+      padding: 7px 9px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      font-size: 13px;
+    }
+
+    .preview-table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      margin: 12px 0;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12.5px;
+    }
+    th, td {
+      padding: 8px 10px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+      white-space: nowrap;
+    }
+    th { background: var(--surface-2); font-weight: 700; }
+
+    /* Call Logs */
+    .log-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .log-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.6);
+      backdrop-filter: blur(3px);
+      z-index: 100;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+    }
+    .modal-backdrop.open { display: flex; }
+
+    .modal {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      width: 100%;
+      max-width: 580px;
+      max-height: 92vh;
+      overflow-y: auto;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+    }
+    .modal-header {
+      padding: 15px 18px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      background: var(--surface);
+      z-index: 2;
+    }
+    .modal-body {
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .modal-footer {
+      padding: 14px 18px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .form-group.full { grid-column: 1 / -1; }
+    .form-group label { font-size: 12.5px; font-weight: 600; color: var(--muted); }
+    .form-group input, .form-group select, .form-group textarea {
+      padding: 9px 11px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      outline: none;
+      font-size: 14px;
+    }
+    .form-group input:focus, .form-group textarea:focus { border-color: var(--primary-2); }
+
+    .phone-row {
+      display: grid;
+      grid-template-columns: 110px 1fr auto;
+      gap: 6px;
+      align-items: center;
+      margin-bottom: 6px;
+    }
+
+    /* Mobile Bottom Nav */
+    .bottom-nav {
+      display: none;
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      z-index: 50;
+      padding: 6px 4px env(safe-area-inset-bottom, 6px);
+      justify-content: space-around;
+    }
+    .bnav-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--muted);
+      padding: 4px 8px;
+      border-radius: 10px;
+    }
+    .bnav-btn.active { color: var(--primary-2); }
+    .bnav-ico { font-size: 19px; line-height: 1.1; }
+
+    /* Floating Add Button */
+    .fab {
+      position: fixed;
+      right: 18px;
+      bottom: 78px;
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      background: var(--primary);
+      color: #fff;
+      font-size: 26px;
+      box-shadow: 0 10px 25px rgba(15, 41, 74, 0.35);
+      display: grid;
+      place-items: center;
+      z-index: 45;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 84px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #0f172a;
+      color: #fff;
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      z-index: 200;
+      display: none;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.25);
+    }
+    .toast.show { display: block; }
+
+    /* Lock overlay */
+    .lock-screen {
+      position: fixed;
+      inset: 0;
+      background: var(--bg);
+      z-index: 500;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .lock-screen.show { display: flex; }
+    .lock-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 24px;
+      max-width: 340px;
+      width: 100%;
+      text-align: center;
+      box-shadow: var(--shadow);
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 40px 16px;
+      background: var(--surface);
+      border: 1px dashed var(--border);
+      border-radius: var(--radius);
+      color: var(--muted);
+    }
+
+    .hidden { display: none !important; }
+
+    @media (max-width: 720px) {
+      .stats-grid { grid-template-columns: repeat(2, 1fr); }
+      .desktop-tabs { display: none; }
+      .bottom-nav { display: flex; }
+      .form-grid { grid-template-columns: 1fr; }
+      .contacts-grid { grid-template-columns: 1fr; }
+      .hide-mobile { display: none; }
+    }
+    @media (min-width: 721px) {
+      .fab { bottom: 24px; right: 24px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- PIN Lock Screen -->
+  <div class="lock-screen" id="lockScreen">
+    <div class="lock-card">
+      <div class="brand-icon" style="margin:0 auto 12px;width:52px;height:52px;font-size:20px;">NP</div>
+      <h2 style="font-size:18px;margin-bottom:6px;">Contacts Locked</h2>
+      <p style="font-size:13px;color:var(--muted);margin-bottom:14px;">Enter your 4-digit PIN to access contacts</p>
+      <input type="password" id="unlockPinInput" inputmode="numeric" maxlength="8" placeholder="Enter PIN"
+             style="width:100%;padding:11px;border-radius:10px;border:1px solid var(--border);background:var(--surface-2);text-align:center;font-size:18px;letter-spacing:4px;margin-bottom:12px;" />
+      <button class="btn-primary" id="unlockBtn" style="width:100%;justify-content:center;padding:11px;">Unlock</button>
+      <p id="unlockErr" style="color:var(--danger);font-size:12.5px;margin-top:8px;"></p>
+    </div>
+  </div>
+
+  <!-- Topbar -->
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-icon">NP</div>
+      <div>
+        <div class="brand-title">Smart Contacts &amp; Dialer</div>
+        <div class="brand-sub" id="syncStatusText">Saved privately on this device</div>
+      </div>
+    </div>
+    <div class="topbar-actions">
+      <button class="btn-secondary hide-mobile" onclick="switchTab('csv')">📥 Import CSV</button>
+      <button class="btn-primary hide-mobile" onclick="openContactModal()">+ Add Contact</button>
+      <button class="icon-btn" id="themeBtn" title="Toggle Dark/Light Mode">🌙</button>
+      <button class="icon-btn" id="settingsBtn" title="Security &amp; Settings">⚙️</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Desktop Navigation Tabs -->
+    <div class="desktop-tabs">
+      <button class="tab-pill active" data-tab="contacts" onclick="switchTab('contacts')">👥 Contacts <span class="badge-count" id="cntAll">0</span></button>
+      <button class="tab-pill" data-tab="dialer" onclick="switchTab('dialer')">📞 Dialer Pad</button>
+      <button class="tab-pill" data-tab="logs" onclick="switchTab('logs')">🕘 Call Log &amp; Follow-up <span class="badge-count" id="cntLogs">0</span></button>
+      <button class="tab-pill" data-tab="csv" onclick="switchTab('csv')">📊 CSV Import / Export &amp; Backup</button>
+    </div>
+
+    <!-- Stats -->
+    <section class="stats-grid" id="statsSection">
+      <div class="stat-card">
+        <div class="stat-val" id="statTotal">0</div>
+        <div class="stat-lbl">Total Contacts</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-val" id="statFav">0</div>
+        <div class="stat-lbl">Favorites / Speed Dial</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-val" id="statFollowups">0</div>
+        <div class="stat-lbl">Pending Follow-ups</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-val" id="statCallsToday">0</div>
+        <div class="stat-lbl">Calls Logged</div>
+      </div>
+    </section>
+
+    <!-- TAB 1: CONTACTS -->
+    <section id="tab-contacts">
+      <!-- Favorites Speed Dial Strip -->
+      <div id="favStripWrap" class="hidden">
+        <div style="font-size:12.5px;font-weight:700;color:var(--muted);margin-bottom:6px;">⭐ SPEED DIAL FAVORITES</div>
+        <div class="fav-strip" id="favStrip"></div>
+      </div>
+
+      <!-- Search & Filter Toolbar -->
+      <div class="toolbar">
+        <div class="search-row">
+          <div class="search-input-wrap">
+            <span class="search-icon">🔍</span>
+            <input type="text" id="searchInput" placeholder="Search name, phone, company, ward, tag, notes..." />
+            <button class="clear-search" id="clearSearchBtn" title="Clear">✕</button>
+          </div>
+          <select class="select-box" id="sortSelect">
+            <option value="name-asc">Sort: Name (A-Z)</option>
+            <option value="name-desc">Sort: Name (Z-A)</option>
+            <option value="recent">Sort: Recently Added</option>
+            <option value="called">Sort: Last Called</option>
+            <option value="followup">Sort: Follow-up Due</option>
+          </select>
+          <button class="btn-secondary" id="toggleSelectModeBtn">☑️ Select</button>
+          <button class="btn-secondary" id="findDupBtn" title="Find duplicate phone numbers">🧹 Duplicates</button>
+        </div>
+        <div class="tag-filter-row" id="tagFilterRow"></div>
+      </div>
+
+      <!-- Bulk Actions -->
+      <div class="bulk-bar" id="bulkBar">
+        <div><strong id="bulkCount">0</strong> selected</div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button class="btn-secondary" onclick="selectAllVisible()">Select All</button>
+          <button class="btn-secondary" onclick="bulkAddTag()">🏷️ Add Tag</button>
+          <button class="btn-secondary" onclick="bulkExportCSV()">⬇️ Export CSV</button>
+          <button class="btn-danger" onclick="bulkDelete()">🗑️ Delete</button>
+          <button class="btn-secondary" onclick="clearSelection()">Cancel</button>
+        </div>
+      </div>
+
+      <!-- Contacts Grid -->
+      <div class="contacts-grid" id="contactsGrid"></div>
+    </section>
+
+    <!-- TAB 2: DIALER PAD -->
+    <section id="tab-dialer" class="hidden">
+      <div class="dialer-wrap">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+          <span style="font-size:12.5px;font-weight:700;color:var(--muted);">PHONE DIALER</span>
+          <button class="chip" onclick="prependNepalCode()">+977 Nepal</button>
+        </div>
+        <input type="text" id="dialInput" class="dial-display" inputmode="tel" placeholder="Enter phone number" />
+        <div class="dial-match" id="dialMatch"></div>
+        <div class="dial-grid">
+          <button class="dial-key" onclick="dialKey('1')"><span class="dial-num">1</span><span class="dial-sub">&nbsp;</span></button>
+          <button class="dial-key" onclick="dialKey('2')"><span class="dial-num">2</span><span class="dial-sub">ABC</span></button>
+          <button class="dial-key" onclick="dialKey('3')"><span class="dial-num">3</span><span class="dial-sub">DEF</span></button>
+          <button class="dial-key" onclick="dialKey('4')"><span class="dial-num">4</span><span class="dial-sub">GHI</span></button>
+          <button class="dial-key" onclick="dialKey('5')"><span class="dial-num">5</span><span class="dial-sub">JKL</span></button>
+          <button class="dial-key" onclick="dialKey('6')"><span class="dial-num">6</span><span class="dial-sub">MNO</span></button>
+          <button class="dial-key" onclick="dialKey('7')"><span class="dial-num">7</span><span class="dial-sub">PQRS</span></button>
+          <button class="dial-key" onclick="dialKey('8')"><span class="dial-num">8</span><span class="dial-sub">TUV</span></button>
+          <button class="dial-key" onclick="dialKey('9')"><span class="dial-num">9</span><span class="dial-sub">WXYZ</span></button>
+          <button class="dial-key" onclick="dialKey('*')"><span class="dial-num">*</span><span class="dial-sub">&nbsp;</span></button>
+          <button class="dial-key" onclick="dialKey('0')"><span class="dial-num">0</span><span class="dial-sub">+</span></button>
+          <button class="dial-key" onclick="dialKey('#')"><span class="dial-num">#</span><span class="dial-sub">&nbsp;</span></button>
+        </div>
+        <div class="dial-bottom">
+          <button class="btn-secondary" style="justify-content:center;padding:13px;" onclick="saveDialedAsContact()">➕ Save</button>
+          <button class="dial-call-btn" onclick="callDialerNumber()">📞 Call Now</button>
+          <button class="btn-secondary" style="justify-content:center;padding:13px;" onclick="dialBackspace()">⌫</button>
+        </div>
+        <div style="display:flex;gap:8px;margin-top:10px;justify-content:center;">
+          <button class="btn-secondary" onclick="waDialerNumber()">💬 WhatsApp</button>
+          <button class="btn-secondary" onclick="smsDialerNumber()">✉️ SMS</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: CALL LOGS & FOLLOW-UPS -->
+    <section id="tab-logs" class="hidden">
+      <div class="panel">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:10px;">
+          <div>
+            <h3>Call History &amp; Follow-Ups</h3>
+            <p class="desc" style="margin-bottom:0;">Every call or WhatsApp tap is tracked here with notes and reminders.</p>
+          </div>
+          <div style="display:flex;gap:8px;">
+            <select class="select-box" id="logFilterSelect">
+              <option value="all">All Logs</option>
+              <option value="followup">Pending Follow-ups</option>
+              <option value="call">Phone Calls</option>
+              <option value="whatsapp">WhatsApp</option>
+            </select>
+            <button class="btn-danger" onclick="clearLogs()">Clear Logs</button>
+          </div>
+        </div>
+        <div class="log-list" id="logsList"></div>
+      </div>
+    </section>
+
+    <!-- TAB 4: CSV IMPORT / EXPORT & BACKUP -->
+    <section id="tab-csv" class="hidden">
+      <div class="panel">
+        <h3>📥 Import Contacts from .CSV (Excel / Google Contacts)</h3>
+        <p class="desc">Upload any `.csv` file. You can map columns (Name, Phone, Secondary Phone, Email, Company, Role, Address, Tags, Notes, Birthday) before importing.</p>
+
+        <div class="dropzone" id="csvDropzone">
+          <div style="font-size:28px;margin-bottom:6px;">📄</div>
+          <div style="font-weight:700;margin-bottom:4px;">Tap or Drag &amp; Drop `.csv` file here</div>
+          <div style="font-size:12.5px;color:var(--muted);">Supports UTF-8, Excel CSV, Google Contacts CSV</div>
+          <input type="file" id="csvFileInput" accept=".csv,text/csv" class="hidden" />
+        </div>
+
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;">
+          <button class="btn-secondary" onclick="downloadSampleCSV()">📋 Download Sample CSV Template</button>
+          <button class="btn-secondary" onclick="togglePasteCsv()">📝 Paste CSV / Phone List Manually</button>
+        </div>
+
+        <!-- Manual Paste Box -->
+        <div id="pasteCsvBox" class="hidden" style="margin-top:12px;">
+          <textarea id="pasteCsvText" rows="5" placeholder="Name,Phone,Company,Tags,Notes&#10;Ram Bahadur,9841000000,Koteshwor Ward 32,Ward,Active member&#10;Sita Sharma,9851000000,Kathmandu,Office,Follow up Friday"
+                    style="width:100%;padding:10px;border-radius:10px;border:1px solid var(--border);background:var(--surface-2);"></textarea>
+          <button class="btn-primary" style="margin-top:8px;" onclick="parsePastedCSV()">Parse Pasted Text</button>
+        </div>
+
+        <!-- Mapping & Preview Area -->
+        <div id="csvMappingArea" class="hidden" style="margin-top:16px;padding-top:14px;border-top:1px solid var(--border);">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+            <strong id="csvRowSummary">0 rows detected</strong>
+            <div style="display:flex;gap:8px;align-items:center;">
+              <label style="font-size:12.5px;font-weight:600;">Duplicate Phone:</label>
+              <select id="csvDupMode" class="select-box">
+                <option value="skip">Skip duplicates</option>
+                <option value="merge">Merge/Update existing</option>
+                <option value="allow">Import anyway</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="map-grid" id="csvMapGrid"></div>
+          <div class="preview-table-wrap" id="csvPreviewWrap"></div>
+
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button class="btn-primary" onclick="executeCSVImport()">✅ Import Contacts Now</button>
+            <button class="btn-secondary" onclick="cancelCSVImport()">Cancel</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h3>📤 Export &amp; Phone/PC Transfer</h3>
+        <p class="desc">Your contacts stay private in this browser. Use Export or JSON Backup to transfer contacts between your laptop and your phone.</p>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;">
+          <button class="btn-primary" onclick="exportAllCSV()">⬇️ Export All as .CSV</button>
+          <button class="btn-secondary" onclick="exportAllVCF()">📱 Export as .VCF (Save to Phone Contacts)</button>
+          <button class="btn-secondary" onclick="exportBackupJSON()">💾 Download Full Backup (.JSON)</button>
+          <label class="btn-secondary" style="cursor:pointer;">
+            ♻️ Restore Backup (.JSON)
+            <input type="file" id="jsonRestoreInput" accept=".json,application/json" class="hidden" />
+          </label>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Floating Add Button -->
+  <button class="fab" onclick="openContactModal()" title="Add New Contact">+</button>
+
+  <!-- Mobile Bottom Navigation -->
+  <nav class="bottom-nav">
+    <button class="bnav-btn active" data-tab="contacts" onclick="switchTab('contacts')">
+      <span class="bnav-ico">👥</span><span>Contacts</span>
+    </button>
+    <button class="bnav-btn" data-tab="dialer" onclick="switchTab('dialer')">
+      <span class="bnav-ico">📞</span><span>Dialer</span>
+    </button>
+    <button class="bnav-btn" data-tab="logs" onclick="switchTab('logs')">
+      <span class="bnav-ico">🕘</span><span>Calls</span>
+    </button>
+    <button class="bnav-btn" data-tab="csv" onclick="switchTab('csv')">
+      <span class="bnav-ico">📊</span><span>CSV/Backup</span>
+    </button>
+  </nav>
+
+  <!-- ADD / EDIT CONTACT MODAL -->
+  <div class="modal-backdrop" id="contactModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 id="contactModalTitle">Add Contact</h3>
+        <button class="icon-btn" onclick="closeModal('contactModal')">✕</button>
+      </div>
+      <form id="contactForm" onsubmit="saveContactForm(event)">
+        <div class="modal-body">
+          <input type="hidden" id="editContactId" />
+          <div class="form-grid">
+            <div class="form-group">
+              <label>Full Name *</label>
+              <input type="text" id="fName" required placeholder="e.g. Ram Bahadur Thapa" />
+            </div>
+            <div class="form-group">
+              <label>Nickname / Designation</label>
+              <input type="text" id="fRole" placeholder="e.g. Ward Coordinator / Friend" />
+            </div>
+
+            <div class="form-group full">
+              <label>Phone Numbers *</label>
+              <div id="phoneInputsWrap"></div>
+              <button type="button" class="btn-secondary" style="align-self:flex-start;margin-top:4px;" onclick="addPhoneInputRow()">+ Add Another Number</button>
+            </div>
+
+            <div class="form-group">
+              <label>Email</label>
+              <input type="email" id="fEmail" placeholder="name@example.com" />
+            </div>
+            <div class="form-group">
+              <label>Company / Organization</label>
+              <input type="text" id="fCompany" placeholder="Organization / Office" />
+            </div>
+            <div class="form-group">
+              <label>Address / Ward / City</label>
+              <input type="text" id="fAddress" placeholder="e.g. Koteshwor-32, Kathmandu" />
+            </div>
+            <div class="form-group">
+              <label>Tags / Groups (comma separated)</label>
+              <input type="text" id="fTags" placeholder="e.g. Family, Ward-32, VIP" />
+            </div>
+            <div class="form-group">
+              <label>Birthday / Important Date</label>
+              <input type="date" id="fBirthday" />
+            </div>
+            <div class="form-group">
+              <label>Next Follow-Up Date</label>
+              <input type="date" id="fFollowup" />
+            </div>
+            <div class="form-group">
+              <label>Facebook / Website URL</label>
+              <input type="text" id="fSocial" placeholder="https://facebook.com/..." />
+            </div>
+            <div class="form-group">
+              <label>Photo (Optional)</label>
+              <input type="file" id="fPhotoInput" accept="image/*" />
+            </div>
+            <div class="form-group full">
+              <label>Notes</label>
+              <textarea id="fNotes" rows="3" placeholder="Meeting notes, background, call reminders..."></textarea>
+            </div>
+            <div class="form-group full" style="flex-direction:row;align-items:center;gap:8px;">
+              <input type="checkbox" id="fFavorite" style="width:18px;height:18px;" />
+              <label for="fFavorite" style="margin:0;cursor:pointer;">⭐ Mark as Speed-Dial Favorite</label>
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn-secondary" onclick="closeModal('contactModal')">Cancel</button>
+          <button type="submit" class="btn-primary">💾 Save Contact</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- CONTACT DETAIL MODAL -->
+  <div class="modal-backdrop" id="detailModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 id="detailTitle">Contact Details</h3>
+        <button class="icon-btn" onclick="closeModal('detailModal')">✕</button>
+      </div>
+      <div class="modal-body" id="detailBody"></div>
+      <div class="modal-footer" id="detailFooter"></div>
+    </div>
+  </div>
+
+  <!-- CALL OUTCOME LOG MODAL -->
+  <div class="modal-backdrop" id="callLogModal">
+    <div class="modal" style="max-width:440px;">
+      <div class="modal-header">
+        <h3>📝 Log Call Details</h3>
+        <button class="icon-btn" onclick="closeModal('callLogModal')">✕</button>
+      </div>
+      <div class="modal-body">
+        <div id="callLogTarget" style="font-weight:700;"></div>
+        <div class="form-group">
+          <label>Call Status / Outcome</label>
+          <select id="callOutcome">
+            <option value="Connected">✅ Connected / Talked</option>
+            <option value="No Answer">📵 No Answer / Ringing</option>
+            <option value="Busy">⏳ Busy</option>
+            <option value="Callback">🔁 Requested Callback</option>
+            <option value="WhatsApp">💬 WhatsApp Call/Chat</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Call Notes</label>
+          <textarea id="callNoteInput" rows="3" placeholder="What was discussed?"></textarea>
+        </div>
+        <div class="form-group">
+          <label>Set Follow-Up Date (Optional)</label>
+          <input type="date" id="callFollowupInput" />
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn-secondary" onclick="closeModal('callLogModal')">Skip</button>
+        <button class="btn-primary" onclick="saveCallOutcome()">Save Call Log</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- SETTINGS MODAL -->
+  <div class="modal-backdrop" id="settingsModal">
+    <div class="modal" style="max-width:440px;">
+      <div class="modal-header">
+        <h3>⚙️ Settings &amp; Privacy</h3>
+        <button class="icon-btn" onclick="closeModal('settingsModal')">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="form-group">
+          <label>Default Country Dial Code (for WhatsApp &amp; Dialer)</label>
+          <input type="text" id="settingCountryCode" value="977" placeholder="977" />
+        </div>
+        <div class="form-group">
+          <label>App Lock PIN (leave blank to disable)</label>
+          <input type="password" id="settingPin" inputmode="numeric" maxlength="8" placeholder="4-8 digit PIN" />
+        </div>
+        <div style="padding:10px;border-radius:10px;background:var(--surface-2);font-size:12.5px;color:var(--muted);">
+          <strong>Phone Tip:</strong> Open this page in Chrome/Safari on your mobile and tap <strong>"Add to Home Screen"</strong> so it works like a native phone app! Tapping <strong>Call</strong> opens your phone's SIM dialer directly.
+        </div>
+        <div style="border-top:1px solid var(--border);padding-top:12px;display:flex;justify-content:space-between;align-items:center;">
+          <span style="font-size:13px;color:var(--danger);font-weight:600;">Danger Zone</span>
+          <button class="btn-danger" onclick="wipeAllData()">Delete All Contacts</button>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn-secondary" onclick="closeModal('settingsModal')">Close</button>
+        <button class="btn-primary" onclick="saveSettings()">Save Settings</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const STORAGE_KEY = "np_smart_contacts_v1";
+    const LOGS_KEY = "np_smart_call_logs_v1";
+    const SETTINGS_KEY = "np_smart_settings_v1";
+
+    let contacts = [];
+    let callLogs = [];
+    let settings = { dark: false, countryCode: "977", pin: "" };
+    let activeTab = "contacts";
+    let activeTagFilter = "ALL";
+    let selectMode = false;
+    let selectedIds = new Set();
+    let pendingCallLogId = null;
+    let pendingPhotoBase64 = "";
+
+    // CSV temp state
+    let csvParsedRows = [];
+    let csvHeaders = [];
+    const TARGET_FIELDS = [
+      { key: "name", label: "Full Name *" },
+      { key: "firstName", label: "First Name (if split)" },
+      { key: "lastName", label: "Last Name (if split)" },
+      { key: "phone", label: "Primary Phone *" },
+      { key: "phone2", label: "Secondary Phone" },
+      { key: "email", label: "Email" },
+      { key: "company", label: "Company / Org" },
+      { key: "role", label: "Designation / Role" },
+      { key: "address", label: "Address / Ward" },
+      { key: "tags", label: "Tags / Group" },
+      { key: "birthday", label: "Birthday" },
+      { key: "social", label: "Facebook / Website" },
+      { key: "notes", label: "Notes" }
+    ];
+
+    // ---------- INIT ----------
+    function init() {
+      try {
+        contacts = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+        callLogs = JSON.parse(localStorage.getItem(LOGS_KEY) || "[]");
+        settings = Object.assign(settings, JSON.parse(localStorage.getItem(SETTINGS_KEY) || "{}"));
+      } catch (e) {
+        contacts = [];
+        callLogs = [];
+      }
+
+      if (settings.dark) {
+        document.body.classList.add("dark");
+        document.getElementById("themeBtn").textContent = "☀️";
+      }
+
+      if (settings.pin) {
+        document.getElementById("lockScreen").classList.add("show");
+      }
+
+      bindEvents();
+      renderAll();
+    }
+
+    function saveData() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(contacts));
+      localStorage.setItem(LOGS_KEY, JSON.stringify(callLogs));
+      localStorage.setItem(SETTINGS_KEY, JSON.stringify(settings));
+      document.getElementById("syncStatusText").textContent =
+        `${contacts.length} contacts saved on device`;
+    }
+
+    function bindEvents() {
+      document.getElementById("themeBtn").addEventListener("click", () => {
+        settings.dark = !settings.dark;
+        document.body.classList.toggle("dark", settings.dark);
+        document.getElementById("themeBtn").textContent = settings.dark ? "☀️" : "🌙";
+        saveData();
+      });
+
+      document.getElementById("settingsBtn").addEventListener("click", () => {
+        document.getElementById("settingCountryCode").value = settings.countryCode || "977";
+        document.getElementById("settingPin").value = settings.pin || "";
+        openModal("settingsModal");
+      });
+
+      document.getElementById("unlockBtn").addEventListener("click", tryUnlock);
+      document.getElementById("unlockPinInput").addEventListener("keydown", (e) => {
+        if (e.key === "Enter") tryUnlock();
+      });
+
+      const searchInput = document.getElementById("searchInput");
+      const clearSearchBtn = document.getElementById("clearSearchBtn");
+      searchInput.addEventListener("input", () => {
+        clearSearchBtn.style.display = searchInput.value ? "block" : "none";
+        renderContacts();
+      });
+      clearSearchBtn.addEventListener("click", () => {
+        searchInput.value = "";
+        clearSearchBtn.style.display = "none";
+        renderContacts();
+      });
+
+      document.getElementById("sortSelect").addEventListener("change", renderContacts);
+      document.getElementById("logFilterSelect").addEventListener("change", renderLogs);
+
+      document.getElementById("toggleSelectModeBtn").addEventListener("click", () => {
+        selectMode = !selectMode;
+        if (!selectMode) selectedIds.clear();
+        renderContacts();
+      });
+
+      document.getElementById("findDupBtn").addEventListener("click", findAndMergeDuplicates);
+
+      document.getElementById("dialInput").addEventListener("input", updateDialerMatch);
+
+      // CSV Upload
+      const dz = document.getElementById("csvDropzone");
+      const fi = document.getElementById("csvFileInput");
+      dz.addEventListener("click", () => fi.click());
+      dz.addEventListener("dragover", (e) => { e.preventDefault(); dz.classList.add("dragover"); });
+      dz.addEventListener("dragleave", () => dz.classList.remove("dragover"));
+      dz.addEventListener("drop", (e) => {
+        e.preventDefault();
+        dz.classList.remove("dragover");
+        if (e.dataTransfer.files[0]) handleCSVFile(e.dataTransfer.files[0]);
+      });
+      fi.addEventListener("change", (e) => {
+        if (e.target.files[0]) handleCSVFile(e.target.files[0]);
+        fi.value = "";
+      });
+
+      // JSON Restore
+      document.getElementById("jsonRestoreInput").addEventListener("change", (e) => {
+        const file = e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          try {
+            const data = JSON.parse(reader.result);
+            if (Array.isArray(data.contacts)) {
+              contacts = data.contacts;
+              callLogs = Array.isArray(data.callLogs) ? data.callLogs : callLogs;
+              saveData();
+              renderAll();
+              showToast(`Restored ${contacts.length} contacts!`);
+            } else {
+              alert("Invalid backup JSON file.");
+            }
+          } catch (err) {
+            alert("Could not read JSON file: " + err.message);
+          }
+        };
+        reader.readAsText(file);
+        e.target.value = "";
+      });
+
+      // Photo compress on upload
+      document.getElementById("fPhotoInput").addEventListener("change", (e) => {
+        const file = e.target.files[0];
+        if (!file) return;
+        compressImage(file, 160, (b64) => { pendingPhotoBase64 = b64; });
+      });
+    }
+
+    function tryUnlock() {
+      const val = document.getElementById("unlockPinInput").value.trim();
+      if (val === settings.pin) {
+        document.getElementById("lockScreen").classList.remove("show");
+        document.getElementById("unlockErr").textContent = "";
+      } else {
+        document.getElementById("unlockErr").textContent = "Incorrect PIN. Try again.";
+      }
+    }
+
+    // ---------- NAVIGATION ----------
+    function switchTab(tab) {
+      activeTab = tab;
+      ["contacts", "dialer", "logs", "csv"].forEach((t) => {
+        document.getElementById(`tab-${t}`).classList.toggle("hidden", t !== tab);
+      });
+      document.querySelectorAll("[data-tab]").forEach((el) => {
+        el.classList.toggle("active", el.getAttribute("data-tab") === tab);
+      });
+      document.getElementById("statsSection").classList.toggle("hidden", tab === "dialer");
+      if (tab === "logs") renderLogs();
+      if (tab === "dialer") updateDialerMatch();
+    }
+
+    // ---------- HELPERS ----------
+    function uid() {
+      return Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+    }
+
+    function esc(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function escJs(str) {
+      return esc(String(str || "").replace(/\\/g, "\\\\").replace(/'/g, "\\'"));
+    }
+
+    function normalizePhone(raw) {
+      return String(raw || "").replace(/[^\d+]/g, "");
+    }
+
+    function phoneKey(raw) {
+      const digits = String(raw || "").replace(/\D/g, "");
+      return digits.length > 9 ? digits.slice(-10) : digits;
+    }
+
+    function formatWhatsAppNumber(raw) {
+      let digits = String(raw || "").replace(/\D/g, "");
+      const cc = (settings.countryCode || "977").replace(/\D/g, "");
+      if (digits.startsWith("00")) digits = digits.slice(2);
+      if (digits.startsWith("0") && digits.length === 10) digits = cc + digits.slice(1);
+      if (digits.length === 10 && (digits.startsWith("98") || digits.startsWith("97") || digits.startsWith("96"))) {
+        digits = cc + digits;
+      }
+      return digits;
+    }
+
+    function getInitials(name) {
+      const parts = String(name || "?").trim().split(/\s+/);
+      if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
+      return (parts[0][0] + parts[parts.length - 1][0]).toUpperCase();
+    }
+
+    function colorFor(name) {
+      const palette = ["#0f294a", "#1d4ed8", "#0d9488", "#7c3aed", "#b91c1c", "#d97706", "#059669", "#be185d"];
+      let hash = 0;
+      for (let i = 0; i < (name || "").length; i++) hash = name.charCodeAt(i) + ((hash << 5) - hash);
+      return palette[Math.abs(hash) % palette.length];
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.classList.add("show");
+      clearTimeout(showToast._timer);
+      showToast._timer = setTimeout(() => t.classList.remove("show"), 2600);
+    }
+
+    function openModal(id) { document.getElementById(id).classList.add("open"); }
+    function closeModal(id) { document.getElementById(id).classList.remove("open"); }
+
+    function compressImage(file, maxSize, cb) {
+      const img = new Image();
+      const reader = new FileReader();
+      reader.onload = () => {
+        img.onload = () => {
+          const canvas = document.createElement("canvas");
+          const scale = Math.min(1, maxSize / Math.max(img.width, img.height));
+          canvas.width = img.width * scale;
+          canvas.height = img.height * scale;
+          const ctx = canvas.getContext("2d");
+          ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+          cb(canvas.toDataURL("image/jpeg", 0.78));
+        };
+        img.src = reader.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    // ---------- RENDER ALL ----------
+    function renderAll() {
+      saveData();
+      renderStats();
+      renderTagFilters();
+      renderFavStrip();
+      renderContacts();
+      renderLogs();
+    }
+
+    function renderStats() {
+      const favCount = contacts.filter((c) => c.favorite).length;
+      const followCount = contacts.filter((c) => c.followup).length;
+      document.getElementById("statTotal").textContent = contacts.length;
+      document.getElementById("statFav").textContent = favCount;
+      document.getElementById("statFollowups").textContent = followCount;
+      document.getElementById("statCallsToday").textContent = callLogs.length;
+      document.getElementById("cntAll").textContent = contacts.length;
+      document.getElementById("cntLogs").textContent = callLogs.length;
+    }
+
+    function renderTagFilters() {
+      const row = document.getElementById("tagFilterRow");
+      const tagCounts = {};
+      contacts.forEach((c) => {
+        (c.tags || []).forEach((t) => {
+          if (t) tagCounts[t] = (tagCounts[t] || 0) + 1;
+        });
+      });
+
+      const chips = [
+        { key: "ALL", label: `All (${contacts.length})` },
+        { key: "FAV", label: `⭐ Favorites (${contacts.filter(c => c.favorite).length})` },
+        { key: "FOLLOWUP", label: `⏰ Follow-up (${contacts.filter(c => c.followup).length})` }
+      ];
+      Object.keys(tagCounts).sort().forEach((t) => {
+        chips.push({ key: "TAG:" + t, label: `${t} (${tagCounts[t]})` });
+      });
+
+      row.innerHTML = chips.map((ch) => `
+        <button class="chip ${activeTagFilter === ch.key ? "active" : ""}" onclick="setTagFilter('${escJs(ch.key)}')">
+          ${esc(ch.label)}
+        </button>
+      `).join("");
+    }
+
+    function setTagFilter(key) {
+      activeTagFilter = key;
+      renderTagFilters();
+      renderContacts();
+    }
+
+    function renderFavStrip() {
+      const favs = contacts.filter((c) => c.favorite && c.phones && c.phones.length);
+      const wrap = document.getElementById("favStripWrap");
+      const strip = document.getElementById("favStrip");
+      if (!favs.length) {
+        wrap.classList.add("hidden");
+        return;
+      }
+      wrap.classList.remove("hidden");
+      strip.innerHTML = favs.map((c) => {
+        const p = c.phones[0].number;
+        return `
+          <div class="fav-pill">
+            <div class="avatar" style="width:36px;height:36px;font-size:13px;background:${colorFor(c.name)}">
+              ${c.photo ? `<img src="${c.photo}" alt=""/>` : esc(getInitials(c.name))}
+            </div>
+            <div style="flex:1;min-width:0;">
+              <div style="font-weight:700;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${esc(c.name)}</div>
+              <div style="font-size:11.5px;color:var(--muted);">${esc(p)}</div>
+            </div>
+            <a href="tel:${esc(normalizePhone(p))}" class="btn-call" style="padding:7px 10px;border-radius:999px;"
+               onclick="recordCallTrigger('${escJs(c.id)}','${escJs(p)}','call')">📞</a>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function getFilteredContacts() {
+      const q = document.getElementById("searchInput").value.trim().toLowerCase();
+      const sortBy = document.getElementById("sortSelect").value;
+
+      let list = contacts.filter((c) => {
+        if (activeTagFilter === "FAV" && !c.favorite) return false;
+        if (activeTagFilter === "FOLLOWUP" && !c.followup) return false;
+        if (activeTagFilter.startsWith("TAG:")) {
+          const t = activeTagFilter.slice(4);
+          if (!(c.tags || []).includes(t)) return false;
+        }
+        if (!q) return true;
+        const haystack = [
+          c.name, c.role, c.company, c.email, c.address, c.notes,
+          (c.tags || []).join(" "),
+          (c.phones || []).map((p) => p.number).join(" ")
+        ].join(" ").toLowerCase();
+        return haystack.includes(q);
+      });
+
+      list.sort((a, b) => {
+        if (sortBy === "name-asc") return (a.name || "").localeCompare(b.name || "");
+        if (sortBy === "name-desc") return (b.name || "").localeCompare(a.name || "");
+        if (sortBy === "recent") return (b.createdAt || 0) - (a.createdAt || 0);
+        if (sortBy === "called") return (b.lastCalledAt || 0) - (a.lastCalledAt || 0);
+        if (sortBy === "followup") {
+          if (!a.followup && !b.followup) return 0;
+          if (!a.followup) return 1;
+          if (!b.followup) return -1;
+          return a.followup.localeCompare(b.followup);
+        }
+        return 0;
+      });
+      return list;
+    }
+
+    function renderContacts() {
+      const grid = document.getElementById("contactsGrid");
+      const list = getFilteredContacts();
+
+      const bulkBar = document.getElementById("bulkBar");
+      bulkBar.classList.toggle("show", selectMode || selectedIds.size > 0);
+      document.getElementById("bulkCount").textContent = selectedIds.size;
+
+      if (!list.length) {
+        grid.innerHTML = `
+          <div class="empty-state" style="grid-column:1/-1;">
+            <div style="font-size:34px;margin-bottom:8px;">📇</div>
+            <div style="font-weight:700;font-size:16px;color:var(--text);margin-bottom:4px;">
+              ${contacts.length ? "No matching contacts found" : "Your contact book is empty"}
+            </div>
+            <p style="font-size:13px;margin-bottom:14px;">
+              ${contacts.length ? "Try clearing search or filter." : "Add a contact manually or import all your contacts from a .CSV file."}
+            </p>
+            <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;">
+              <button class="btn-primary" onclick="openContactModal()">+ Add Contact</button>
+              <button class="btn-secondary" onclick="switchTab('csv')">📥 Import .CSV</button>
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      grid.innerHTML = list.map((c) => {
+        const primaryPhone = (c.phones && c.phones[0]) ? c.phones[0].number : "";
+        const extraCount = (c.phones || []).length > 1 ? ` +${c.phones.length - 1}` : "";
+        const waNum = formatWhatsAppNumber(primaryPhone);
+        const isSel = selectedIds.has(c.id);
+        const subtitle = [c.role, c.company, c.address].filter(Boolean).join(" • ");
+
+        return `
+          <div class="contact-card ${isSel ? "selected" : ""}">
+            <div class="card-top">
+              <div class="avatar" style="background:${colorFor(c.name)};cursor:pointer;" onclick="openDetail('${c.id}')">
+                ${c.photo ? `<img src="${c.photo}" alt=""/>` : esc(getInitials(c.name))}
+              </div>
+              <div class="card-info" style="cursor:pointer;" onclick="openDetail('${c.id}')">
+                <div class="card-name">${esc(c.name)}</div>
+                ${subtitle ? `<div class="card-role">${esc(subtitle)}</div>` : ""}
+                <div class="card-phone">
+                  <span>${primaryPhone ? esc(primaryPhone) : "No number"}</span>
+                  ${extraCount ? `<span class="tag-badge">${extraCount}</span>` : ""}
+                </div>
+              </div>
+              <div class="card-top-right">
+                <button class="star-btn ${c.favorite ? "fav" : ""}" onclick="toggleFav('${c.id}')" title="Favorite">★</button>
+                ${selectMode ? `<input type="checkbox" class="select-check" ${isSel ? "checked" : ""} onchange="toggleSelect('${c.id}')" />` : ""}
+              </div>
+            </div>
+
+            ${(c.tags && c.tags.length) || c.followup ? `
+              <div class="card-tags">
+                ${c.followup ? `<span class="tag-badge followup">⏰ ${esc(c.followup)}</span>` : ""}
+                ${(c.tags || []).map((t) => `<span class="tag-badge">${esc(t)}</span>`).join("")}
+              </div>
+            ` : ""}
+
+            <div class="card-actions">
+              ${primaryPhone ? `
+                <a class="act-btn act-call" href="tel:${esc(normalizePhone(primaryPhone))}"
+                   onclick="recordCallTrigger('${escJs(c.id)}','${escJs(primaryPhone)}','call')">📞 Call</a>
+                <a class="act-btn act-wa" href="https://wa.me/${esc(waNum)}" target="_blank" rel="noopener"
+                   onclick="recordCallTrigger('${escJs(c.id)}','${escJs(primaryPhone)}','whatsapp')">💬 WA</a>
+                <a class="act-btn act-sms" href="sms:${esc(normalizePhone(primaryPhone))}">✉️ SMS</a>
+              ` : `
+                <button class="act-btn act-sms" style="grid-column:span 3;" onclick="openContactModal('${escJs(c.id)}')">+ Add Number</button>
+              `}
+              <button class="act-btn act-more" onclick="openDetail('${c.id}')">View</button>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    // ---------- CONTACT CRUD ----------
+    function addPhoneInputRow(label = "Mobile", number = "") {
+      const wrap = document.getElementById("phoneInputsWrap");
+      const div = document.createElement("div");
+      div.className = "phone-row";
+      div.innerHTML = `
+        <select class="p-label">
+          <option value="Mobile" ${label === "Mobile" ? "selected" : ""}>Mobile</option>
+          <option value="Office" ${label === "Office" ? "selected" : ""}>Office</option>
+          <option value="Home" ${label === "Home" ? "selected" : ""}>Home</option>
+          <option value="WhatsApp" ${label === "WhatsApp" ? "selected" : ""}>WhatsApp</option>
+          <option value="Other" ${label === "Other" ? "selected" : ""}>Other</option>
+        </select>
+        <input type="tel" class="p-num" value="${esc(number)}" placeholder="+977 98XXXXXXXX" />
+        <button type="button" class="icon-btn" onclick="this.parentElement.remove()" title="Remove">🗑️</button>
+      `;
+      wrap.appendChild(div);
+    }
+
+    function openContactModal(id = null, prefillPhone = "") {
+      const form = document.getElementById("contactForm");
+      form.reset();
+      document.getElementById("phoneInputsWrap").innerHTML = "";
+      pendingPhotoBase64 = "";
+
+      if (id) {
+        const c = contacts.find((x) => x.id === id);
+        if (!c) return;
+        document.getElementById("contactModalTitle").textContent = "Edit Contact";
+        document.getElementById("editContactId").value = c.id;
+        document.getElementById("fName").value = c.name || "";
+        document.getElementById("fRole").value = c.role || "";
+        document.getElementById("fEmail").value = c.email || "";
+        document.getElementById("fCompany").value = c.company || "";
+        document.getElementById("fAddress").value = c.address || "";
+        document.getElementById("fTags").value = (c.tags || []).join(", ");
+        document.getElementById("fBirthday").value = c.birthday || "";
+        document.getElementById("fFollowup").value = c.followup || "";
+        document.getElementById("fSocial").value = c.social || "";
+        document.getElementById("fNotes").value = c.notes || "";
+        document.getElementById("fFavorite").checked = !!c.favorite;
+        pendingPhotoBase64 = c.photo || "";
+        (c.phones && c.phones.length ? c.phones : [{ label: "Mobile", number: "" }])
+          .forEach((p) => addPhoneInputRow(p.label, p.number));
+      } else {
+        document.getElementById("contactModalTitle").textContent = "Add New Contact";
+        document.getElementById("editContactId").value = "";
+        addPhoneInputRow("Mobile", prefillPhone);
+      }
+      openModal("contactModal");
+    }
+
+    function saveContactForm(e) {
+      e.preventDefault();
+      const id = document.getElementById("editContactId").value;
+      const phones = [];
+      document.querySelectorAll("#phoneInputsWrap .phone-row").forEach((row) => {
+        const num = row.querySelector(".p-num").value.trim();
+        const label = row.querySelector(".p-label").value;
+        if (num) phones.push({ label, number: num });
+      });
+
+      if (!phones.length) {
+        alert("Please enter at least one phone number.");
+        return;
+      }
+
+      const tags = document.getElementById("fTags").value
+        .split(",")
+        .map((t) => t.trim())
+        .filter(Boolean);
+
+      const existing = id ? contacts.find((c) => c.id === id) : null;
+      const obj = {
+        id: id || uid(),
+        name: document.getElementById("fName").value.trim(),
+        role: document.getElementById("fRole").value.trim(),
+        phones,
+        email: document.getElementById("fEmail").value.trim(),
+        company: document.getElementById("fCompany").value.trim(),
+        address: document.getElementById("fAddress").value.trim(),
+        tags,
+        birthday: document.getElementById("fBirthday").value,
+        followup: document.getElementById("fFollowup").value,
+        social: document.getElementById("fSocial").value.trim(),
+        notes: document.getElementById("fNotes").value.trim(),
+        favorite: document.getElementById("fFavorite").checked,
+        photo: pendingPhotoBase64 || (existing ? existing.photo : ""),
+        createdAt: existing ? existing.createdAt : Date.now(),
+        lastCalledAt: existing ? existing.lastCalledAt : 0
+      };
+
+      if (existing) {
+        const idx = contacts.findIndex((c) => c.id === id);
+        contacts[idx] = obj;
+        showToast("Contact updated!");
+      } else {
+        contacts.unshift(obj);
+        showToast("Contact added!");
+      }
+
+      closeModal("contactModal");
+      renderAll();
+    }
+
+    function toggleFav(id) {
+      const c = contacts.find((x) => x.id === id);
+      if (!c) return;
+      c.favorite = !c.favorite;
+      renderAll();
+    }
+
+    function deleteContact(id) {
+      if (!confirm("Delete this contact?")) return;
+      contacts = contacts.filter((c) => c.id !== id);
+      closeModal("detailModal");
+      renderAll();
+      showToast("Contact deleted");
+    }
+
+    function openDetail(id) {
+      const c = contacts.find((x) => x.id === id);
+      if (!c) return;
+      document.getElementById("detailTitle").textContent = c.name;
+
+      const phoneRows = (c.phones || []).map((p) => {
+        const wa = formatWhatsAppNumber(p.number);
+        return `
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px;border-radius:10px;background:var(--surface-2);border:1px solid var(--border);">
+            <div>
+              <div style="font-size:11px;color:var(--muted);font-weight:700;">${esc(p.label)}</div>
+              <div style="font-weight:700;font-size:15px;">${esc(p.number)}</div>
+            </div>
+            <div style="display:flex;gap:6px;">
+              <a class="act-btn act-call" style="padding:7px 12px;" href="tel:${esc(normalizePhone(p.number))}"
+                 onclick="recordCallTrigger('${escJs(c.id)}','${escJs(p.number)}','call')">📞 Call</a>
+              <a class="act-btn act-wa" style="padding:7px 10px;" href="https://wa.me/${esc(wa)}" target="_blank" rel="noopener"
+                 onclick="recordCallTrigger('${escJs(c.id)}','${escJs(p.number)}','whatsapp')">💬</a>
+              <button class="act-btn act-sms" style="padding:7px 10px;" onclick="copyText('${escJs(p.number)}')">📋</button>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      const cLogs = callLogs.filter((l) => l.contactId === c.id).slice(0, 5);
+
+      document.getElementById("detailBody").innerHTML = `
+        <div style="display:flex;align-items:center;gap:14px;">
+          <div class="avatar" style="width:60px;height:60px;font-size:22px;background:${colorFor(c.name)}">
+            ${c.photo ? `<img src="${c.photo}" alt=""/>` : esc(getInitials(c.name))}
+          </div>
+          <div>
+            <div style="font-size:19px;font-weight:800;">${esc(c.name)} ${c.favorite ? "⭐" : ""}</div>
+            <div style="font-size:13.5px;color:var(--muted);">${esc([c.role, c.company].filter(Boolean).join(" • ") || "Contact")}</div>
+          </div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:8px;">${phoneRows}</div>
+        ${c.email ? `<div><strong>Email:</strong> <a href="mailto:${esc(c.email)}" style="color:var(--primary-2);">${esc(c.email)}</a></div>` : ""}
+        ${c.address ? `<div><strong>Address:</strong> ${esc(c.address)}</div>` : ""}
+        ${c.birthday ? `<div><strong>Birthday:</strong> ${esc(c.birthday)}</div>` : ""}
+        ${c.followup ? `<div><strong>Follow-up Due:</strong> <span class="tag-badge followup">${esc(c.followup)}</span></div>` : ""}
+        ${c.social ? `<div><strong>Link:</strong> <a href="${esc(c.social)}" target="_blank" rel="noopener" style="color:var(--primary-2);">${esc(c.social)}</a></div>` : ""}
+        ${(c.tags && c.tags.length) ? `<div class="card-tags">${c.tags.map(t => `<span class="tag-badge">${esc(t)}</span>`).join("")}</div>` : ""}
+        ${c.notes ? `<div style="padding:10px;border-radius:10px;background:var(--surface-2);font-size:13.5px;"><strong>Notes:</strong><br/>${esc(c.notes).replace(/\n/g, "<br/>")}</div>` : ""}
+        ${cLogs.length ? `
+          <div style="border-top:1px solid var(--border);padding-top:10px;">
+            <strong style="font-size:13px;">Recent Calls</strong>
+            ${cLogs.map(l => `<div style="font-size:12.5px;color:var(--muted);margin-top:4px;">• ${new Date(l.time).toLocaleString()} — <strong>${esc(l.outcome)}</strong> ${l.note ? `(${esc(l.note)})` : ""}</div>`).join("")}
+          </div>
+        ` : ""}
+      `;
+
+      document.getElementById("detailFooter").innerHTML = `
+        <button class="btn-danger" onclick="deleteContact('${c.id}')">🗑️ Delete</button>
+        <button class="btn-secondary" onclick="exportSingleVCF('${c.id}')">📱 Save .VCF</button>
+        <button class="btn-primary" onclick="closeModal('detailModal');openContactModal('${c.id}')">✏️ Edit</button>
+      `;
+
+      openModal("detailModal");
+    }
+
+    function copyText(txt) {
+      navigator.clipboard?.writeText(txt);
+      showToast("Copied: " + txt);
+    }
+
+    // ---------- SELECTION & DUPLICATES ----------
+    function toggleSelect(id) {
+      if (selectedIds.has(id)) selectedIds.delete(id);
+      else selectedIds.add(id);
+      renderContacts();
+    }
+    function selectAllVisible() {
+      getFilteredContacts().forEach((c) => selectedIds.add(c.id));
+      renderContacts();
+    }
+    function clearSelection() {
+      selectedIds.clear();
+      selectMode = false;
+      renderContacts();
+    }
+    function bulkDelete() {
+      if (!selectedIds.size) return;
+      if (!confirm(`Delete ${selectedIds.size} selected contacts?`)) return;
+      contacts = contacts.filter((c) => !selectedIds.has(c.id));
+      clearSelection();
+      renderAll();
+      showToast("Selected contacts deleted");
+    }
+    function bulkAddTag() {
+      if (!selectedIds.size) return;
+      const tag = prompt("Enter tag name to add to selected contacts:");
+      if (!tag || !tag.trim()) return;
+      const t = tag.trim();
+      contacts.forEach((c) => {
+        if (selectedIds.has(c.id)) {
+          c.tags = Array.from(new Set([...(c.tags || []), t]));
+        }
+      });
+      clearSelection();
+      renderAll();
+      showToast(`Tag "${t}" added`);
+    }
+    function bulkExportCSV() {
+      const subset = contacts.filter((c) => selectedIds.has(c.id));
+      downloadCSVFile(subset, "selected-contacts.csv");
+    }
+
+    function findAndMergeDuplicates() {
+      const seen = new Map();
+      const kept = [];
+      let mergedCount = 0;
+
+      contacts.forEach((c) => {
+        const primaryKey = c.phones && c.phones[0] ? phoneKey(c.phones[0].number) : "";
+        if (primaryKey && seen.has(primaryKey)) {
+          const target = seen.get(primaryKey);
+          target.email = target.email || c.email;
+          target.company = target.company || c.company;
+          target.role = target.role || c.role;
+          target.address = target.address || c.address;
+          target.notes = [target.notes, c.notes].filter(Boolean).join(" | ");
+          target.tags = Array.from(new Set([...(target.tags || []), ...(c.tags || [])]));
+          target.favorite = target.favorite || c.favorite;
+          mergedCount++;
+        } else {
+          if (primaryKey) seen.set(primaryKey, c);
+          kept.push(c);
+        }
+      });
+
+      if (!mergedCount) {
+        showToast("No duplicate phone numbers found!");
+        return;
+      }
+      if (confirm(`Found ${mergedCount} duplicate contact(s) with matching numbers. Merge them now?`)) {
+        contacts = kept;
+        renderAll();
+        showToast(`Merged ${mergedCount} duplicates!`);
+      }
+    }
+
+    // ---------- CALL LOGGING & DIALER ----------
+    function recordCallTrigger(contactId, number, channel) {
+      const c = contacts.find((x) => x.id === contactId);
+      const logEntry = {
+        id: uid(),
+        contactId: contactId || "",
+        name: c ? c.name : number,
+        phone: number,
+        channel,
+        outcome: channel === "whatsapp" ? "WhatsApp" : "Called",
+        note: "",
+        time: Date.now()
+      };
+      callLogs.unshift(logEntry);
+      if (c) c.lastCalledAt = Date.now();
+      saveData();
+      renderStats();
+
+      // Open quick outcome logger when user returns to browser
+      pendingCallLogId = logEntry.id;
+      setTimeout(() => {
+        document.getElementById("callLogTarget").textContent = `${logEntry.name} (${number})`;
+        document.getElementById("callOutcome").value = channel === "whatsapp" ? "WhatsApp" : "Connected";
+        document.getElementById("callNoteInput").value = "";
+        document.getElementById("callFollowupInput").value = c ? (c.followup || "") : "";
+        openModal("callLogModal");
+      }, 900);
+    }
+
+    function saveCallOutcome() {
+      const entry = callLogs.find((l) => l.id === pendingCallLogId);
+      if (entry) {
+        entry.outcome = document.getElementById("callOutcome").value;
+        entry.note = document.getElementById("callNoteInput").value.trim();
+        const fDate = document.getElementById("callFollowupInput").value;
+        if (entry.contactId && fDate) {
+          const c = contacts.find((x) => x.id === entry.contactId);
+          if (c) c.followup = fDate;
+        }
+      }
+      closeModal("callLogModal");
+      renderAll();
+      showToast("Call log saved!");
+    }
+
+    function renderLogs() {
+      const wrap = document.getElementById("logsList");
+      const filter = document.getElementById("logFilterSelect").value;
+      let items = callLogs;
+
+      if (filter === "call") items = callLogs.filter((l) => l.channel === "call");
+      if (filter === "whatsapp") items = callLogs.filter((l) => l.channel === "whatsapp");
+      if (filter === "followup") {
+        const fContacts = contacts.filter((c) => c.followup);
+        if (!fContacts.length) {
+          wrap.innerHTML = `<div class="empty-state">No pending follow-ups.</div>`;
+          return;
+        }
+        wrap.innerHTML = fContacts.map((c) => {
+          const p = (c.phones && c.phones[0]) ? c.phones[0].number : "";
+          return `
+            <div class="log-item">
+              <div>
+                <div style="font-weight:700;">${esc(c.name)} <span class="tag-badge followup">Due: ${esc(c.followup)}</span></div>
+                <div style="font-size:12.5px;color:var(--muted);">${esc(p)} ${c.notes ? "• " + esc(c.notes) : ""}</div>
+              </div>
+              <div style="display:flex;gap:6px;">
+                ${p ? `<a class="btn-call" href="tel:${esc(normalizePhone(p))}" onclick="recordCallTrigger('${escJs(c.id)}','${escJs(p)}','call')">📞 Call</a>` : ""}
+                <button class="btn-secondary" onclick="clearContactFollowup('${escJs(c.id)}')">✅ Done</button>
+              </div>
+            </div>
+          `;
+        }).join("");
+        return;
+      }
+
+      if (!items.length) {
+        wrap.innerHTML = `<div class="empty-state">No call logs yet. Tap Call on any contact to start tracking!</div>`;
+        return;
+      }
+
+      wrap.innerHTML = items.slice(0, 100).map((l) => `
+        <div class="log-item">
+          <div>
+            <div style="font-weight:700;">${esc(l.name)} <span class="tag-badge">${esc(l.outcome)}</span></div>
+            <div style="font-size:12.5px;color:var(--muted);">
+              ${esc(l.phone)} • ${new Date(l.time).toLocaleString()}
+              ${l.note ? ` • <em>${esc(l.note)}</em>` : ""}
+            </div>
+          </div>
+          <div style="display:flex;gap:6px;">
+            <a class="btn-call" href="tel:${esc(normalizePhone(l.phone))}" onclick="recordCallTrigger('${escJs(l.contactId)}','${escJs(l.phone)}','call')">📞 Redial</a>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function clearContactFollowup(id) {
+      const c = contacts.find((x) => x.id === id);
+      if (c) c.followup = "";
+      renderAll();
+      showToast("Follow-up marked done");
+    }
+
+    function clearLogs() {
+      if (!confirm("Clear all call history logs?")) return;
+      callLogs = [];
+      renderAll();
+    }
+
+    // Dialer functions
+    function dialKey(k) {
+      const inp = document.getElementById("dialInput");
+      inp.value += k;
+      updateDialerMatch();
+    }
+    function dialBackspace() {
+      const inp = document.getElementById("dialInput");
+      inp.value = inp.value.slice(0, -1);
+      updateDialerMatch();
+    }
+    function prependNepalCode() {
+      const inp = document.getElementById("dialInput");
+      if (!inp.value.startsWith("+")) inp.value = "+" + (settings.countryCode || "977") + inp.value;
+      updateDialerMatch();
+    }
+    function updateDialerMatch() {
+      const val = phoneKey(document.getElementById("dialInput").value);
+      const matchEl = document.getElementById("dialMatch");
+      if (val.length < 4) { matchEl.textContent = ""; return; }
+      const found = contacts.find((c) => (c.phones || []).some((p) => phoneKey(p.number).includes(val)));
+      matchEl.textContent = found ? `Matched: ${found.name}` : "";
+    }
+    function callDialerNumber() {
+      const num = document.getElementById("dialInput").value.trim();
+      if (!num) return;
+      const found = contacts.find((c) => (c.phones || []).some((p) => phoneKey(p.number) === phoneKey(num)));
+      recordCallTrigger(found ? found.id : "", num, "call");
+      window.location.href = "tel:" + normalizePhone(num);
+    }
+    function waDialerNumber() {
+      const num = document.getElementById("dialInput").value.trim();
+      if (!num) return;
+      window.open("https://wa.me/" + formatWhatsAppNumber(num), "_blank", "noopener");
+    }
+    function smsDialerNumber() {
+      const num = document.getElementById("dialInput").value.trim();
+      if (!num) return;
+      window.location.href = "sms:" + normalizePhone(num);
+    }
+    function saveDialedAsContact() {
+      const num = document.getElementById("dialInput").value.trim();
+      openContactModal(null, num);
+    }
+
+    // ---------- CSV PARSER & IMPORTER ----------
+    function parseCSVText(text) {
+      text = text.replace(/^\uFEFF/, ""); // Strip BOM
+      const rows = [];
+      let row = [];
+      let cur = "";
+      let inQuotes = false;
+
+      for (let i = 0; i < text.length; i++) {
+        const ch = text[i];
+        const next = text[i + 1];
+        if (inQuotes) {
+          if (ch === '"' && next === '"') {
+            cur += '"';
+            i++;
+          } else if (ch === '"') {
+            inQuotes = false;
+          } else {
+            cur += ch;
+          }
+        } else {
+          if (ch === '"') {
+            inQuotes = true;
+          } else if (ch === ",") {
+            row.push(cur.trim());
+            cur = "";
+          } else if (ch === "\r" && next === "\n") {
+            row.push(cur.trim());
+            rows.push(row);
+            row = [];
+            cur = "";
+            i++;
+          } else if (ch === "\n" || ch === "\r") {
+            row.push(cur.trim());
+            rows.push(row);
+            row = [];
+            cur = "";
+          } else {
+            cur += ch;
+          }
+        }
+      }
+      if (cur.length || row.length) {
+        row.push(cur.trim());
+        rows.push(row);
+      }
+      return rows.filter((r) => r.some((cell) => cell !== ""));
+    }
+
+    function handleCSVFile(file) {
+      const reader = new FileReader();
+      reader.onload = () => setupCSVMapping(reader.result);
+      reader.readAsText(file);
+    }
+
+    function togglePasteCsv() {
+      document.getElementById("pasteCsvBox").classList.toggle("hidden");
+    }
+
+    function parsePastedCSV() {
+      const txt = document.getElementById("pasteCsvText").value.trim();
+      if (!txt) return;
+      setupCSVMapping(txt);
+    }
+
+    function guessHeaderMatch(fieldKey, headers) {
+      const aliases = {
+        name: ["name", "full name", "fullname", "contact name", "naam"],
+        firstName: ["first name", "firstname", "given name"],
+        lastName: ["last name", "lastname", "family name", "surname"],
+        phone: ["phone", "mobile", "phone number", "phone 1 - value", "number", "tel", "contact", "cell", "mob"],
+        phone2: ["phone 2", "secondary phone", "phone 2 - value", "alt phone", "home phone", "work phone"],
+        email: ["email", "e-mail", "e-mail 1 - value", "mail"],
+        company: ["company", "organization", "organization 1 - name", "org", "office"],
+        role: ["role", "title", "designation", "job title", "position", "organization 1 - title"],
+        address: ["address", "city", "ward", "location", "address 1 - formatted"],
+        tags: ["tags", "tag", "group", "groups", "group membership", "category", "label"],
+        birthday: ["birthday", "dob", "birth date"],
+        social: ["facebook", "website", "url", "social", "link"],
+        notes: ["notes", "note", "remarks", "comment", "description"]
+      };
+      const list = aliases[fieldKey] || [];
+      for (const a of list) {
+        const idx = headers.findIndex((h) => h.toLowerCase().trim() === a);
+        if (idx !== -1) return idx;
+      }
+      for (const a of list) {
+        const idx = headers.findIndex((h) => h.toLowerCase().includes(a));
+        if (idx !== -1) return idx;
+      }
+      return -1;
+    }
+
+    function setupCSVMapping(rawText) {
+      const rows = parseCSVText(rawText);
+      if (rows.length < 2) {
+        alert("CSV needs at least 1 header row and 1 data row.");
+        return;
+      }
+      csvHeaders = rows[0];
+      csvParsedRows = rows.slice(1);
+
+      document.getElementById("csvRowSummary").textContent = `${csvParsedRows.length} contacts detected in CSV`;
+
+      const mapGrid = document.getElementById("csvMapGrid");
+      mapGrid.innerHTML = TARGET_FIELDS.map((tf) => {
+        const guessed = guessHeaderMatch(tf.key, csvHeaders);
+        const opts = `<option value="-1">-- Ignore --</option>` +
+          csvHeaders.map((h, i) => `<option value="${i}" ${guessed === i ? "selected" : ""}>${esc(h)}</option>`).join("");
+        return `
+          <div class="map-item">
+            <label>${esc(tf.label)}</label>
+            <select id="map_${tf.key}">${opts}</select>
+          </div>
+        `;
+      }).join("");
+
+      const previewRows = csvParsedRows.slice(0, 4);
+      document.getElementById("csvPreviewWrap").innerHTML = `
+        <table>
+          <thead><tr>${csvHeaders.map((h) => `<th>${esc(h)}</th>`).join("")}</tr></thead>
+          <tbody>
+            ${previewRows.map((r) => `<tr>${csvHeaders.map((_, i) => `<td>${esc(r[i] || "")}</td>`).join("")}</tr>`).join("")}
+          </tbody>
+        </table>
+      `;
+
+      document.getElementById("csvMappingArea").classList.remove("hidden");
+    }
+
+    function cancelCSVImport() {
+      csvParsedRows = [];
+      csvHeaders = [];
+      document.getElementById("csvMappingArea").classList.add("hidden");
+    }
+
+    function executeCSVImport() {
+      const getIdx = (k) => parseInt(document.getElementById("map_" + k).value, 10);
+      const idx = {};
+      TARGET_FIELDS.forEach((f) => { idx[f.key] = getIdx(f.key); });
+
+      if (idx.phone === -1) {
+        alert("Please map at least the Primary Phone column!");
+        return;
+      }
+
+      const dupMode = document.getElementById("csvDupMode").value;
+      const existingByPhone = new Map();
+      contacts.forEach((c) => {
+        (c.phones || []).forEach((p) => {
+          const k = phoneKey(p.number);
+          if (k) existingByPhone.set(k, c);
+        });
+      });
+
+      let added = 0, updated = 0, skipped = 0;
+
+      csvParsedRows.forEach((row) => {
+        const val = (k) => (idx[k] >= 0 ? (row[idx[k]] || "").trim() : "");
+        const rawPhone = val("phone");
+        const rawPhone2 = val("phone2");
+        if (!rawPhone && !rawPhone2) { skipped++; return; }
+
+        let fullName = val("name");
+        if (!fullName) fullName = [val("firstName"), val("lastName")].filter(Boolean).join(" ");
+        if (!fullName) fullName = rawPhone || rawPhone2;
+
+        const phones = [];
+        if (rawPhone) phones.push({ label: "Mobile", number: rawPhone });
+        if (rawPhone2) phones.push({ label: "Other", number: rawPhone2 });
+
+        const tags = val("tags")
+          .replace(/:::/g, ",")
+          .split(/[,;|]/)
+          .map((t) => t.replace(/^\* /, "").trim())
+          .filter(Boolean);
+
+        const pKey = phoneKey(phones[0].number);
+        const match = pKey ? existingByPhone.get(pKey) : null;
+
+        if (match) {
+          if (dupMode === "skip") { skipped++; return; }
+          if (dupMode === "merge") {
+            match.email = match.email || val("email");
+            match.company = match.company || val("company");
+            match.role = match.role || val("role");
+            match.address = match.address || val("address");
+            match.notes = [match.notes, val("notes")].filter(Boolean).join(" | ");
+            match.tags = Array.from(new Set([...(match.tags || []), ...tags]));
+            updated++;
+            return;
+          }
+        }
+
+        const newContact = {
+          id: uid(),
+          name: fullName,
+          role: val("role"),
+          phones,
+          email: val("email"),
+          company: val("company"),
+          address: val("address"),
+          tags,
+          birthday: val("birthday"),
+          followup: "",
+          social: val("social"),
+          notes: val("notes"),
+          favorite: false,
+          photo: "",
+          createdAt: Date.now(),
+          lastCalledAt: 0
+        };
+        contacts.unshift(newContact);
+        if (pKey) existingByPhone.set(pKey, newContact);
+        added++;
+      });
+
+      cancelCSVImport();
+      renderAll();
+      switchTab("contacts");
+      showToast(`Imported: ${added} added, ${updated} merged, ${skipped} skipped`);
+    }
+
+    function downloadSampleCSV() {
+      const sample = [
+        "Name,Phone,Secondary Phone,Email,Company,Designation,Address,Tags,Birthday,Notes",
+        "Ram Bahadur Thapa,9841000001,014400001,ram@example.com,Ward Office,Coordinator,Koteshwor-32,Ward;VIP,1985-05-14,Active community member",
+        "Sita Sharma,9851000002,,sita@example.com,Nepal Tech,Manager,Baneshwor,Office,1990-11-02,Call before 4 PM"
+      ].join("\n");
+      triggerDownload(sample, "contacts-template.csv", "text/csv;charset=utf-8;");
+    }
+
+    function exportAllCSV() {
+      downloadCSVFile(contacts, "all-contacts.csv");
+    }
+
+    function downloadCSVFile(list, filename) {
+      const headers = ["Name", "Phone", "Secondary Phone", "Email", "Company", "Designation", "Address", "Tags", "Birthday", "Follow-up", "Social", "Notes"];
+      const csvCell = (v) => `"${String(v || "").replace(/"/g, '""')}"`;
+      const lines = [headers.map(csvCell).join(",")];
+      list.forEach((c) => {
+        const p1 = c.phones && c.phones[0] ? c.phones[0].number : "";
+        const p2 = c.phones && c.phones[1] ? c.phones[1].number : "";
+        lines.push([
+          c.name, p1, p2, c.email, c.company, c.role, c.address,
+          (c.tags || []).join("; "), c.birthday, c.followup, c.social, c.notes
+        ].map(csvCell).join(","));
+      });
+      triggerDownload("\uFEFF" + lines.join("\n"), filename, "text/csv;charset=utf-8;");
+    }
+
+    function toVCard(c) {
+      const lines = [
+        "BEGIN:VCARD",
+        "VERSION:3.0",
+        `FN:${c.name || ""}`
+      ];
+      if (c.company || c.role) lines.push(`ORG:${c.company || ""}`);
+      if (c.role) lines.push(`TITLE:${c.role}`);
+      (c.phones || []).forEach((p) => {
+        lines.push(`TEL;TYPE=${(p.label || "CELL").toUpperCase()}:${p.number}`);
+      });
+      if (c.email) lines.push(`EMAIL:${c.email}`);
+      if (c.address) lines.push(`ADR:;;${c.address};;;;`);
+      if (c.notes) lines.push(`NOTE:${c.notes.replace(/\n/g, " ")}`);
+      lines.push("END:VCARD");
+      return lines.join("\r\n");
+    }
+
+    function exportAllVCF() {
+      const vcf = contacts.map(toVCard).join("\r\n");
+      triggerDownload(vcf, "contacts.vcf", "text/vcard;charset=utf-8;");
+    }
+
+    function exportSingleVCF(id) {
+      const c = contacts.find((x) => x.id === id);
+      if (!c) return;
+      triggerDownload(toVCard(c), `${(c.name || "contact").replace(/\s+/g, "_")}.vcf`, "text/vcard;charset=utf-8;");
+    }
+
+    function exportBackupJSON() {
+      const payload = JSON.stringify({ exportedAt: new Date().toISOString(), contacts, callLogs }, null, 2);
+      triggerDownload(payload, "smart-contacts-backup.json", "application/json");
+    }
+
+    function triggerDownload(content, filename, mime) {
+      const blob = new Blob([content], { type: mime });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+    }
+
+    // ---------- SETTINGS ----------
+    function saveSettings() {
+      settings.countryCode = document.getElementById("settingCountryCode").value.trim() || "977";
+      settings.pin = document.getElementById("settingPin").value.trim();
+      saveData();
+      closeModal("settingsModal");
+      showToast("Settings saved!");
+    }
+
+    function wipeAllData() {
+      if (!confirm("Are you sure? This will delete ALL contacts and call logs from this browser.")) return;
+      contacts = [];
+      callLogs = [];
+      saveData();
+      closeModal("settingsModal");
+      renderAll();
+      showToast("All data cleared");
+    }
+
+    init();
+  </script>
+</body>
+</html>
