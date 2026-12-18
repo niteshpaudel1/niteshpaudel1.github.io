@@ -648,29 +648,107 @@
 
     .card-actions {
       display: grid;
-      grid-template-columns: 1.3fr 1fr 0.9fr 0.8fr;
-      gap: 6px;
+      grid-template-columns: 1.15fr 0.9fr 0.85fr 0.95fr 0.78fr;
+      gap: 5px;
       padding-top: 6px;
       border-top: 1px solid var(--border);
     }
 
     .act-btn {
-      padding: 8px 6px;
+      padding: 8px 5px;
       border-radius: 9px;
-      font-size: 12.5px;
+      font-size: 12px;
       font-weight: 600;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 4px;
+      gap: 3px;
       text-decoration: none;
+      white-space: nowrap;
       transition: 0.12s;
     }
     .act-call { background: var(--call); color: #fff; }
     .act-call:hover { background: var(--call-hover); }
     .act-wa { background: var(--wa-soft); color: var(--wa); }
     .act-sms { background: var(--surface-2); border: 1px solid var(--border); color: var(--text); }
+    .act-share { background: rgba(29, 78, 216, 0.1); color: var(--primary-2); border: 1px solid rgba(29, 78, 216, 0.22); }
+    .act-share:hover { background: rgba(29, 78, 216, 0.18); }
     .act-more { background: var(--surface-2); border: 1px solid var(--border); color: var(--text); }
+
+    @media (max-width: 420px) {
+      .card-actions { gap: 4px; }
+      .act-btn { padding: 7px 3px; font-size: 11px; gap: 2px; }
+    }
+
+    /* Simple Contact Share Modal */
+    .share-contact-head {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+    }
+    .share-mode-switch {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      background: var(--surface-2);
+      padding: 4px;
+      border-radius: 11px;
+      border: 1px solid var(--border);
+    }
+    .share-mode-btn {
+      padding: 8px 10px;
+      border-radius: 8px;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--muted);
+      text-align: center;
+      transition: 0.15s;
+    }
+    .share-mode-btn.active {
+      background: var(--surface);
+      color: var(--primary-2);
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.08);
+    }
+    .share-preview-text {
+      width: 100%;
+      min-height: 110px;
+      padding: 11px 12px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      font-size: 13.5px;
+      line-height: 1.5;
+      resize: vertical;
+      outline: none;
+    }
+    .share-preview-text:focus { border-color: var(--primary-2); }
+    .share-actions-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+    .share-action-btn {
+      padding: 12px 10px;
+      border-radius: 12px;
+      font-size: 13.5px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      transition: 0.12s;
+    }
+    .share-action-btn:hover { filter: brightness(0.97); }
+    .share-action-btn.wa { background: var(--call); color: #fff; border-color: transparent; }
+    .share-action-btn.copy { background: var(--primary); color: #fff; border-color: transparent; }
+    .share-action-btn.native { grid-column: 1 / -1; background: var(--primary-2); color: #fff; border-color: transparent; }
 
     /* Dialer Pad */
     .dialer-wrap {
@@ -1181,6 +1259,7 @@
         <div><strong id="bulkCount">0</strong> selected</div>
         <div style="display:flex;gap:8px;flex-wrap:wrap;">
           <button class="btn-secondary" onclick="selectAllVisible()">Select All</button>
+          <button class="btn-primary" onclick="openBulkShareModal()">📤 Share</button>
           <button class="btn-secondary" onclick="bulkAddTag()">🏷️ Add Tag</button>
           <button class="btn-secondary" onclick="bulkExportCSV()">⬇️ Export CSV</button>
           <button class="btn-danger" onclick="bulkDelete()">🗑️ Delete</button>
@@ -1426,6 +1505,31 @@
       </div>
       <div class="modal-body" id="detailBody"></div>
       <div class="modal-footer" id="detailFooter"></div>
+    </div>
+  </div>
+
+  <!-- SIMPLE SHARE CONTACT MODAL -->
+  <div class="modal-backdrop" id="shareModal" onclick="if(event.target===this)closeModal('shareModal')">
+    <div class="modal" style="max-width:410px;">
+      <div class="modal-header">
+        <h3>📤 Share Contact</h3>
+        <button class="icon-btn" onclick="closeModal('shareModal')">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="share-contact-head" id="shareContactHead"></div>
+        <div class="share-mode-switch">
+          <button type="button" class="share-mode-btn active" id="shareModeSimple" onclick="setShareMode('simple')">📱 Simple (Name &amp; Phone)</button>
+          <button type="button" class="share-mode-btn" id="shareModeFull" onclick="setShareMode('full')">📋 Full Details</button>
+        </div>
+        <textarea id="sharePreviewText" class="share-preview-text" aria-label="Share message preview"></textarea>
+        <div class="share-actions-grid">
+          <button type="button" class="share-action-btn wa" onclick="shareViaWhatsApp()">💬 WhatsApp</button>
+          <button type="button" class="share-action-btn copy" onclick="shareViaCopy()">📋 Copy Text</button>
+          <button type="button" class="share-action-btn" onclick="shareViaSMS()">✉️ SMS</button>
+          <button type="button" class="share-action-btn" onclick="shareViaVCF()">📱 Send .VCF</button>
+          <button type="button" class="share-action-btn native hidden" id="shareNativeBtn" onclick="shareViaNative()">📤 Share via Apps...</button>
+        </div>
+      </div>
     </div>
   </div>
 
@@ -2377,6 +2481,7 @@
               ` : `
                 <button class="act-btn act-sms" style="grid-column:span 3;" onclick="openContactModal('${escJs(c.id)}')">+ Add Number</button>
               `}
+              <button class="act-btn act-share" onclick="openShareModal('${escJs(c.id)}')">📤 Share</button>
               <button class="act-btn act-more" onclick="openDetail('${escJs(c.id)}')">View</button>
             </div>
           </div>
@@ -2604,17 +2709,187 @@
       `;
 
       document.getElementById("detailFooter").innerHTML = `
-        <button class="btn-danger" onclick="deleteContact('${c.id}')">🗑️ Delete</button>
-        <button class="btn-secondary" onclick="exportSingleVCF('${c.id}')">📱 Save .VCF</button>
-        <button class="btn-primary" onclick="closeModal('detailModal');openContactModal('${c.id}')">✏️ Edit</button>
+        <button class="btn-danger" onclick="deleteContact('${escJs(c.id)}')">🗑️ Delete</button>
+        <button class="btn-secondary" onclick="exportSingleVCF('${escJs(c.id)}')">📱 Save .VCF</button>
+        <button class="btn-secondary" onclick="closeModal('detailModal');openShareModal('${escJs(c.id)}')">📤 Share</button>
+        <button class="btn-primary" onclick="closeModal('detailModal');openContactModal('${escJs(c.id)}')">✏️ Edit</button>
       `;
 
       openModal("detailModal");
     }
 
+    function copyToClipboard(txt) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        return navigator.clipboard.writeText(txt).catch(() => fallbackCopy(txt));
+      }
+      fallbackCopy(txt);
+      return Promise.resolve();
+    }
+
+    function fallbackCopy(txt) {
+      const ta = document.createElement("textarea");
+      ta.value = txt;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand("copy"); } catch (_) {}
+      ta.remove();
+    }
+
     function copyText(txt) {
-      navigator.clipboard?.writeText(txt);
+      copyToClipboard(txt);
       showToast("Copied: " + txt);
+    }
+
+    // ---------- SIMPLE CONTACT SHARE ----------
+    let shareTargetContacts = [];
+    let currentShareMode = "simple";
+
+    function formatSingleContactShare(c, mode) {
+      const phones = (c.phones || []).filter((p) => p.number);
+      if (mode === "simple") {
+        const lines = [c.name || "Contact"];
+        if (phones.length) {
+          phones.forEach((p) => lines.push(`📞 ${p.number}`));
+        } else {
+          if (c.email) lines.push(`✉️ ${c.email}`);
+          if (c.address) lines.push(`📍 ${c.address}`);
+        }
+        return lines.join("\n");
+      }
+
+      const lines = [`👤 ${c.name || "Contact"}`];
+      const roleLine = [c.role, c.company].filter(Boolean).join(" • ");
+      if (roleLine) lines.push(`💼 ${roleLine}`);
+      phones.forEach((p) => lines.push(`📞 ${p.label ? p.label + ": " : ""}${p.number}`));
+      if (c.email) lines.push(`✉️ ${c.email}`);
+      if (c.address) lines.push(`📍 ${c.address}`);
+      if (c.notes) lines.push(`📝 ${c.notes}`);
+      return lines.join("\n");
+    }
+
+    function buildContactShareText(list, mode) {
+      return list.map((c) => formatSingleContactShare(c, mode)).join("\n\n");
+    }
+
+    function setShareMode(mode) {
+      currentShareMode = mode;
+      document.getElementById("shareModeSimple").classList.toggle("active", mode === "simple");
+      document.getElementById("shareModeFull").classList.toggle("active", mode === "full");
+      document.getElementById("sharePreviewText").value = buildContactShareText(shareTargetContacts, mode);
+    }
+
+    function openShareModal(id) {
+      const c = contacts.find((x) => x.id === id);
+      if (!c) return;
+      openShareWithContacts([c]);
+    }
+
+    function openBulkShareModal() {
+      const list = contacts.filter((c) => selectedIds.has(c.id));
+      if (!list.length) return showToast("Select at least one contact first");
+      openShareWithContacts(list);
+    }
+
+    function openShareWithContacts(list) {
+      shareTargetContacts = list;
+      const head = document.getElementById("shareContactHead");
+      if (list.length === 1) {
+        const c = list[0];
+        const primary = c.phones && c.phones[0] ? c.phones[0].number : (c.email || "No phone number");
+        const initials = esc(getInitials(c.name));
+        const initialsJs = escJs(getInitials(c.name));
+        head.innerHTML = `
+          <div class="avatar" style="width:44px;height:44px;font-size:15px;background:${colorFor(c.name)};">
+            ${c.photo ? `<img src="${esc(c.photo)}" alt="${esc(c.name)}" referrerpolicy="no-referrer" onerror="this.parentElement.textContent='${initialsJs}'" />` : initials}
+          </div>
+          <div style="min-width:0;">
+            <div style="font-weight:700;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${esc(c.name)}</div>
+            <div style="font-size:12.5px;color:var(--muted);">${esc(primary)}</div>
+          </div>
+        `;
+      } else {
+        head.innerHTML = `
+          <div class="avatar" style="width:44px;height:44px;font-size:16px;background:var(--primary);">${list.length}</div>
+          <div>
+            <div style="font-weight:700;font-size:15px;">Share ${list.length} Contacts</div>
+            <div style="font-size:12.5px;color:var(--muted);">${esc(list.slice(0, 3).map((c) => c.name).join(", "))}${list.length > 3 ? "…" : ""}</div>
+          </div>
+        `;
+      }
+
+      document.getElementById("shareNativeBtn").classList.toggle("hidden", typeof navigator.share !== "function");
+      setShareMode("simple");
+      openModal("shareModal");
+    }
+
+    function getShareMessageText() {
+      return document.getElementById("sharePreviewText").value.trim();
+    }
+
+    function shareViaWhatsApp() {
+      const text = getShareMessageText();
+      if (!text) return;
+      window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, "_blank", "noopener");
+      closeModal("shareModal");
+    }
+
+    function shareViaSMS() {
+      const text = getShareMessageText();
+      if (!text) return;
+      window.location.href = `sms:?body=${encodeURIComponent(text)}`;
+      closeModal("shareModal");
+    }
+
+    function shareViaCopy() {
+      const text = getShareMessageText();
+      if (!text) return;
+      copyToClipboard(text).then(() => {
+        showToast("Contact copied! Ready to paste");
+        closeModal("shareModal");
+      });
+    }
+
+    async function shareViaNative() {
+      const text = getShareMessageText();
+      if (!text || typeof navigator.share !== "function") return shareViaCopy();
+      const title = shareTargetContacts.length === 1 ? shareTargetContacts[0].name : `${shareTargetContacts.length} Contacts`;
+      try {
+        await navigator.share({ title, text });
+        closeModal("shareModal");
+      } catch (err) {
+        if (err && err.name !== "AbortError") shareViaCopy();
+      }
+    }
+
+    async function shareViaVCF() {
+      if (!shareTargetContacts.length) return;
+      const vcf = shareTargetContacts.map(toVCard).join("\r\n");
+      const baseName = shareTargetContacts.length === 1
+        ? (shareTargetContacts[0].name || "contact").replace(/[^\w\-]+/g, "_")
+        : `contacts_${shareTargetContacts.length}`;
+      const filename = `${baseName}.vcf`;
+
+      if (typeof navigator.share === "function" && typeof File === "function") {
+        try {
+          const file = new File([vcf], filename, { type: "text/vcard" });
+          if (!navigator.canShare || navigator.canShare({ files: [file] })) {
+            await navigator.share({
+              title: shareTargetContacts.length === 1 ? shareTargetContacts[0].name : "Contacts",
+              files: [file]
+            });
+            closeModal("shareModal");
+            return;
+          }
+        } catch (err) {
+          if (err && err.name === "AbortError") return;
+        }
+      }
+
+      triggerDownload(vcf, filename, "text/vcard;charset=utf-8;");
+      showToast("Saved .VCF contact card!");
+      closeModal("shareModal");
     }
 
     // ---------- SELECTION & DUPLICATES ----------
