@@ -1,0 +1,16 @@
+{
+  "name": "Smart Contacts & Dialer — Nitesh Paudel",
+  "short_name": "NP Contacts",
+  "description": "Fast offline-ready Nepal Smart Contacts & Dialer with Province/District/City, Janapratinidhi, T9 Dialer, and Cloud Sync.",
+  "start_url": "./contacts.html",
+  "display": "standalone",
+  "background_color": "#0f294a",
+  "theme_color": "#0f294a",
+  "icons": [
+    {
+      "src": "./assets/profile-namaste.jpg",
+      "sizes": "512x512",
+      "type": "image/jpeg"
+    }
+  ]
+}
