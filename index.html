@@ -2312,6 +2312,10 @@
             <span data-lang-block="ne">&#128276; Follow / मोबाइल अलर्ट</span>
             <span data-lang-block="en">&#128276; Follow / Mobile Alerts</span>
           </button>
+          <button type="button" class="filter-btn" id="testNewsAlertBtn">
+            <span data-lang-block="ne">&#128226; टेस्ट पपअप</span>
+            <span data-lang-block="en">&#128226; Test Alert</span>
+          </button>
           <button type="button" class="news-refresh-btn" id="refreshNepalNewsBtn">
             <span data-lang-block="ne">अहिले रिफ्रेस गर्नुहोस्</span>
             <span data-lang-block="en">Refresh News Now</span>
@@ -3576,6 +3580,13 @@
             </span>
             <span>&rarr;</span>
           </button>
+          <button type="button" id="btnTestMobileAlert" class="follow-option-btn">
+            <span>
+              <span data-lang-block="ne">&#128226; टेस्ट नोटिफिकेसन पठाउनुहोस् (Test Alert)</span>
+              <span data-lang-block="en">&#128226; Send Test Notification Now</span>
+            </span>
+            <span>&rarr;</span>
+          </button>
           <a class="follow-option-btn" href="https://www.facebook.com/profile.php?id=100063527738629" target="_blank" rel="noopener noreferrer">
             <span>
               <span data-lang-block="ne">&#128077; आधिकारिक फेसबुक पेज Follow गर्नुहोस्</span>
@@ -4433,6 +4444,8 @@
     const followModal = document.getElementById('followModal');
     const followModalClose = document.getElementById('followModalClose');
     const btnEnableMobileAlerts = document.getElementById('btnEnableMobileAlerts');
+    const btnTestMobileAlert = document.getElementById('btnTestMobileAlert');
+    const testNewsAlertBtn = document.getElementById('testNewsAlertBtn');
     const btnShareWebsite = document.getElementById('btnShareWebsite');
     const followStatusNote = document.getElementById('followStatusNote');
 
@@ -4530,10 +4543,51 @@
 
       followStatusNote.textContent = msg;
       followStatusNote.style.display = 'block';
-      if (allNepalNews.length) {
-        showMobileNewsPopup(allNepalNews[0], true);
-      }
+      const testItem = allNepalNews.length ? allNepalNews[0] : {
+        source: '24H Nepal News',
+        title: isNe ? 'नितेश पौडेल पोर्टल: २४ घण्टे नेपाल समाचार अलर्ट सक्रिय भयो।' : 'Nitesh Paudel Portal: 24-hour Nepal news alerts enabled.',
+        link: '#nepal-news'
+      };
+      showMobileNewsPopup(testItem, true);
     });
+
+    async function triggerTestNotification() {
+      const isNe = document.body.classList.contains('lang-ne');
+      let sysSent = false;
+      if ('Notification' in window) {
+        try {
+          let perm = Notification.permission;
+          if (perm === 'default') perm = await Notification.requestPermission();
+          if (perm === 'granted') sysSent = true;
+        } catch (_) {}
+      }
+
+      const item = allNepalNews.length ? allNepalNews[0] : {
+        source: 'Test Alert',
+        title: isNe
+          ? 'टेस्ट अलर्ट: २४ घण्टे नेपाल समाचार पपअप ठीकसँग काम गरिरहेको छ!'
+          : 'Test Alert: 24-hour Nepal news popup notification is working properly!',
+        link: '#nepal-news'
+      };
+      showMobileNewsPopup(item, sysSent);
+
+      if (followModal.classList.contains('open')) {
+        followStatusNote.textContent = sysSent
+          ? (isNe ? 'टेस्ट मोबाइल पपअप र ब्राउजर नोटिफिकेसन पठाइयो!' : 'Test on-screen popup and browser notification sent!')
+          : (isNe ? 'स्क्रिन टेस्ट पपअप देखाइयो (ब्राउजर नोटिफिकेसनको लागि HTTPS/Allow अनुमति दिनुहोस्)।' : 'On-screen test popup shown (enable browser notification permission on HTTPS for system alerts).');
+        followStatusNote.style.display = 'block';
+      }
+    }
+
+    if (btnTestMobileAlert) btnTestMobileAlert.addEventListener('click', triggerTestNotification);
+    if (testNewsAlertBtn) testNewsAlertBtn.addEventListener('click', triggerTestNotification);
+
+    if (window.location.search.includes('test_notif=1')) {
+      setTimeout(() => {
+        closeNewsPopup();
+        triggerTestNotification();
+      }, 900);
+    }
 
     btnShareWebsite.addEventListener('click', async () => {
       const isNe = document.body.classList.contains('lang-ne');
