@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>नितेश पौडेल (Nitesh Paudel) — व्यक्तिगत तथा राजनीतिक प्रोफाइल | २४ घण्टे नेपाल समाचार</title>
-  <meta name="description" content="नितेश पौडेल (Nitesh Paudel) — नेपाली कम्युनिस्ट पार्टी (नेकपा) केन्द्रीय समिति सदस्य, काठमाडौँ–२ को आधिकारिक व्यक्तिगत तथा राजनीतिक प्रोफाइल, ताजा वक्तव्य र २४ घण्टे लाइभ नेपाल समाचार।" />
-  <meta name="keywords" content="Nitesh Paudel, नितेश पौडेल, Nepali Communist Party, NCP, Kathmandu 2, Koteshwor, Nepal News 24 Hours, Nepal Politics" />
+  <title>नितेश पौडेल (Nitesh Paudel) — व्यक्तिगत तथा राजनीतिक प्रोफाइल | Updates &amp; More</title>
+  <meta name="description" content="नितेश पौडेल (Nitesh Paudel) — नेपाली कम्युनिस्ट पार्टी (नेकपा) केन्द्रीय समिति सदस्य, काठमाडौँ–२ को आधिकारिक व्यक्तिगत तथा राजनीतिक प्रोफाइल, ताजा वक्तव्य, अपडेट्स र थप समाचार।" />
+  <meta name="keywords" content="Nitesh Paudel, नितेश पौडेल, Nepali Communist Party, NCP, Kathmandu 2, Koteshwor, Updates and More, Nepal News, Nepal Politics" />
   <meta name="author" content="Nitesh Paudel" />
   <meta name="robots" content="index, follow" />
   <meta name="theme-color" content="#0f294a" />
@@ -19,14 +19,14 @@
   <meta property="og:site_name" content="Nitesh Paudel — Official Portal" />
   <meta property="og:locale" content="ne_NP" />
   <meta property="og:url" content="https://niteshpaudel1.github.io/" />
-  <meta property="og:title" content="नितेश पौडेल (Nitesh Paudel) — आधिकारिक प्रोफाइल र २४ घण्टे नेपाल समाचार" />
-  <meta property="og:description" content="नेपाली कम्युनिस्ट पार्टी (नेकपा) का केन्द्रीय समिति सदस्य नितेश पौडेलको आधिकारिक पोर्टल — राजनीतिक यात्रा, वक्तव्य र २४ घण्टे लाइभ नेपाल समाचार।" />
+  <meta property="og:title" content="नितेश पौडेल (Nitesh Paudel) — आधिकारिक प्रोफाइल | Updates &amp; More" />
+  <meta property="og:description" content="नेपाली कम्युनिस्ट पार्टी (नेकपा) का केन्द्रीय समिति सदस्य नितेश पौडेलको आधिकारिक पोर्टल — राजनीतिक यात्रा, वक्तव्य, अपडेट्स र थप समाचार।" />
   <meta property="og:image" content="https://niteshpaudel1.github.io/assets/profile-namaste.jpg" />
 
   <!-- Twitter / X Card -->
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Nitesh Paudel — Official Profile &amp; 24H Nepal News" />
-  <meta name="twitter:description" content="Official personal and political profile of Nitesh Paudel with live 24-hour Nepal news updates." />
+  <meta name="twitter:title" content="Nitesh Paudel — Official Profile | Updates &amp; More" />
+  <meta name="twitter:description" content="Official personal and political profile of Nitesh Paudel with live updates and Nepal news." />
   <meta name="twitter:image" content="https://niteshpaudel1.github.io/assets/profile-namaste.jpg" />
 
   <!-- Structured Data (JSON-LD SEO) -->
@@ -1646,177 +1646,9 @@
       transform: translateY(-2px);
     }
 
-    .follow-float {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.45rem;
-      background: linear-gradient(135deg, var(--crimson), var(--primary));
-      color: #ffffff;
-      border: 1px solid rgba(255, 255, 255, 0.28);
-      font-family: inherit;
-      font-weight: 700;
-      font-size: 0.85rem;
-      padding: 0.6rem 1rem;
-      border-radius: 999px;
-      cursor: pointer;
-      box-shadow: 0 10px 24px rgba(15, 41, 74, 0.35);
-      transition: transform 0.15s ease, opacity 0.2s ease;
-    }
-
-    .follow-float:hover {
-      transform: translateY(-2px);
-      opacity: 0.95;
-    }
-
-    /* Mobile 24H Live News Alert Popup Toast */
-    .mobile-news-toast {
-      position: fixed;
-      left: 1rem;
-      bottom: 1.15rem;
-      z-index: 230;
-      max-width: 390px;
-      width: calc(100vw - 2rem);
-      background: #0f294a;
-      color: #ffffff;
-      border: 1px solid rgba(255, 255, 255, 0.22);
-      border-left: 5px solid #dc2626;
-      border-radius: 14px;
-      padding: 0.95rem 1.05rem;
-      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
-      display: none;
-      flex-direction: column;
-      gap: 0.45rem;
-      animation: newsFadeIn 0.25s ease;
-    }
-
-    .mobile-news-toast.open {
-      display: flex;
-    }
-
-    .mobile-toast-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.5rem;
-    }
-
-    .mobile-toast-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.38rem;
-      background: #dc2626;
-      color: #ffffff;
-      font-size: 0.72rem;
-      font-weight: 800;
-      padding: 0.18rem 0.6rem;
-      border-radius: 999px;
-    }
-
-    .mobile-toast-close {
-      background: rgba(255, 255, 255, 0.16);
-      color: #ffffff;
-      border: none;
-      width: 26px;
-      height: 26px;
-      border-radius: 50%;
-      font-size: 1rem;
-      font-weight: 700;
-      cursor: pointer;
-      display: grid;
-      place-items: center;
-    }
-
-    .mobile-toast-title {
-      font-size: 0.93rem;
-      font-weight: 700;
-      line-height: 1.45;
-      color: #f8fafc;
-    }
-
-    .mobile-toast-actions {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.75rem;
-      font-size: 0.8rem;
-      margin-top: 0.15rem;
-    }
-
-    .mobile-toast-actions a {
-      color: #fde047;
-      font-weight: 700;
-    }
-
-    .mobile-toast-actions a:hover {
-      text-decoration: underline;
-    }
-
-    .follow-modal-box {
-      background: #ffffff;
-      border-radius: 16px;
-      max-width: 540px;
-      width: 100%;
-      overflow: hidden;
-      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.45);
-      animation: newsFadeIn 0.25s ease;
-    }
-
-    .follow-option-list {
-      display: flex;
-      flex-direction: column;
-      gap: 0.75rem;
-      margin-top: 1rem;
-    }
-
-    .follow-option-btn {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.75rem;
-      width: 100%;
-      padding: 0.85rem 1rem;
-      border-radius: 12px;
-      border: 1px solid var(--border);
-      background: var(--surface-alt);
-      color: var(--primary);
-      font-family: inherit;
-      font-size: 0.92rem;
-      font-weight: 700;
-      cursor: pointer;
-      text-align: left;
-      transition: all 0.18s ease;
-    }
-
-    .follow-option-btn:hover {
-      border-color: var(--primary);
-      background: #e2e8f0;
-    }
-
-    .follow-option-btn.primary-opt {
-      background: var(--primary);
-      color: #ffffff;
-      border-color: var(--primary);
-    }
-
-    .follow-option-btn.primary-opt:hover {
-      background: var(--primary-light);
-    }
-
-    .follow-status-note {
-      margin-top: 0.85rem;
-      padding: 0.7rem 0.9rem;
-      border-radius: 10px;
-      background: #ecfdf5;
-      border: 1px solid #a7f3d0;
-      color: #065f46;
-      font-size: 0.84rem;
-      font-weight: 600;
-      display: none;
-    }
-
     /* Clean Print / PDF Bio-Data Layout */
     @media print {
-      header, .btn-row, .filter-bar, .floating-actions, #gallery, #contact form, footer, .lightbox, .news-popup-overlay, .popup-reopen-btn, .news-ticker-wrap, #nepal-news, .mobile-news-toast {
+      header, .btn-row, .filter-bar, .floating-actions, #gallery, #contact form, footer, .lightbox, .news-popup-overlay, .popup-reopen-btn, .news-ticker-wrap, #nepal-news {
         display: none !important;
       }
       body {
@@ -1894,17 +1726,6 @@
       }
     }
 
-    @media (max-width: 640px) {
-      .mobile-news-toast {
-        left: 0.75rem;
-        right: 0.75rem;
-        bottom: auto;
-        top: 4.6rem;
-        width: auto;
-        max-width: none;
-      }
-    }
-
     @media (max-width: 960px) {
       .hero-grid,
       .grid-2,
@@ -1940,7 +1761,7 @@
         <nav id="navMenu">
           <a href="#statements" id="navStatementsLink"><span data-lang-block="ne">समाचार</span><span data-lang-block="en">News</span></a>
           <a href="#updates"><span data-lang-block="ne">अपडेट्स</span><span data-lang-block="en">Updates</span></a>
-          <a href="#nepal-news"><span data-lang-block="ne">२४ घण्टे समाचार</span><span data-lang-block="en">24H Nepal News</span></a>
+          <a href="#nepal-news"><span data-lang-block="ne">अपडेट्स र थप</span><span data-lang-block="en">Updates &amp; More</span></a>
           <a href="#personal"><span data-lang-block="ne">व्यक्तिगत विवरण</span><span data-lang-block="en">Profile</span></a>
           <a href="#secretariat"><span data-lang-block="ne">राजकीय अनुभव</span><span data-lang-block="en">Secretariat</span></a>
           <a href="#career"><span data-lang-block="ne">राजनीतिक यात्रा</span><span data-lang-block="en">Career</span></a>
@@ -1960,20 +1781,20 @@
     </div>
   </header>
 
-  <!-- 24 Hours Live Nepal News Ticker -->
-  <div class="news-ticker-wrap" aria-label="24 Hours Nepal News Ticker">
+  <!-- Live Updates & More Ticker -->
+  <div class="news-ticker-wrap" aria-label="Updates and More Ticker">
     <div class="news-ticker-inner">
       <a href="#nepal-news" class="ticker-badge">
         <span class="live-dot" aria-hidden="true"></span>
-        <span data-lang-block="ne">२४ घण्टे नेपाल समाचार</span>
-        <span data-lang-block="en">24H NEPAL NEWS</span>
+        <span data-lang-block="ne">अपडेट्स र थप</span>
+        <span data-lang-block="en">UPDATES &amp; MORE</span>
       </a>
       <div class="ticker-viewport">
         <div class="ticker-track" id="nepalTickerTrack">
           <a href="#nepal-news" class="ticker-item">
             <span class="ticker-src">LIVE</span>
-            <span data-lang-block="ne">नेपालका प्रमुख समाचार पोर्टलहरूबाट २४ घण्टे ताजा समाचार लोड हुँदैछ...</span>
-            <span data-lang-block="en">Loading 24-hour live news from Nepal's leading news portals...</span>
+            <span data-lang-block="ne">नेपालका प्रमुख समाचार पोर्टलहरूबाट ताजा अपडेट लोड हुँदैछ...</span>
+            <span data-lang-block="en">Loading live updates and news from Nepal's leading portals...</span>
           </a>
         </div>
       </div>
@@ -2020,10 +1841,6 @@
             <span data-lang-block="ne">WhatsApp मा जोडिनुहोस्</span>
             <span data-lang-block="en">Chat on WhatsApp</span>
           </a>
-          <button type="button" class="btn btn-ghost open-follow-trigger" style="border-color: rgba(251, 191, 36, 0.75); color: #fde68a;">
-            <span data-lang-block="ne">&#128276; Follow &amp; २४ घण्टे अलर्ट</span>
-            <span data-lang-block="en">&#128276; Follow &amp; 24H Alerts</span>
-          </button>
         </div>
       </div>
 
@@ -2243,13 +2060,13 @@
                 <span data-lang-block="en">Official Portal</span>
               </span>
             </div>
-            <h3 data-lang-block="ne">द्विभाषी प्रोफाइल, २४ घण्टे समाचार र प्रत्यक्ष सम्पर्क</h3>
-            <h3 data-lang-block="en">Bilingual Profile, 24H News &amp; Direct Contact</h3>
+            <h3 data-lang-block="ne">द्विभाषी प्रोफाइल, अपडेट्स र प्रत्यक्ष सम्पर्क</h3>
+            <h3 data-lang-block="en">Bilingual Profile, Updates &amp; More</h3>
             <p data-lang-block="ne">
-              नेपाली र English भाषा छनोट, फोटो ग्यालरी, २४ घण्टे लाइभ नेपाल समाचार, र WhatsApp / Facebook / ईमेलमार्फत सिधै सुझाव पठाउने सुविधा अद्यावधिक गरिएको छ।
+              नेपाली र English भाषा छनोट, फोटो ग्यालरी, ताजा समाचार तथा अपडेट्स र WhatsApp / Facebook / ईमेलमार्फत सिधै सुझाव पठाउने सुविधा अद्यावधिक गरिएको छ।
             </p>
             <p data-lang-block="en">
-              Includes Nepali/English language switching, photo gallery, 24-hour live Nepal news updates, and direct messaging via WhatsApp, Facebook, and Email.
+              Includes Nepali/English language switching, photo gallery, Updates &amp; More news feed, and direct messaging via WhatsApp, Facebook, and Email.
             </p>
           </div>
           <div class="update-actions">
@@ -2262,22 +2079,22 @@
       </div>
     </section>
 
-    <!-- २४ घण्टे नेपाल समाचार / 24 Hours Nepal News -->
+    <!-- अपडेट्स र थप समाचार / Updates & More -->
     <section id="nepal-news">
       <div class="section-head">
         <div>
           <span class="section-tag">
-            <span data-lang-block="ne">२४ घण्टे लाइभ समाचार फिड</span>
-            <span data-lang-block="en">24 Hours Live News Feed</span>
+            <span data-lang-block="ne">ताजा अपडेट र समाचार</span>
+            <span data-lang-block="en">Live News &amp; Updates</span>
           </span>
-          <h2 data-lang-block="ne">नेपालका ताजा समाचार (२४ घण्टा लाइभ अपडेट)</h2>
-          <h2 data-lang-block="en">24 Hours Nepal News (Auto-Updating Live)</h2>
+          <h2 data-lang-block="ne">अपडेट्स र थप समाचार (Updates &amp; More)</h2>
+          <h2 data-lang-block="en">Updates &amp; More — Live Nepal News</h2>
         </div>
         <p class="section-sub" data-lang-block="ne">
-          नेपालमा प्रेस काउन्सिल नेपालमा सूचीकृत ३,७००+ अनलाइन समाचार माध्यममध्ये २२ प्रमुख लाइभ RSS फिड र ३८ मुख्य समाचार पोर्टलहरूबाट २४ घण्टा ताजा समाचार स्वचालित रूपमा अपडेट हुन्छन्।
+          नेपालका २२ प्रमुख लाइभ RSS फिड र ३८ समाचार पोर्टलहरूबाट ताजा समाचार तथा अपडेटहरू स्वचालित रूपमा यहाँ प्राप्त हुन्छन्।
         </p>
         <p class="section-sub" data-lang-block="en">
-          Out of 3,700+ online news portals enlisted with Press Council Nepal, 22 verified live RSS feeds and 38 major news websites auto-update here 24 hours a day.
+          Live news and updates from 22 verified Nepali RSS feeds and 38 major portals automatically refresh here.
         </p>
       </div>
 
@@ -2285,24 +2102,16 @@
         <div class="nepal-news-status">
           <span class="nepal-news-pill">
             <span class="live-dot" style="background:#dc2626;" aria-hidden="true"></span>
-            <span data-lang-block="ne">२४ घण्टे अटो-अपडेट</span>
-            <span data-lang-block="en">24H Auto-Update</span>
+            <span data-lang-block="ne">लाइभ अटो-अपडेट</span>
+            <span data-lang-block="en">Live Auto-Update</span>
           </span>
           <span id="nepalNewsStatusText">Loading live feeds...</span>
           <span id="nepalNewsCountdown"></span>
         </div>
         <div class="nepal-news-controls">
           <button type="button" class="filter-btn active" id="btnOnly24h">
-            <span data-lang-block="ne">२४ घण्टाभित्र मात्र</span>
-            <span data-lang-block="en">Last 24 Hours Only</span>
-          </button>
-          <button type="button" class="filter-btn open-follow-trigger" id="followNewsAlertBtn">
-            <span data-lang-block="ne">&#128276; Follow / मोबाइल अलर्ट</span>
-            <span data-lang-block="en">&#128276; Follow / Mobile Alerts</span>
-          </button>
-          <button type="button" class="filter-btn" id="testNewsAlertBtn">
-            <span data-lang-block="ne">&#128226; टेस्ट पपअप</span>
-            <span data-lang-block="en">&#128226; Test Alert</span>
+            <span data-lang-block="ne">ताजा अपडेट मात्र</span>
+            <span data-lang-block="en">Latest Updates Only</span>
           </button>
           <button type="button" class="news-refresh-btn" id="refreshNepalNewsBtn">
             <span data-lang-block="ne">अहिले रिफ्रेस गर्नुहोस्</span>
@@ -3498,11 +3307,6 @@
 
   <!-- Floating Actions -->
   <div class="floating-actions" style="display:flex; flex-direction:column; align-items:flex-end; gap:0.55rem;">
-    <button type="button" class="follow-float open-follow-trigger">
-      <span aria-hidden="true">&#128276;</span>
-      <span data-lang-block="ne">Follow / २४ घण्टे अलर्ट</span>
-      <span data-lang-block="en">Follow / 24H Alerts</span>
-    </button>
     <a class="fb-float" href="https://www.facebook.com/profile.php?id=100063527738629" target="_blank" rel="noopener noreferrer">
       <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22 12.07C22 6.5 17.52 2 12 2S2 6.5 2 12.07c0 5.02 3.66 9.18 8.44 9.93v-7.03H7.9v-2.9h2.54V9.85c0-2.52 1.49-3.91 3.78-3.91 1.09 0 2.24.2 2.24.2v2.47h-1.26c-1.24 0-1.63.78-1.63 1.57v1.89h2.78l-.44 2.9h-2.34V22C18.34 21.25 22 17.09 22 12.07z"/></svg>
       <span data-lang-block="ne">Facebook</span>
@@ -3513,101 +3317,6 @@
       <span data-lang-block="ne">WhatsApp</span>
       <span data-lang-block="en">WhatsApp</span>
     </a>
-  </div>
-
-  <!-- Mobile 24H Live News Alert Popup Toast -->
-  <aside class="mobile-news-toast" id="mobileNewsToast" role="status" aria-live="polite" aria-hidden="true">
-    <div class="mobile-toast-top">
-      <span class="mobile-toast-badge">
-        <span class="live-dot" aria-hidden="true"></span>
-        <span id="mobileToastSource">२४ घण्टे समाचार अलर्ट</span>
-      </span>
-      <button type="button" class="mobile-toast-close" id="mobileToastClose" aria-label="Close">&times;</button>
-    </div>
-    <div class="mobile-toast-title" id="mobileToastTitle">ताजा समाचार...</div>
-    <div class="mobile-toast-actions">
-      <a href="#nepal-news" id="mobileToastLink" target="_blank" rel="noopener noreferrer">
-        <span data-lang-block="ne">पूरा समाचार हेर्नुहोस् &rarr;</span>
-        <span data-lang-block="en">Read Full News &rarr;</span>
-      </a>
-      <a href="#nepal-news" id="mobileToastAllLink">
-        <span data-lang-block="ne">सबै २४ घण्टे समाचार</span>
-        <span data-lang-block="en">All 24H News</span>
-      </a>
-    </div>
-  </aside>
-
-  <!-- Follow & 24H Mobile Alerts Modal -->
-  <div class="news-popup-overlay" id="followModal" role="dialog" aria-modal="true" aria-labelledby="followModalTitle" aria-hidden="true">
-    <div class="follow-modal-box">
-      <div class="news-popup-header">
-        <div class="news-popup-header-left">
-          <span class="news-live-pill">
-            <span class="news-live-dot" aria-hidden="true"></span>
-            <span data-lang-block="ne">Follow &amp; २४ घण्टे अलर्ट</span>
-            <span data-lang-block="en">Follow &amp; 24H Alerts</span>
-          </span>
-        </div>
-        <button type="button" class="news-popup-close" id="followModalClose" aria-label="Close">&times;</button>
-      </div>
-      <div class="news-popup-content">
-        <h3 id="followModalTitle" data-lang-block="ne">२४ घण्टे नेपाल समाचार र अपडेट Follow गर्नुहोस्</h3>
-        <h3 data-lang-block="en">Follow for 24-Hour Nepal News &amp; Official Updates</h3>
-        <p style="font-size:0.92rem; color:var(--muted);" data-lang-block="ne">
-          मोबाइल वा ब्राउजरमा ताजा समाचार पपअप अलर्ट खोल्नुहोस्, फेसबुकमा Follow गर्नुहोस्, वा WhatsApp मार्फत २४ घण्टे अपडेटमा जोडिनुहोस्।
-        </p>
-        <p style="font-size:0.92rem; color:var(--muted);" data-lang-block="en">
-          Turn on instant 24-hour news popup alerts in your mobile browser, follow on Facebook, or connect via WhatsApp for continuous updates.
-        </p>
-
-        <div class="follow-option-list">
-          <button type="button" id="btnEnableMobileAlerts" class="follow-option-btn primary-opt">
-            <span>
-              <span data-lang-block="ne">&#128276; मोबाइल / ब्राउजर २४ घण्टे पपअप अलर्ट अन गर्नुहोस्</span>
-              <span data-lang-block="en">&#128276; Enable Mobile / Browser 24H News Popup Alerts</span>
-            </span>
-            <span>&rarr;</span>
-          </button>
-          <button type="button" id="btnTestMobileAlert" class="follow-option-btn">
-            <span>
-              <span data-lang-block="ne">&#128226; टेस्ट नोटिफिकेसन पठाउनुहोस् (Test Alert)</span>
-              <span data-lang-block="en">&#128226; Send Test Notification Now</span>
-            </span>
-            <span>&rarr;</span>
-          </button>
-          <a class="follow-option-btn" href="https://www.facebook.com/profile.php?id=100063527738629" target="_blank" rel="noopener noreferrer">
-            <span>
-              <span data-lang-block="ne">&#128077; आधिकारिक फेसबुक पेज Follow गर्नुहोस्</span>
-              <span data-lang-block="en">&#128077; Follow Official Facebook Profile</span>
-            </span>
-            <span>&rarr;</span>
-          </a>
-          <a class="follow-option-btn" href="https://wa.me/9779851433993?text=Namaste%20Nitesh%20ji%2C%20please%20add%20me%20to%2024H%20News%20%26%20Official%20Updates." target="_blank" rel="noopener noreferrer">
-            <span>
-              <span data-lang-block="ne">&#128172; WhatsApp अपडेटमा जोडिनुहोस्</span>
-              <span data-lang-block="en">&#128172; Join Updates via WhatsApp</span>
-            </span>
-            <span>&rarr;</span>
-          </a>
-          <button type="button" id="btnShareWebsite" class="follow-option-btn">
-            <span>
-              <span data-lang-block="ne">&#128228; मोबाइलमा लिंक सेयर / कपी गर्नुहोस्</span>
-              <span data-lang-block="en">&#128228; Share / Copy Website Link on Mobile</span>
-            </span>
-            <span>&rarr;</span>
-          </button>
-        </div>
-
-        <div class="follow-status-note" id="followStatusNote"></div>
-
-        <p style="font-size:0.79rem; color:var(--muted); margin-top:0.9rem; line-height:1.55;" data-lang-block="ne">
-          टिप: मोबाइल ब्राउजरको मेनु (&vellip;) बाट <strong>Add to Home Screen</strong> थिचेर यो पोर्टललाई एप जस्तै मोबाइलमा सेभ गर्न सक्नुहुन्छ। पेज खुल्ला रहँदा नयाँ समाचार आउनेबित्तिकै पपअप अलर्ट देखापर्छ।
-        </p>
-        <p style="font-size:0.79rem; color:var(--muted); margin-top:0.9rem; line-height:1.55;" data-lang-block="en">
-          Tip: Tap <strong>Add to Home Screen</strong> in your mobile browser menu to save this portal like an app. Breaking 24-hour news popups appear automatically whenever new headlines arrive while open.
-        </p>
-      </div>
-    </div>
   </div>
 
   <!-- News & Condolence Popup Modal -->
@@ -3935,7 +3644,6 @@
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape') {
         if (newsPopupModal.classList.contains('open')) closeNewsPopup();
-        if (followModal.classList.contains('open')) closeFollowModal();
         if (lightbox.classList.contains('open')) lightbox.classList.remove('open');
       }
     });
@@ -4375,207 +4083,6 @@
     }, 1000);
 
     loadNepal24hNews();
-
-    // Follow & Mobile 24H News Popup Alert System
-    const FOLLOW_PREF_KEY = 'np_follow_24h_alerts_v1';
-    const SEEN_HEADLINE_KEY = 'np_last_alert_headline_v1';
-    const followModal = document.getElementById('followModal');
-    const followModalClose = document.getElementById('followModalClose');
-    const btnEnableMobileAlerts = document.getElementById('btnEnableMobileAlerts');
-    const btnTestMobileAlert = document.getElementById('btnTestMobileAlert');
-    const testNewsAlertBtn = document.getElementById('testNewsAlertBtn');
-    const btnShareWebsite = document.getElementById('btnShareWebsite');
-    const followStatusNote = document.getElementById('followStatusNote');
-
-    const mobileNewsToast = document.getElementById('mobileNewsToast');
-    const mobileToastSource = document.getElementById('mobileToastSource');
-    const mobileToastTitle = document.getElementById('mobileToastTitle');
-    const mobileToastLink = document.getElementById('mobileToastLink');
-    const mobileToastAllLink = document.getElementById('mobileToastAllLink');
-    const mobileToastClose = document.getElementById('mobileToastClose');
-    let toastAutoHideTimer = null;
-
-    function openFollowModal() {
-      followModal.classList.add('open');
-      followModal.setAttribute('aria-hidden', 'false');
-      document.body.style.overflow = 'hidden';
-    }
-
-    function closeFollowModal() {
-      followModal.classList.remove('open');
-      followModal.setAttribute('aria-hidden', 'true');
-      document.body.style.overflow = '';
-    }
-
-    document.querySelectorAll('.open-follow-trigger').forEach(btn => {
-      btn.addEventListener('click', openFollowModal);
-    });
-    followModalClose.addEventListener('click', closeFollowModal);
-    followModal.addEventListener('click', (e) => {
-      if (e.target === followModal) closeFollowModal();
-    });
-
-    function showMobileNewsPopup(item, sendSystemNotif = false) {
-      if (!item || !item.title) return;
-      const isNe = document.body.classList.contains('lang-ne');
-      mobileToastSource.textContent = isNe
-        ? `२४ घण्टे अलर्ट • ${item.source}`
-        : `24H Alert • ${item.source}`;
-      mobileToastTitle.textContent = item.title;
-      mobileToastLink.href = item.link || '#nepal-news';
-      mobileNewsToast.classList.add('open');
-      mobileNewsToast.setAttribute('aria-hidden', 'false');
-
-      clearTimeout(toastAutoHideTimer);
-      toastAutoHideTimer = setTimeout(() => {
-        mobileNewsToast.classList.remove('open');
-        mobileNewsToast.setAttribute('aria-hidden', 'true');
-      }, 12000);
-
-      if (sendSystemNotif && 'Notification' in window && Notification.permission === 'granted') {
-        try {
-          const n = new Notification(`24H Nepal News • ${item.source}`, {
-            body: item.title,
-            icon: './assets/profile-namaste.jpg'
-          });
-          n.onclick = () => {
-            window.focus();
-            if (item.link && item.link.startsWith('http')) window.open(item.link, '_blank', 'noopener');
-          };
-        } catch (_) {}
-      }
-    }
-
-    mobileToastClose.addEventListener('click', () => {
-      mobileNewsToast.classList.remove('open');
-      mobileNewsToast.setAttribute('aria-hidden', 'true');
-    });
-    mobileToastAllLink.addEventListener('click', () => {
-      mobileNewsToast.classList.remove('open');
-      mobileNewsToast.setAttribute('aria-hidden', 'true');
-    });
-
-    btnEnableMobileAlerts.addEventListener('click', async () => {
-      const isNe = document.body.classList.contains('lang-ne');
-      try { localStorage.setItem(FOLLOW_PREF_KEY, '1'); } catch (_) {}
-
-      let msg = '';
-      if ('Notification' in window) {
-        try {
-          const perm = await Notification.requestPermission();
-          if (perm === 'granted') {
-            msg = isNe
-              ? 'सफल भयो! मोबाइल/ब्राउजर २४ घण्टे समाचार पपअप अलर्ट सक्रिय भयो।'
-              : 'Subscribed! 24-hour mobile & browser news popup alerts are now active.';
-          } else {
-            msg = isNe
-              ? 'ब्राउजर पपअप अलर्ट अन गरियो (नयाँ समाचार आउँदा स्क्रिनमा पपअप देखिनेछ)।'
-              : 'On-screen 24H breaking news popup alerts are enabled whenever the site is open.';
-          }
-        } catch (_) {
-          msg = isNe ? '२४ घण्टे स्क्रिन पपअप अलर्ट अन गरियो।' : '24H on-screen popup alerts enabled.';
-        }
-      } else {
-        msg = isNe ? '२४ घण्टे स्क्रिन पपअप अलर्ट अन गरियो।' : '24H on-screen popup alerts enabled.';
-      }
-
-      followStatusNote.textContent = msg;
-      followStatusNote.style.display = 'block';
-      const testItem = allNepalNews.length ? allNepalNews[0] : {
-        source: '24H Nepal News',
-        title: isNe ? 'नितेश पौडेल पोर्टल: २४ घण्टे नेपाल समाचार अलर्ट सक्रिय भयो।' : 'Nitesh Paudel Portal: 24-hour Nepal news alerts enabled.',
-        link: '#nepal-news'
-      };
-      showMobileNewsPopup(testItem, true);
-    });
-
-    async function triggerTestNotification() {
-      const isNe = document.body.classList.contains('lang-ne');
-      let sysSent = false;
-      if ('Notification' in window) {
-        try {
-          let perm = Notification.permission;
-          if (perm === 'default') perm = await Notification.requestPermission();
-          if (perm === 'granted') sysSent = true;
-        } catch (_) {}
-      }
-
-      const item = allNepalNews.length ? allNepalNews[0] : {
-        source: 'Test Alert',
-        title: isNe
-          ? 'टेस्ट अलर्ट: २४ घण्टे नेपाल समाचार पपअप ठीकसँग काम गरिरहेको छ!'
-          : 'Test Alert: 24-hour Nepal news popup notification is working properly!',
-        link: '#nepal-news'
-      };
-      showMobileNewsPopup(item, sysSent);
-
-      if (followModal.classList.contains('open')) {
-        followStatusNote.textContent = sysSent
-          ? (isNe ? 'टेस्ट मोबाइल पपअप र ब्राउजर नोटिफिकेसन पठाइयो!' : 'Test on-screen popup and browser notification sent!')
-          : (isNe ? 'स्क्रिन टेस्ट पपअप देखाइयो (ब्राउजर नोटिफिकेसनको लागि HTTPS/Allow अनुमति दिनुहोस्)।' : 'On-screen test popup shown (enable browser notification permission on HTTPS for system alerts).');
-        followStatusNote.style.display = 'block';
-      }
-    }
-
-    if (btnTestMobileAlert) btnTestMobileAlert.addEventListener('click', triggerTestNotification);
-    if (testNewsAlertBtn) testNewsAlertBtn.addEventListener('click', triggerTestNotification);
-
-    if (window.location.search.includes('test_notif=1')) {
-      setTimeout(() => {
-        closeNewsPopup();
-        triggerTestNotification();
-      }, 900);
-    }
-
-    btnShareWebsite.addEventListener('click', async () => {
-      const isNe = document.body.classList.contains('lang-ne');
-      const shareData = {
-        title: 'नितेश पौडेल (Nitesh Paudel) — २४ घण्टे नेपाल समाचार',
-        text: 'नितेश पौडेलको आधिकारिक पोर्टल तथा २४ घण्टे लाइभ नेपाल समाचार हेर्नुहोस्:',
-        url: 'https://niteshpaudel1.github.io/'
-      };
-      if (navigator.share) {
-        try {
-          await navigator.share(shareData);
-          return;
-        } catch (_) {}
-      }
-      try {
-        await navigator.clipboard.writeText(shareData.url);
-        followStatusNote.textContent = isNe
-          ? 'लिंक कपी भयो: https://niteshpaudel1.github.io/'
-          : 'Link copied: https://niteshpaudel1.github.io/';
-        followStatusNote.style.display = 'block';
-      } catch (_) {}
-    });
-
-    // Trigger mobile 24H news popup automatically when new headlines arrive (after main popup closes)
-    let mobilePopupIndex = 0;
-    function checkAndShowLiveNewsToast(isInitial = false) {
-      if (!allNepalNews.length) return;
-      if (newsPopupModal.classList.contains('open')) return;
-      const topItem = allNepalNews[mobilePopupIndex % Math.min(5, allNepalNews.length)];
-      let prevTitle = '';
-      try { prevTitle = localStorage.getItem(SEEN_HEADLINE_KEY) || ''; } catch (_) {}
-      let isFollowed = false;
-      try { isFollowed = localStorage.getItem(FOLLOW_PREF_KEY) === '1'; } catch (_) {}
-
-      if (isInitial || topItem.title !== prevTitle) {
-        try { localStorage.setItem(SEEN_HEADLINE_KEY, topItem.title); } catch (_) {}
-        showMobileNewsPopup(topItem, isFollowed);
-        mobilePopupIndex++;
-      }
-    }
-
-    newsPopupClose.addEventListener('click', () => setTimeout(() => checkAndShowLiveNewsToast(true), 600));
-    newsPopupDismissBtn.addEventListener('click', () => setTimeout(() => checkAndShowLiveNewsToast(true), 600));
-
-    // Rotate/check for fresh 24H breaking news popup every 90 seconds
-    setInterval(() => {
-      if (!newsPopupModal.classList.contains('open') && allNepalNews.length) {
-        checkAndShowLiveNewsToast(true);
-      }
-    }, 90000);
   </script>
 </body>
 </html>
