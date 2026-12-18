@@ -1,0 +1,1223 @@
+<!DOCTYPE html>
+<html lang="ne">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>नेपाल सरकार, ७ प्रदेश, ७५३ नगरपालिका, वडा र निर्वाचन आयोग पोर्टल | Nepal Civic Portal</title>
+  <meta name="description" content="नेपाल सरकार, ७ प्रदेश, ७७ जिल्ला, ७५३ स्थानीय तह (नगरपालिका/गाउँपालिका), ६,७४३ वडा र निर्वाचन आयोग नेपाल (election.gov.np) का आधिकारिक वेबसाइट र ताजा सूचनाहरूको एकीकृत पोर्टल।" />
+  <meta name="theme-color" content="#0f294a" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f294a'/%3E%3Ctext x='50%25' y='56%25' text-anchor='middle' dominant-baseline='middle' fill='white' font-family='Segoe UI,Arial,sans-serif' font-weight='800' font-size='26'%3ENP%3C/text%3E%3C/svg%3E" />
+  <style>
+    :root {
+      --bg: #f4f6fb;
+      --surface: #ffffff;
+      --surface-alt: #eef2f8;
+      --primary: #0f294a;
+      --primary-light: #1c4173;
+      --crimson: #b91c1c;
+      --crimson-soft: #fee2e2;
+      --accent: #d97706;
+      --text: #1e293b;
+      --muted: #475569;
+      --border: #dce3ef;
+      --shadow: 0 10px 28px rgba(15, 41, 74, 0.08);
+      --radius: 14px;
+      --max-w: 1200px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: "Nirmala UI", "Noto Sans Devanagari", "Segoe UI", system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+    a { color: inherit; text-decoration: none; }
+
+    /* Language visibility */
+    [data-lang-block] { display: none; }
+    body.lang-ne [data-lang-block="ne"],
+    body.lang-en [data-lang-block="en"] { display: initial; }
+    body.lang-ne div[data-lang-block="ne"],
+    body.lang-en div[data-lang-block="en"],
+    body.lang-ne p[data-lang-block="ne"],
+    body.lang-en p[data-lang-block="en"],
+    body.lang-ne h1[data-lang-block="ne"],
+    body.lang-en h1[data-lang-block="en"],
+    body.lang-ne h2[data-lang-block="ne"],
+    body.lang-en h2[data-lang-block="en"],
+    body.lang-ne h3[data-lang-block="ne"],
+    body.lang-en h3[data-lang-block="en"] { display: block; }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-wrap {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0.78rem 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.85rem;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-weight: 800;
+      color: var(--primary);
+      white-space: nowrap;
+    }
+    .brand-badge {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--crimson), var(--primary));
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-size: 0.9rem;
+      font-weight: 800;
+    }
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+    }
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+    }
+    nav a {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+    nav a:hover { color: var(--crimson); }
+    .back-pill {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      padding: 0.34rem 0.75rem;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--primary);
+      white-space: nowrap;
+    }
+    .back-pill:hover { background: var(--primary); color: #fff; }
+    .lang-switch {
+      display: inline-flex;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 3px;
+    }
+    .lang-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 0.8rem;
+      padding: 0.3rem 0.72rem;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .lang-btn.active { background: var(--primary); color: #fff; }
+    .menu-btn {
+      display: none;
+      background: none;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.35rem 0.6rem;
+      font-size: 1.05rem;
+      cursor: pointer;
+      color: var(--primary);
+    }
+
+    /* Hero */
+    .hero {
+      background: linear-gradient(135deg, #0b1f3a 0%, #163663 58%, #8f1d2c 100%);
+      color: #ffffff;
+      padding: 2.6rem 1.25rem;
+    }
+    .hero-inner {
+      max-width: var(--max-w);
+      margin: 0 auto;
+    }
+    .hero-pill {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      color: #fde68a;
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 0.3rem 0.85rem;
+      border-radius: 999px;
+      margin-bottom: 0.8rem;
+    }
+    .hero h1 {
+      font-size: clamp(1.55rem, 3vw, 2.35rem);
+      margin-bottom: 0.65rem;
+      line-height: 1.28;
+    }
+    .hero p {
+      color: #e2e8f0;
+      max-width: 820px;
+      font-size: 0.96rem;
+      margin-bottom: 1.3rem;
+    }
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 0.85rem;
+    }
+    .stat-box {
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 12px;
+      padding: 0.9rem 1rem;
+    }
+    .stat-box strong {
+      display: block;
+      font-size: 1.45rem;
+      color: #fbbf24;
+      line-height: 1.2;
+    }
+    .stat-box span {
+      font-size: 0.8rem;
+      color: #e2e8f0;
+      font-weight: 600;
+    }
+
+    /* Main */
+    main {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 2.25rem 1.25rem 3.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 3rem;
+    }
+    section[id] { scroll-margin-top: 82px; }
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 0.85rem;
+      margin-bottom: 1.15rem;
+    }
+    .section-tag {
+      font-size: 0.8rem;
+      font-weight: 800;
+      color: var(--crimson);
+      display: block;
+      margin-bottom: 0.2rem;
+    }
+    .section-head h2 {
+      font-size: clamp(1.35rem, 2.4vw, 1.8rem);
+      color: var(--primary);
+    }
+    .section-sub {
+      color: var(--muted);
+      font-size: 0.92rem;
+      max-width: 640px;
+    }
+
+    .toolbar {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1rem 1.15rem;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-bottom: 1.1rem;
+    }
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.48rem;
+    }
+    .filter-btn {
+      padding: 0.42rem 0.9rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 0.82rem;
+      cursor: pointer;
+    }
+    .filter-btn.active, .filter-btn:hover {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+    .btn-primary {
+      background: var(--crimson);
+      color: #ffffff;
+      border: none;
+      padding: 0.5rem 1rem;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-primary:hover { opacity: 0.92; }
+
+    .controls-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0.75rem;
+      width: 100%;
+    }
+    select, input[type="search"], input[type="text"] {
+      width: 100%;
+      padding: 0.58rem 0.82rem;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 0.88rem;
+      background: #fafbfd;
+      color: var(--text);
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.1rem;
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.1rem;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.2rem;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 0.65rem;
+    }
+    .card-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.45rem;
+    }
+    .badge {
+      font-size: 0.74rem;
+      font-weight: 800;
+      padding: 0.2rem 0.62rem;
+      border-radius: 999px;
+      background: var(--surface-alt);
+      color: var(--primary);
+    }
+    .badge.ecn { background: #fef3c7; color: #92400e; }
+    .badge.local { background: #dcfce7; color: #166534; }
+    .badge.province { background: #dbeafe; color: #1e40af; }
+    .badge.gov { background: var(--crimson-soft); color: var(--crimson); }
+    .date-txt { font-size: 0.76rem; font-weight: 600; color: var(--muted); }
+    .card h3 { font-size: 1rem; color: var(--primary); line-height: 1.42; }
+    .card h3 a:hover { color: var(--crimson); text-decoration: underline; }
+    .card p { font-size: 0.87rem; color: var(--muted); }
+    .card-foot {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      padding-top: 0.6rem;
+      border-top: 1px solid var(--border);
+      font-size: 0.82rem;
+      font-weight: 700;
+    }
+    .link-action { color: var(--crimson); font-weight: 700; cursor: pointer; background: none; border: none; font-family: inherit; font-size: 0.82rem; padding: 0; }
+    .link-action:hover { text-decoration: underline; }
+
+    .portal-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.55rem;
+    }
+    .portal-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.42rem 0.85rem;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--primary);
+    }
+    .portal-chip:hover {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+
+    .ward-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin-top: 0.75rem;
+    }
+    .ward-pill {
+      padding: 0.35rem 0.7rem;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--primary);
+      cursor: pointer;
+    }
+    .ward-pill.active, .ward-pill:hover {
+      background: var(--crimson);
+      color: #ffffff;
+      border-color: var(--crimson);
+    }
+
+    footer {
+      background: var(--primary);
+      color: #dbe6f5;
+      padding: 1.75rem 1.25rem;
+      text-align: center;
+      font-size: 0.9rem;
+    }
+    footer a { color: #fbbf24; font-weight: 700; }
+
+    @media (max-width: 1080px) {
+      .menu-btn { display: inline-block; }
+      nav {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        background: var(--surface);
+        border-bottom: 1px solid var(--border);
+        flex-direction: column;
+        padding: 1rem 1.25rem;
+        align-items: flex-start;
+      }
+      nav.open { display: flex; }
+      .controls-grid { grid-template-columns: repeat(2, 1fr); }
+      .stats-row { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 860px) {
+      .grid-3, .grid-2, .controls-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body class="lang-ne">
+  <header>
+    <div class="nav-wrap">
+      <a href="#top" class="brand">
+        <span class="brand-badge">NP</span>
+        <span data-lang-block="ne">नेपाल सरकारी तथा स्थानीय तह पोर्टल</span>
+        <span data-lang-block="en">Nepal Gov &amp; 753 Local Portal</span>
+      </a>
+      <div class="nav-right">
+        <nav id="navMenu">
+          <a href="#live-notices"><span data-lang-block="ne">सूचना फिड</span><span data-lang-block="en">Live Notices</span></a>
+          <a href="#election-commission"><span data-lang-block="ne">निर्वाचन आयोग</span><span data-lang-block="en">Election Comm.</span></a>
+          <a href="#provinces"><span data-lang-block="ne">७ प्रदेश र संघ</span><span data-lang-block="en">7 Provinces &amp; Gov</span></a>
+          <a href="#local-levels"><span data-lang-block="ne">७५३ नगरपालिका</span><span data-lang-block="en">753 Local Levels</span></a>
+          <a href="#ward-hub"><span data-lang-block="ne">वडा अपडेट्स</span><span data-lang-block="en">Ward Hub</span></a>
+        </nav>
+        <a href="./index.html" class="back-pill">
+          <span data-lang-block="ne">&larr; नितेश पौडेल साइट</span>
+          <span data-lang-block="en">&larr; Main Profile</span>
+        </a>
+        <div class="lang-switch">
+          <button type="button" class="lang-btn active" id="btnNe">नेपाली</button>
+          <button type="button" class="lang-btn" id="btnEn">English</button>
+        </div>
+        <button type="button" class="menu-btn" id="menuBtn" aria-label="Menu">&#9776;</button>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero" id="top">
+    <div class="hero-inner">
+      <span class="hero-pill">
+        <span data-lang-block="ne">एकीकृत नागरिक सूचना तथा स्थानीय तह निर्देशिका</span>
+        <span data-lang-block="en">Unified Nepal Governance, Local Levels &amp; Election Portal</span>
+      </span>
+      <h1 data-lang-block="ne">नेपाल सरकार, ७ प्रदेश, ७५३ नगरपालिका, ६,७४३ वडा र निर्वाचन आयोग पोर्टल</h1>
+      <h1 data-lang-block="en">Nepal Government, 7 Provinces, 753 Local Levels, 6,743 Wards &amp; Election Commission Portal</h1>
+      <p data-lang-block="ne">
+        देशभरका ७ प्रदेश, ७७ जिल्ला, ७५३ महानगर/उपमहानगर/नगरपालिका/गाउँपालिका र तिनका ६,७४३ वडाका आधिकारिक वेबसाइट, निर्वाचन आयोग नेपाल (election.gov.np) का सूचना तथा प्रेस विज्ञप्ति, र ताजा सरकारी अपडेटहरू एकै पोर्टलमा हेर्नुहोस्।
+      </p>
+      <p data-lang-block="en">
+        Explore official websites for all 7 Provinces, 77 Districts, 753 Local Levels, and 6,743 Wards across Nepal alongside live Election Commission Nepal notices and government updates in one unified hub.
+      </p>
+
+      <div class="stats-row">
+        <div class="stat-box"><strong id="statProvinces">7</strong><span data-lang-block="ne">प्रदेश सरकार</span><span data-lang-block="en">Provinces</span></div>
+        <div class="stat-box"><strong id="statDistricts">77</strong><span data-lang-block="ne">जिल्लाहरू</span><span data-lang-block="en">Districts</span></div>
+        <div class="stat-box"><strong id="statLocal">753</strong><span data-lang-block="ne">नगर / गाउँपालिका</span><span data-lang-block="en">Local Levels</span></div>
+        <div class="stat-box"><strong id="statWards">6,743</strong><span data-lang-block="ne">जम्मा वडाहरू</span><span data-lang-block="en">Total Wards</span></div>
+        <div class="stat-box"><strong id="statNotices">0</strong><span data-lang-block="ne">ताजा सूचना/अपडेट</span><span data-lang-block="en">Live Notices</span></div>
+      </div>
+    </div>
+  </section>
+
+  <main>
+    <!-- 1. Live Notification & Updates Aggregator -->
+    <section id="live-notices">
+      <div class="section-head">
+        <div>
+          <span class="section-tag"><span data-lang-block="ne">१. लाइभ सूचना तथा गतिविधि</span><span data-lang-block="en">1. Live Notices &amp; Updates</span></span>
+          <h2 data-lang-block="ne">सरकारी, प्रदेश, नगरपालिका, वडा र निर्वाचन आयोगका ताजा सूचनाहरू</h2>
+          <h2 data-lang-block="en">Latest Notices from Federal Gov, Provinces, Municipalities, Wards &amp; ECN</h2>
+        </div>
+        <p class="section-sub" id="noticeSyncStatus">Loading notices...</p>
+      </div>
+
+      <div class="toolbar">
+        <div class="filter-bar" id="noticeCatFilters">
+          <button type="button" class="filter-btn ncat active" data-ncat="all"><span data-lang-block="ne">सबै सूचना</span><span data-lang-block="en">All Notices</span></button>
+          <button type="button" class="filter-btn ncat" data-ncat="ecn"><span data-lang-block="ne">निर्वाचन आयोग</span><span data-lang-block="en">Election Comm.</span></button>
+          <button type="button" class="filter-btn ncat" data-ncat="local"><span data-lang-block="ne">नगरपालिका / वडा</span><span data-lang-block="en">Nagarpalika / Ward</span></button>
+          <button type="button" class="filter-btn ncat" data-ncat="province"><span data-lang-block="ne">७ प्रदेश</span><span data-lang-block="en">7 Provinces</span></button>
+          <button type="button" class="filter-btn ncat" data-ncat="gov"><span data-lang-block="ne">संघीय सरकार</span><span data-lang-block="en">Federal Gov</span></button>
+        </div>
+        <div style="display:flex; gap:0.55rem; align-items:center; flex-wrap:wrap;">
+          <input type="search" id="noticeSearchInput" placeholder="सूचना खोज्नुहोस् / Search notices..." style="width:240px;" />
+          <button type="button" class="btn-primary" id="refreshNoticesBtn"><span data-lang-block="ne">लाइभ रिफ्रेस</span><span data-lang-block="en">Refresh Live</span></button>
+        </div>
+      </div>
+
+      <div class="grid-3" id="noticesGrid"></div>
+    </section>
+
+    <!-- 2. Detailed Election Commission Nepal Hub -->
+    <section id="election-commission">
+      <div class="section-head">
+        <div>
+          <span class="section-tag"><span data-lang-block="ne">२. निर्वाचन आयोग नेपाल (ECN)</span><span data-lang-block="en">2. Election Commission Nepal</span></span>
+          <h2 data-lang-block="ne">निर्वाचन आयोग विस्तृत सेवा, सूचना र मतदाता विवरण</h2>
+          <h2 data-lang-block="en">Election Commission Nepal — Official Notices, Voter Roll &amp; Services</h2>
+        </div>
+      </div>
+
+      <div class="grid-2" style="margin-bottom:1.15rem;">
+        <div class="card">
+          <h3><span data-lang-block="ne">निर्वाचन आयोग नेपाल (election.gov.np) मुख्य पोर्टल</span><span data-lang-block="en">Election Commission Nepal (ECN) Official Services</span></h3>
+          <p data-lang-block="ne">
+            मतदाता नामावली दर्ता तथा जाँच, निर्वाचन सूचना, प्रेस विज्ञप्ति, राजनीतिक दल विवरण, निर्वाचन कानून तथा आचारसंहिता, र जिल्ला निर्वाचन कार्यालयहरूको आधिकारिक लिंक।
+          </p>
+          <p data-lang-block="en">
+            Access voter roll registration and verification, official notices, press releases, registered political party records, election laws/code of conduct, and district election office contacts.
+          </p>
+          <div class="portal-chips">
+            <a class="portal-chip" href="https://election.gov.np/np" target="_blank" rel="noopener noreferrer">ECN Portal (नेपाली) &rarr;</a>
+            <a class="portal-chip" href="https://election.gov.np/en" target="_blank" rel="noopener noreferrer">ECN Portal (English) &rarr;</a>
+            <a class="portal-chip" href="https://election.gov.np/np/notice" target="_blank" rel="noopener noreferrer">ECN Notices &rarr;</a>
+            <a class="portal-chip" href="https://election.gov.np/np/press-release" target="_blank" rel="noopener noreferrer">Press Releases &rarr;</a>
+            <a class="portal-chip" href="https://election.gov.np/np/election-offices" target="_blank" rel="noopener noreferrer">District Offices &rarr;</a>
+            <a class="portal-chip" href="https://nagarikapp.gov.np" target="_blank" rel="noopener noreferrer">Voter Card (Nagarik App) &rarr;</a>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3><span data-lang-block="ne">निर्वाचन क्षेत्र र स्थानीय मतदान सन्दर्भ (काठमाडौँ–२)</span><span data-lang-block="en">Constituency &amp; Polling Station Reference (Kathmandu–2)</span></h3>
+          <p data-lang-block="ne">
+            संघीय निर्वाचन क्षेत्र नं. २ (काठमाडौँ), कोटेश्वर वडा नं. ३२ (काठमाडौँ महानगरपालिका) र देशभरका ७७ जिल्लाका १६५ प्रतिनिधि सभा तथा ३३० प्रदेश सभा निर्वाचन क्षेत्रको विवरण निर्वाचन आयोग पोर्टलमार्फत हेर्न सकिन्छ।
+          </p>
+          <p data-lang-block="en">
+            Covers Federal Constituency Kathmandu–2, Ward No. 32 (Koteshwor, KMC), and official nationwide records across all 77 districts, 165 Federal and 330 Provincial constituencies via ECN.
+          </p>
+          <div class="card-foot">
+            <span data-lang-block="ne">मतदान केन्द्र सन्दर्भ: एस.ओ.एस (SOS) उत्तरी चौर, कोटेश्वर–३२</span>
+            <span data-lang-block="en">Polling Ref: S.O.S Northern Ground, Koteshwor–32</span>
+            <button type="button" class="link-action" onclick="filterNotices('ecn')"><span data-lang-block="ne">ECN सूचना मात्र हेर्नुहोस् &rarr;</span><span data-lang-block="en">Filter ECN Notices &rarr;</span></button>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid-3" id="ecnLatestGrid"></div>
+    </section>
+
+    <!-- 3. 7 Provinces & Federal Gov Portals -->
+    <section id="provinces">
+      <div class="section-head">
+        <div>
+          <span class="section-tag"><span data-lang-block="ne">३. संघीय तथा प्रदेश सरकार</span><span data-lang-block="en">3. Federal &amp; 7 Provincial Governments</span></span>
+          <h2 data-lang-block="ne">७ प्रदेश सरकार र मुख्य केन्द्रीय सरकारी वेबसाइटहरू</h2>
+          <h2 data-lang-block="en">7 Provincial Governments &amp; Key Federal Nepal Portals</h2>
+        </div>
+      </div>
+
+      <div class="grid-3" id="provincesGrid" style="margin-bottom:1.25rem;"></div>
+
+      <div class="card">
+        <h3><span data-lang-block="ne">केन्द्रीय नेपाल सरकार र नागरिक सेवा वेबसाइटहरू (.gov.np)</span><span data-lang-block="en">Federal Ministries &amp; National Citizen Services (.gov.np)</span></h3>
+        <div class="portal-chips">
+          <a class="portal-chip" href="https://nepal.gov.np" target="_blank" rel="noopener noreferrer">Nepal Gov Portal &rarr;</a>
+          <a class="portal-chip" href="https://www.opmcm.gov.np" target="_blank" rel="noopener noreferrer">OPMCM (PM Office) &rarr;</a>
+          <a class="portal-chip" href="https://mofaga.gov.np" target="_blank" rel="noopener noreferrer">MoFAGA (Local Affairs) &rarr;</a>
+          <a class="portal-chip" href="https://www.sthaniya.gov.np" target="_blank" rel="noopener noreferrer">Sthaniya (753 GIS) &rarr;</a>
+          <a class="portal-chip" href="https://moha.gov.np" target="_blank" rel="noopener noreferrer">MoHA (Home Affairs) &rarr;</a>
+          <a class="portal-chip" href="https://www.parliament.gov.np" target="_blank" rel="noopener noreferrer">Federal Parliament &rarr;</a>
+          <a class="portal-chip" href="https://www.supremecourt.gov.np" target="_blank" rel="noopener noreferrer">Supreme Court &rarr;</a>
+          <a class="portal-chip" href="https://www.psc.gov.np" target="_blank" rel="noopener noreferrer">Lok Sewa Aayog (PSC) &rarr;</a>
+          <a class="portal-chip" href="https://nagarikapp.gov.np" target="_blank" rel="noopener noreferrer">Nagarik App &rarr;</a>
+          <a class="portal-chip" href="https://www.donidcr.gov.np" target="_blank" rel="noopener noreferrer">National ID (DONIDCR) &rarr;</a>
+          <a class="portal-chip" href="https://www.nepalpassport.gov.np" target="_blank" rel="noopener noreferrer">e-Passport &rarr;</a>
+          <a class="portal-chip" href="https://www.immigration.gov.np" target="_blank" rel="noopener noreferrer">Immigration &rarr;</a>
+          <a class="portal-chip" href="https://www.dotm.gov.np" target="_blank" rel="noopener noreferrer">Transport (DoTM) &rarr;</a>
+          <a class="portal-chip" href="https://www.ird.gov.np" target="_blank" rel="noopener noreferrer">Tax / PAN (IRD) &rarr;</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. All 753 Nagarpalika / Gaupalika Directory -->
+    <section id="local-levels">
+      <div class="section-head">
+        <div>
+          <span class="section-tag"><span data-lang-block="ne">४. देशभरका ७५३ स्थानीय तह</span><span data-lang-block="en">4. All 753 Local Levels of Nepal</span></span>
+          <h2 data-lang-block="ne">७५३ महानगर, उपमहानगर, नगरपालिका र गाउँपालिका निर्देशिका</h2>
+          <h2 data-lang-block="en">Complete Directory of All 753 Municipalities &amp; Rural Municipalities</h2>
+        </div>
+        <p class="section-sub" id="localCountText"></p>
+      </div>
+
+      <div class="toolbar">
+        <div class="controls-grid">
+          <select id="filterProvince" aria-label="Filter by Province"></select>
+          <select id="filterDistrict" aria-label="Filter by District"></select>
+          <select id="filterCategory" aria-label="Filter by Type"></select>
+          <input type="search" id="filterLocalSearch" placeholder="नगर/गाउँपालिका खोज्नुहोस् / Search name..." />
+        </div>
+      </div>
+
+      <div class="grid-3" id="localLevelsGrid"></div>
+
+      <div style="text-align:center; margin-top:1.1rem;">
+        <button type="button" class="btn-primary" id="loadMoreLocalBtn" style="display:none;">
+          <span data-lang-block="ne">थप स्थानीय तह हेर्नुहोस्</span>
+          <span data-lang-block="en">Load More Local Levels</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- 5. Interactive Ward Updates & Inspector -->
+    <section id="ward-hub">
+      <div class="section-head">
+        <div>
+          <span class="section-tag"><span data-lang-block="ne">५. वडा तह अपडेट र खोज</span><span data-lang-block="en">5. Ward-Level Explorer &amp; Updates</span></span>
+          <h2 data-lang-block="ne">कुनै पनि नगरपालिका र वडा (६,७४३ वडा) को अपडेट हेर्नुहोस्</h2>
+          <h2 data-lang-block="en">Inspect Any Nagarpalika &amp; Ward (6,743 Wards Nationwide)</h2>
+        </div>
+      </div>
+
+      <div class="toolbar">
+        <div class="controls-grid">
+          <select id="wardProvinceSel" aria-label="Ward Province"></select>
+          <select id="wardDistrictSel" aria-label="Ward District"></select>
+          <select id="wardMunSel" aria-label="Ward Municipality"></select>
+          <button type="button" class="btn-primary" id="btnKtmWard32"><span data-lang-block="ne">काठमाडौँ–३२ (कोटेश्वर) खोल्नुहोस्</span><span data-lang-block="en">Jump to Kathmandu Ward 32</span></button>
+        </div>
+      </div>
+
+      <div class="card" id="wardDetailCard"></div>
+    </section>
+  </main>
+
+  <footer>
+    <p>
+      <span data-lang-block="ne"><strong>नेपाल सरकारी, ७ प्रदेश, ७५३ नगरपालिका, वडा र निर्वाचन आयोग पोर्टल</strong> &mdash; <a href="./index.html">नितेश पौडेल प्रोफाइलमा फर्कनुहोस्</a></span>
+      <span data-lang-block="en"><strong>Nepal Gov, 7 Provinces, 753 Local Levels, Wards &amp; Election Portal</strong> &mdash; <a href="./index.html">Back to Nitesh Paudel Profile</a></span>
+    </p>
+  </footer>
+
+  <script src="./nepal-gov-data.js"></script>
+  <script src="./nepal-gov-notices.js"></script>
+  <script>
+    const GOV_DATA = window.NEPAL_GOV_DATA || { provinces: [], districts: [], categories: {}, municipalities: [], stats: {} };
+    const INITIAL_NOTICES = window.NEPAL_GOV_NOTICES || { updated_at: '', items: [] };
+
+    const btnNe = document.getElementById('btnNe');
+    const btnEn = document.getElementById('btnEn');
+    const menuBtn = document.getElementById('menuBtn');
+    const navMenu = document.getElementById('navMenu');
+
+    let activeLang = 'ne';
+    let allNotices = Array.isArray(INITIAL_NOTICES.items) ? [...INITIAL_NOTICES.items] : [];
+    let activeNoticeCat = 'all';
+    let localLimit = 36;
+    let selectedWardMunId = 263; // Default Kathmandu Metropolitan City if found
+    let selectedWardNo = 32;
+
+    const provMap = new Map(GOV_DATA.provinces.map(p => [p.id, p]));
+    const distMap = new Map(GOV_DATA.districts.map(d => [d.id, d]));
+
+    // Locate Kathmandu Metropolitan City ID cleanly
+    const ktmMatch = GOV_DATA.municipalities.find(m => m.name_en.toLowerCase() === 'kathmandu' && m.cid === 1);
+    if (ktmMatch) selectedWardMunId = ktmMatch.id;
+
+    function isNe() { return activeLang === 'ne'; }
+
+    function setLang(lang) {
+      activeLang = lang === 'en' ? 'en' : 'ne';
+      document.body.classList.toggle('lang-ne', activeLang === 'ne');
+      document.body.classList.toggle('lang-en', activeLang === 'en');
+      document.documentElement.lang = activeLang;
+      btnNe.classList.toggle('active', activeLang === 'ne');
+      btnEn.classList.toggle('active', activeLang === 'en');
+      renderAll();
+    }
+
+    btnNe.addEventListener('click', () => setLang('ne'));
+    btnEn.addEventListener('click', () => setLang('en'));
+    menuBtn.addEventListener('click', () => navMenu.classList.toggle('open'));
+    navMenu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => navMenu.classList.remove('open')));
+
+    function safeUrl(u) {
+      if (!u) return '#';
+      const s = String(u).trim();
+      return (s.startsWith('https://') || s.startsWith('http://')) ? s : ('https://' + s);
+    }
+
+    function escapeNode(text) {
+      return text || '';
+    }
+
+    // --- 1. Render Notices ---
+    function renderNotices() {
+      const grid = document.getElementById('noticesGrid');
+      const ecnGrid = document.getElementById('ecnLatestGrid');
+      const q = (document.getElementById('noticeSearchInput').value || '').trim().toLowerCase();
+      document.getElementById('statNotices').textContent = allNotices.length;
+
+      const filtered = allNotices.filter(it => {
+        if (activeNoticeCat !== 'all' && it.cat !== activeNoticeCat) return false;
+        if (q && !(it.title + ' ' + it.source_en + ' ' + it.source_ne).toLowerCase().includes(q)) return false;
+        return true;
+      });
+
+      grid.replaceChildren();
+      filtered.slice(0, 24).forEach(item => grid.appendChild(buildNoticeCard(item)));
+      if (!filtered.length) {
+        const empty = document.createElement('div');
+        empty.className = 'card';
+        const p = document.createElement('p');
+        p.textContent = isNe() ? 'कुनै सूचना फेला परेन।' : 'No matching notices found.';
+        empty.appendChild(p);
+        grid.appendChild(empty);
+      }
+
+      const ecnItems = allNotices.filter(it => it.cat === 'ecn').slice(0, 9);
+      ecnGrid.replaceChildren();
+      ecnItems.forEach(item => ecnGrid.appendChild(buildNoticeCard(item)));
+
+      const statusEl = document.getElementById('noticeSyncStatus');
+      statusEl.textContent = isNe()
+        ? `अन्तिम सिङ्क: ${INITIAL_NOTICES.updated_at || 'Live'} | जम्मा: ${allNotices.length} सूचना`
+        : `Last synced: ${INITIAL_NOTICES.updated_at || 'Live'} | Total: ${allNotices.length} notices`;
+    }
+
+    function buildNoticeCard(item) {
+      const card = document.createElement('article');
+      card.className = 'card';
+
+      const top = document.createElement('div');
+      top.className = 'card-top';
+      const badge = document.createElement('span');
+      badge.className = `badge ${item.cat || 'gov'}`;
+      badge.textContent = isNe() ? (item.source_ne || item.source_en) : item.source_en;
+      const dt = document.createElement('span');
+      dt.className = 'date-txt';
+      dt.textContent = item.date || '';
+      top.appendChild(badge);
+      top.appendChild(dt);
+
+      const h3 = document.createElement('h3');
+      const a = document.createElement('a');
+      a.href = safeUrl(item.url);
+      a.target = '_blank';
+      a.rel = 'noopener noreferrer';
+      a.textContent = item.title;
+      h3.appendChild(a);
+
+      const wrap = document.createElement('div');
+      wrap.appendChild(top);
+      wrap.appendChild(h3);
+      if (item.detail) {
+        const p = document.createElement('p');
+        p.textContent = item.detail;
+        wrap.appendChild(p);
+      }
+
+      const foot = document.createElement('div');
+      foot.className = 'card-foot';
+      const rlink = document.createElement('a');
+      rlink.className = 'link-action';
+      rlink.href = safeUrl(item.url);
+      rlink.target = '_blank';
+      rlink.rel = 'noopener noreferrer';
+      rlink.textContent = isNe() ? 'सूचना / PDF खोल्नुहोस् →' : 'Open Notice / PDF →';
+      foot.appendChild(rlink);
+
+      card.appendChild(wrap);
+      card.appendChild(foot);
+      return card;
+    }
+
+    window.filterNotices = function(cat) {
+      activeNoticeCat = cat;
+      document.querySelectorAll('.ncat').forEach(b => b.classList.toggle('active', b.dataset.ncat === cat));
+      renderNotices();
+      document.getElementById('live-notices').scrollIntoView({ behavior: 'smooth' });
+    };
+
+    document.querySelectorAll('.ncat').forEach(btn => {
+      btn.addEventListener('click', () => {
+        activeNoticeCat = btn.dataset.ncat;
+        document.querySelectorAll('.ncat').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        renderNotices();
+      });
+    });
+    document.getElementById('noticeSearchInput').addEventListener('input', renderNotices);
+
+    async function refreshLiveCivicFeeds() {
+      const btn = document.getElementById('refreshNoticesBtn');
+      btn.disabled = true;
+      const feeds = [
+        { name_en: 'Onlinekhabar Civic', name_ne: 'अनलाइनखबर (सरकारी/स्थानीय)', rss: 'https://www.onlinekhabar.com/feed' },
+        { name_en: 'Gorkhapatra Civic', name_ne: 'गोरखापत्र (सरकारी/स्थानीय)', rss: 'https://gorkhapatraonline.com/rss' },
+        { name_en: 'Setopati Civic', name_ne: 'सेतोपाटी (सरकारी/स्थानीय)', rss: 'https://www.setopati.com/feed' }
+      ];
+      const civicRe = /नगरपालिका|गाउँपालिका|महानगर|वडा|प्रदेश|निर्वाचन|सरकार|मन्त्रिपरिषद्|स्थानीय|आयोग|municipality|ward|province|election/i;
+      const fresh = [];
+      for (const f of feeds) {
+        try {
+          const res = await fetch(`https://api.rss2json.com/v1/api.json?rss_url=${encodeURIComponent(f.rss)}`);
+          const data = await res.json();
+          if (data.status === 'ok' && Array.isArray(data.items)) {
+            data.items.forEach(it => {
+              const title = (it.title || '').trim();
+              if (civicRe.test(title)) {
+                const cat = /निर्वाचन|election/i.test(title) ? 'ecn'
+                  : /नगरपालिका|गाउँपालिका|महानगर|वडा|स्थानीय|ward|municipality/i.test(title) ? 'local'
+                  : /प्रदेश|province/i.test(title) ? 'province' : 'gov';
+                fresh.push({
+                  cat,
+                  source_en: f.name_en,
+                  source_ne: f.name_ne,
+                  title,
+                  url: it.link,
+                  date: it.pubDate || '',
+                  detail: ''
+                });
+              }
+            });
+          }
+        } catch (_) {}
+      }
+      if (fresh.length) {
+        const seen = new Set(allNotices.map(x => x.title));
+        const merged = [...fresh.filter(x => !seen.has(x.title)), ...allNotices];
+        allNotices = merged;
+        INITIAL_NOTICES.updated_at = new Date().toLocaleTimeString();
+      }
+      renderNotices();
+      btn.disabled = false;
+    }
+    document.getElementById('refreshNoticesBtn').addEventListener('click', refreshLiveCivicFeeds);
+
+    // --- 2. Render 7 Provinces ---
+    function renderProvinces() {
+      const grid = document.getElementById('provincesGrid');
+      grid.replaceChildren();
+      GOV_DATA.provinces.forEach(p => {
+        const pDists = GOV_DATA.districts.filter(d => d.pid === p.id);
+        const distIds = new Set(pDists.map(d => d.id));
+        const pMuns = GOV_DATA.municipalities.filter(m => distIds.has(m.did));
+        const pWards = pMuns.reduce((sum, m) => sum + (m.wards || 0), 0);
+
+        const card = document.createElement('article');
+        card.className = 'card';
+        const top = document.createElement('div');
+        top.className = 'card-top';
+        const b = document.createElement('span');
+        b.className = 'badge province';
+        b.textContent = isNe() ? `प्रदेश नं. ${p.id}` : `Province ${p.id}`;
+        const hq = document.createElement('span');
+        hq.className = 'date-txt';
+        hq.textContent = (isNe() ? 'मुकाम: ' : 'HQ: ') + p.hq_en;
+        top.appendChild(b);
+        top.appendChild(hq);
+
+        const h3 = document.createElement('h3');
+        h3.textContent = isNe() ? `${p.name_ne} (${p.name_en})` : p.name_en;
+
+        const desc = document.createElement('p');
+        desc.textContent = isNe()
+          ? `जिल्ला: ${pDists.length} | स्थानीय तह: ${pMuns.length} | वडा: ${pWards} | क्षेत्रफल: ${p.area} वर्ग कि.मि.`
+          : `Districts: ${pDists.length} | Local Levels: ${pMuns.length} | Wards: ${pWards} | Area: ${p.area} sq km`;
+
+        const foot = document.createElement('div');
+        foot.className = 'card-foot';
+        const siteA = document.createElement('a');
+        siteA.className = 'link-action';
+        siteA.href = safeUrl(p.website);
+        siteA.target = '_blank';
+        siteA.rel = 'noopener noreferrer';
+        siteA.textContent = isNe() ? 'आधिकारिक वेबसाइट →' : 'Official Portal →';
+
+        const filterBtn = document.createElement('button');
+        filterBtn.type = 'button';
+        filterBtn.className = 'link-action';
+        filterBtn.style.color = 'var(--primary)';
+        filterBtn.textContent = isNe() ? `${pMuns.length} स्थानीय तह हेर्नुहोस्` : `View ${pMuns.length} Local Levels`;
+        filterBtn.addEventListener('click', () => {
+          document.getElementById('filterProvince').value = String(p.id);
+          populateDistrictFilter();
+          localLimit = 36;
+          renderLocalLevels();
+          document.getElementById('local-levels').scrollIntoView({ behavior: 'smooth' });
+        });
+
+        foot.appendChild(siteA);
+        foot.appendChild(filterBtn);
+        card.appendChild(top);
+        card.appendChild(h3);
+        card.appendChild(desc);
+        card.appendChild(foot);
+        grid.appendChild(card);
+      });
+    }
+
+    // --- 3. 753 Local Levels Filter & Directory ---
+    function populateProvinceAndCategoryFilters() {
+      const fp = document.getElementById('filterProvince');
+      const fc = document.getElementById('filterCategory');
+      const wp = document.getElementById('wardProvinceSel');
+      const prevFp = fp.value;
+      const prevFc = fc.value;
+      const prevWp = wp.value;
+
+      fp.replaceChildren();
+      const optAllP = new Option(isNe() ? 'सबै ७ प्रदेश (All Provinces)' : 'All 7 Provinces', 'all');
+      fp.add(optAllP);
+      wp.replaceChildren();
+      GOV_DATA.provinces.forEach(p => {
+        const label = isNe() ? `${p.name_ne} (${p.name_en})` : p.name_en;
+        fp.add(new Option(label, String(p.id)));
+        wp.add(new Option(label, String(p.id)));
+      });
+      if (prevFp) fp.value = prevFp;
+      if (prevWp) wp.value = prevWp;
+
+      fc.replaceChildren();
+      fc.add(new Option(isNe() ? 'सबै प्रकार (753)' : 'All Types (753)', 'all'));
+      Object.entries(GOV_DATA.categories).forEach(([cid, cobj]) => {
+        fc.add(new Option(isNe() ? `${cobj.ne} (${cobj.en})` : cobj.en, cid));
+      });
+      if (prevFc) fc.value = prevFc;
+    }
+
+    function populateDistrictFilter() {
+      const pid = document.getElementById('filterProvince').value;
+      const fd = document.getElementById('filterDistrict');
+      const prev = fd.value;
+      fd.replaceChildren();
+      fd.add(new Option(isNe() ? 'सबै जिल्ला (All Districts)' : 'All Districts', 'all'));
+      GOV_DATA.districts
+        .filter(d => pid === 'all' || String(d.pid) === pid)
+        .forEach(d => {
+          fd.add(new Option(isNe() ? `${d.name_ne} (${d.name_en})` : d.name_en, String(d.id)));
+        });
+      if (prev && Array.from(fd.options).some(o => o.value === prev)) fd.value = prev;
+    }
+
+    function renderLocalLevels() {
+      const pid = document.getElementById('filterProvince').value;
+      const did = document.getElementById('filterDistrict').value;
+      const cid = document.getElementById('filterCategory').value;
+      const q = (document.getElementById('filterLocalSearch').value || '').trim().toLowerCase();
+
+      const matches = GOV_DATA.municipalities.filter(m => {
+        const d = distMap.get(m.did);
+        if (pid !== 'all' && (!d || String(d.pid) !== pid)) return false;
+        if (did !== 'all' && String(m.did) !== did) return false;
+        if (cid !== 'all' && String(m.cid) !== cid) return false;
+        if (q) {
+          const hay = `${m.name_en} ${m.name_ne} ${d ? d.name_en + ' ' + d.name_ne : ''} ${m.website}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      document.getElementById('localCountText').textContent = isNe()
+        ? `फेला परेका स्थानीय तह: ${matches.length} / ७५३`
+        : `Showing ${Math.min(localLimit, matches.length)} of ${matches.length} matching local levels`;
+
+      const grid = document.getElementById('localLevelsGrid');
+      grid.replaceChildren();
+      matches.slice(0, localLimit).forEach(m => {
+        const d = distMap.get(m.did);
+        const p = d ? provMap.get(d.pid) : null;
+        const cat = GOV_DATA.categories[m.cid] || { en: '', ne: '' };
+
+        const card = document.createElement('article');
+        card.className = 'card';
+
+        const top = document.createElement('div');
+        top.className = 'card-top';
+        const b = document.createElement('span');
+        b.className = 'badge local';
+        b.textContent = isNe() ? cat.ne : cat.en;
+        const wSpan = document.createElement('span');
+        wSpan.className = 'date-txt';
+        wSpan.textContent = isNe() ? `वडा: ${m.wards}` : `Wards: ${m.wards}`;
+        top.appendChild(b);
+        top.appendChild(wSpan);
+
+        const h3 = document.createElement('h3');
+        h3.textContent = isNe() ? `${m.name_ne} (${m.name_en})` : m.name_en;
+
+        const meta = document.createElement('p');
+        meta.textContent = isNe()
+          ? `${d ? d.name_ne : ''} जिल्ला • ${p ? p.name_ne : ''} | ${m.area} वर्ग कि.मि.`
+          : `${d ? d.name_en : ''} District • ${p ? p.name_en : ''} | ${m.area} sq km`;
+
+        const foot = document.createElement('div');
+        foot.className = 'card-foot';
+        const webA = document.createElement('a');
+        webA.className = 'link-action';
+        webA.href = safeUrl(m.website);
+        webA.target = '_blank';
+        webA.rel = 'noopener noreferrer';
+        webA.textContent = isNe() ? 'वेबसाइट र सूचना →' : 'Website & Notices →';
+
+        const wardBtn = document.createElement('button');
+        wardBtn.type = 'button';
+        wardBtn.className = 'link-action';
+        wardBtn.style.color = 'var(--primary)';
+        wardBtn.textContent = isNe() ? `${m.wards} वडा हेर्नुहोस्` : `Inspect ${m.wards} Wards`;
+        wardBtn.addEventListener('click', () => selectWardMunicipality(m.id, 1));
+
+        foot.appendChild(webA);
+        foot.appendChild(wardBtn);
+        card.appendChild(top);
+        card.appendChild(h3);
+        card.appendChild(meta);
+        card.appendChild(foot);
+        grid.appendChild(card);
+      });
+
+      const loadMoreBtn = document.getElementById('loadMoreLocalBtn');
+      loadMoreBtn.style.display = matches.length > localLimit ? 'inline-block' : 'none';
+    }
+
+    document.getElementById('filterProvince').addEventListener('change', () => {
+      populateDistrictFilter();
+      localLimit = 36;
+      renderLocalLevels();
+    });
+    document.getElementById('filterDistrict').addEventListener('change', () => { localLimit = 36; renderLocalLevels(); });
+    document.getElementById('filterCategory').addEventListener('change', () => { localLimit = 36; renderLocalLevels(); });
+    document.getElementById('filterLocalSearch').addEventListener('input', () => { localLimit = 36; renderLocalLevels(); });
+    document.getElementById('loadMoreLocalBtn').addEventListener('click', () => { localLimit += 60; renderLocalLevels(); });
+
+    // --- 4. Ward Hub ---
+    function syncWardSelectorsFromMun(munId) {
+      const m = GOV_DATA.municipalities.find(x => x.id === munId) || GOV_DATA.municipalities[0];
+      if (!m) return;
+      const d = distMap.get(m.did);
+      if (d) {
+        document.getElementById('wardProvinceSel').value = String(d.pid);
+        populateWardDistricts();
+        document.getElementById('wardDistrictSel').value = String(d.id);
+        populateWardMunicipalities();
+      }
+      document.getElementById('wardMunSel').value = String(m.id);
+    }
+
+    function populateWardDistricts() {
+      const pid = document.getElementById('wardProvinceSel').value;
+      const wd = document.getElementById('wardDistrictSel');
+      wd.replaceChildren();
+      GOV_DATA.districts.filter(d => String(d.pid) === pid).forEach(d => {
+        wd.add(new Option(isNe() ? `${d.name_ne} (${d.name_en})` : d.name_en, String(d.id)));
+      });
+      populateWardMunicipalities();
+    }
+
+    function populateWardMunicipalities() {
+      const did = document.getElementById('wardDistrictSel').value;
+      const wm = document.getElementById('wardMunSel');
+      wm.replaceChildren();
+      GOV_DATA.municipalities.filter(m => String(m.did) === did).forEach(m => {
+        wm.add(new Option(isNe() ? `${m.name_ne} (${m.name_en})` : m.name_en, String(m.id)));
+      });
+      if (wm.options.length) {
+        selectedWardMunId = Number(wm.value);
+        selectedWardNo = 1;
+        renderWardCard();
+      }
+    }
+
+    function selectWardMunicipality(munId, wardNo = 1) {
+      selectedWardMunId = munId;
+      selectedWardNo = wardNo;
+      syncWardSelectorsFromMun(munId);
+      renderWardCard();
+      document.getElementById('ward-hub').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function renderWardCard() {
+      const m = GOV_DATA.municipalities.find(x => x.id === selectedWardMunId) || GOV_DATA.municipalities[0];
+      if (!m) return;
+      const d = distMap.get(m.did);
+      const p = d ? provMap.get(d.pid) : null;
+      const cat = GOV_DATA.categories[m.cid] || { en: '', ne: '' };
+      if (selectedWardNo > m.wards) selectedWardNo = 1;
+
+      const card = document.getElementById('wardDetailCard');
+      card.replaceChildren();
+
+      const h3 = document.createElement('h3');
+      h3.textContent = isNe()
+        ? `${m.name_ne} ${cat.ne} — वडा नं. ${selectedWardNo} (जम्मा ${m.wards} वडा)`
+        : `${m.name_en} ${cat.en} — Ward No. ${selectedWardNo} (Total ${m.wards} Wards)`;
+
+      const sub = document.createElement('p');
+      sub.textContent = isNe()
+        ? `जिल्ला: ${d ? d.name_ne : ''} | ${p ? p.name_ne : ''} | आधिकारिक पोर्टल: ${m.website}`
+        : `District: ${d ? d.name_en : ''} | ${p ? p.name_en : ''} | Official Website: ${m.website}`;
+
+      const chips = document.createElement('div');
+      chips.className = 'portal-chips';
+      const baseSite = safeUrl(m.website).replace(/\/$/, '');
+      [
+        { labelNe: 'आधिकारिक वेबसाइट खोल्नुहोस् →', labelEn: 'Open Official Website →', href: baseSite },
+        { labelNe: 'सूचना पाटी (/notices) →', labelEn: 'Notices Page →', href: `${baseSite}/notices` },
+        { labelNe: `वडा नं. ${selectedWardNo} पृष्ठ खोज्नुहोस् →`, labelEn: `Search Ward ${selectedWardNo} Updates →`, href: `https://www.google.com/search?q=${encodeURIComponent(m.name_en + ' Ward ' + selectedWardNo + ' notice')}` }
+      ].forEach(lk => {
+        const a = document.createElement('a');
+        a.className = 'portal-chip';
+        a.href = lk.href;
+        a.target = '_blank';
+        a.rel = 'noopener noreferrer';
+        a.textContent = isNe() ? lk.labelNe : lk.labelEn;
+        chips.appendChild(a);
+      });
+
+      const pills = document.createElement('div');
+      pills.className = 'ward-pills';
+      for (let w = 1; w <= m.wards; w++) {
+        const wp = document.createElement('button');
+        wp.type = 'button';
+        wp.className = 'ward-pill' + (w === selectedWardNo ? ' active' : '');
+        wp.textContent = isNe() ? `वडा ${w}` : `Ward ${w}`;
+        wp.addEventListener('click', () => {
+          selectedWardNo = w;
+          renderWardCard();
+        });
+        pills.appendChild(wp);
+      }
+
+      // Matching notices in feed for this municipality/district
+      const kw = [m.name_en.toLowerCase(), m.name_ne, d ? d.name_en.toLowerCase() : '', d ? d.name_ne : ''].filter(Boolean);
+      const related = allNotices.filter(n => kw.some(k => (n.title + ' ' + n.source_en + ' ' + n.source_ne).toLowerCase().includes(k))).slice(0, 4);
+
+      card.appendChild(h3);
+      card.appendChild(sub);
+      card.appendChild(chips);
+      card.appendChild(pills);
+
+      const relWrap = document.createElement('div');
+      relWrap.style.marginTop = '1rem';
+      relWrap.style.paddingTop = '0.85rem';
+      relWrap.style.borderTop = '1px solid var(--border)';
+      const relTitle = document.createElement('strong');
+      relTitle.style.display = 'block';
+      relTitle.style.fontSize = '0.86rem';
+      relTitle.style.color = 'var(--primary)';
+      relTitle.style.marginBottom = '0.45rem';
+      relTitle.textContent = isNe()
+        ? `${m.name_ne} / ${d ? d.name_ne : ''} सम्बन्धी लाइभ अपडेटहरू:`
+        : `Related Live Updates for ${m.name_en} / ${d ? d.name_en : ''}:`;
+      relWrap.appendChild(relTitle);
+
+      if (related.length) {
+        related.forEach(rn => {
+          const itemA = document.createElement('a');
+          itemA.href = safeUrl(rn.url);
+          itemA.target = '_blank';
+          itemA.rel = 'noopener noreferrer';
+          itemA.style.display = 'block';
+          itemA.style.fontSize = '0.86rem';
+          itemA.style.color = 'var(--crimson)';
+          itemA.style.marginBottom = '0.3rem';
+          itemA.textContent = `• [${isNe() ? rn.source_ne : rn.source_en}] ${rn.title}`;
+          relWrap.appendChild(itemA);
+        });
+      } else {
+        const emptyP = document.createElement('p');
+        emptyP.textContent = isNe()
+          ? 'हाल यस स्थानीय तहको छुट्टै सूचना फिडमा छैन — माथिको आधिकारिक वेबसाइट वा सूचना पाटी लिंकबाट सिधै हेर्नुहोस्।'
+          : 'No recent feed items matched this specific municipality yet — use the official website or notices link above.';
+        relWrap.appendChild(emptyP);
+      }
+      card.appendChild(relWrap);
+    }
+
+    document.getElementById('wardProvinceSel').addEventListener('change', populateWardDistricts);
+    document.getElementById('wardDistrictSel').addEventListener('change', populateWardMunicipalities);
+    document.getElementById('wardMunSel').addEventListener('change', (e) => {
+      selectedWardMunId = Number(e.target.value);
+      selectedWardNo = 1;
+      renderWardCard();
+    });
+    document.getElementById('btnKtmWard32').addEventListener('click', () => {
+      if (ktmMatch) selectWardMunicipality(ktmMatch.id, 32);
+    });
+
+    function renderAll() {
+      populateProvinceAndCategoryFilters();
+      populateDistrictFilter();
+      renderProvinces();
+      renderLocalLevels();
+      syncWardSelectorsFromMun(selectedWardMunId);
+      renderWardCard();
+      renderNotices();
+    }
+
+    renderAll();
+    refreshLiveCivicFeeds();
+    setInterval(refreshLiveCivicFeeds, 300000);
+  </script>
+</body>
+</html>
