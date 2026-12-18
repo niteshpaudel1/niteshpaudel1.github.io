@@ -529,6 +529,90 @@
       color: var(--primary);
       white-space: nowrap;
     }
+    .badge-ward {
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 0.16rem 0.56rem;
+      border-radius: 999px;
+      background: #fee2e2;
+      color: #991b1b;
+      border: 1px solid #fecaca;
+    }
+    .card-detail-text {
+      font-size: 0.87rem;
+      color: #334155;
+      line-height: 1.58;
+      margin-top: 0.25rem;
+    }
+    /* In-Page Full Notice & PDF Reader Modal */
+    .reader-modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 999;
+      background: rgba(15, 23, 42, 0.76);
+      backdrop-filter: blur(4px);
+      padding: 1.25rem;
+      overflow-y: auto;
+      align-items: center;
+      justify-content: center;
+    }
+    .reader-modal-backdrop.open { display: flex; }
+    .reader-modal {
+      background: var(--surface);
+      border-radius: 16px;
+      max-width: 880px;
+      width: 100%;
+      max-height: 90vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+    }
+    .reader-modal-head {
+      padding: 1rem 1.35rem;
+      background: var(--primary);
+      color: #fff;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 1rem;
+    }
+    .reader-modal-head h3 { font-size: 1.08rem; line-height: 1.4; }
+    .reader-close-btn {
+      background: rgba(255, 255, 255, 0.18);
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      padding: 0.35rem 0.75rem;
+      font-weight: 800;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .reader-modal-body {
+      padding: 1.25rem 1.35rem;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 0.9rem;
+    }
+    .reader-full-text {
+      font-size: 0.95rem;
+      color: var(--text);
+      line-height: 1.75;
+      white-space: pre-wrap;
+      background: var(--surface-alt);
+      padding: 1rem 1.15rem;
+      border-radius: 12px;
+      border-left: 4px solid var(--crimson);
+    }
+    .reader-pdf-frame {
+      width: 100%;
+      height: 520px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: #f8fafc;
+    }
   </style>
 </head>
 <body class="lang-ne">
@@ -634,6 +718,7 @@
           <button type="button" class="filter-btn nact" data-nact="notice"><span data-lang-block="ne">सूचना / बोलपत्र / विज्ञापन</span><span data-lang-block="en">Notices / Tenders</span></button>
           <button type="button" class="filter-btn nact" data-nact="budget"><span data-lang-block="ne">बजेट / निर्णय / नीति</span><span data-lang-block="en">Budget / Decisions</span></button>
           <button type="button" class="filter-btn nact" data-nact="ward"><span data-lang-block="ne">वडा गतिविधि / सेवा</span><span data-lang-block="en">Ward Services</span></button>
+          <button type="button" class="filter-btn nact" data-nact="has_ward"><span data-lang-block="ne">वडा नं. सहितका मात्र</span><span data-lang-block="en">With Ward No. Only</span></button>
           <button type="button" class="filter-btn nact" data-nact="party"><span data-lang-block="ne">राजनीतिक दल गतिविधि</span><span data-lang-block="en">Party Activities</span></button>
           <button type="button" class="filter-btn nact" data-nact="security"><span data-lang-block="ne">सुरक्षा / अनुगमन</span><span data-lang-block="en">Security / Action</span></button>
         </div>
@@ -911,6 +996,19 @@
     </p>
   </footer>
 
+  <div class="reader-modal-backdrop" id="noticeReaderModal" role="dialog" aria-modal="true" aria-labelledby="readerModalTitle">
+    <div class="reader-modal">
+      <div class="reader-modal-head">
+        <div>
+          <div id="readerModalBadges" style="display:flex; flex-wrap:wrap; gap:0.35rem; margin-bottom:0.4rem;"></div>
+          <h3 id="readerModalTitle"></h3>
+        </div>
+        <button type="button" class="reader-close-btn" id="readerCloseBtn">&times;</button>
+      </div>
+      <div class="reader-modal-body" id="readerModalBody"></div>
+    </div>
+  </div>
+
   <script src="./nepal-gov-data.js"></script>
   <script src="./nepal-gov-notices.js"></script>
   <script>
@@ -960,9 +1058,18 @@
     ];
 
     function enrichNoticeItem(item) {
-      if (item.act_code && item.act_ne && item.party_ne !== undefined) return item;
-      const txt = `${item.title || ''} ${item.detail || ''} ${item.source_ne || ''}`;
+      if (item.act_code && item.act_ne && item.party_ne !== undefined && item.ward_ne !== undefined) return item;
+      const txt = `${item.title || ''} ${item.full_detail || ''} ${item.detail || ''}`;
       const low = txt.toLowerCase();
+      let wardNe = item.ward_ne || '';
+      let wardEn = item.ward_en || '';
+      if (!wardNe) {
+        const wm = txt.match(/वडा\s*(?:नं\.?|नम्बर)?\s*([०-९0-9]{1,2})|Ward\s*(?:No\.?|#)?\s*([0-9]{1,2})/i);
+        if (wm) {
+          const raw = (wm[1] || wm[2] || '').replace(/[०-९]/g, c => '०१२३४५६७८९'.indexOf(c));
+          if (raw) { wardNe = `वडा नं. ${raw}`; wardEn = `Ward No. ${raw}`; }
+        }
+      }
       let partyNe = item.party_ne || '';
       let partyEn = item.party_en || '';
       if (!partyNe) {
@@ -1009,7 +1116,7 @@
           actCode = 'ward'; actNe = 'वडा गतिविधि / सेवा'; actEn = 'Ward Activity / Service';
         }
       }
-      return { ...item, loc_ne: locNe, loc_en: locEn, party_ne: partyNe, party_en: partyEn, act_code: actCode, act_ne: actNe, act_en: actEn };
+      return { ...item, ward_ne: wardNe, ward_en: wardEn, loc_ne: locNe, loc_en: locEn, party_ne: partyNe, party_en: partyEn, act_code: actCode, act_ne: actNe, act_en: actEn };
     }
     allNotices = allNotices.map(enrichNoticeItem);
 
@@ -1074,9 +1181,13 @@
 
       const filtered = allNotices.filter(it => {
         if (activeNoticeCat !== 'all' && it.cat !== activeNoticeCat) return false;
-        if (activeNoticeAct !== 'all' && it.act_code !== activeNoticeAct) return false;
+        if (activeNoticeAct === 'has_ward') {
+          if (!it.ward_ne) return false;
+        } else if (activeNoticeAct !== 'all' && it.act_code !== activeNoticeAct) {
+          return false;
+        }
         if (q) {
-          const hay = `${it.title} ${it.source_en} ${it.source_ne} ${it.loc_ne || ''} ${it.loc_en || ''} ${it.act_ne || ''} ${it.detail || ''}`.toLowerCase();
+          const hay = `${it.title} ${it.source_en} ${it.source_ne} ${it.loc_ne || ''} ${it.loc_en || ''} ${it.ward_ne || ''} ${it.ward_en || ''} ${it.act_ne || ''} ${it.full_detail || ''} ${it.detail || ''}`.toLowerCase();
           if (!hay.includes(q)) return false;
         }
         return true;
@@ -1187,6 +1298,13 @@
         locB.textContent = locTxt;
         tagRow.appendChild(locB);
       }
+      const wardTxt = isNe() ? item.ward_ne : item.ward_en;
+      if (wardTxt) {
+        const wardB = document.createElement('span');
+        wardB.className = 'badge-ward';
+        wardB.textContent = wardTxt;
+        tagRow.appendChild(wardB);
+      }
       const actTxt = isNe() ? item.act_ne : item.act_en;
       if (actTxt) {
         const actB = document.createElement('span');
@@ -1196,37 +1314,117 @@
       }
 
       const h3 = document.createElement('h3');
-      const a = document.createElement('a');
-      a.href = safeUrl(item.url);
-      a.target = '_blank';
-      a.rel = 'noopener noreferrer';
-      a.textContent = item.title;
-      h3.appendChild(a);
+      const titleBtn = document.createElement('button');
+      titleBtn.type = 'button';
+      titleBtn.style.cssText = 'background:none;border:none;padding:0;text-align:left;font:inherit;color:inherit;cursor:pointer;line-height:inherit;';
+      titleBtn.textContent = item.title;
+      titleBtn.addEventListener('click', () => openNoticeReader(item));
+      h3.appendChild(titleBtn);
 
       const wrap = document.createElement('div');
       wrap.appendChild(top);
       if (tagRow.childElementCount) wrap.appendChild(tagRow);
       wrap.appendChild(h3);
-      if (item.detail) {
+      const bodyPreview = item.full_detail || item.detail || '';
+      if (bodyPreview) {
         const p = document.createElement('p');
-        p.textContent = item.detail;
+        p.className = 'card-detail-text';
+        p.textContent = bodyPreview.length > 420 ? (bodyPreview.slice(0, 420).trim() + '...') : bodyPreview;
         wrap.appendChild(p);
       }
 
       const foot = document.createElement('div');
       foot.className = 'card-foot';
-      const rlink = document.createElement('a');
-      rlink.className = 'link-action';
-      rlink.href = safeUrl(item.url);
-      rlink.target = '_blank';
-      rlink.rel = 'noopener noreferrer';
-      rlink.textContent = isNe() ? 'सूचना / समाचार खोल्नुहोस् →' : 'Open Notice / News →';
-      foot.appendChild(rlink);
+      const readHereBtn = document.createElement('button');
+      readHereBtn.type = 'button';
+      readHereBtn.className = 'link-action';
+      readHereBtn.textContent = (item.pdf_url || (item.url || '').toLowerCase().endsWith('.pdf'))
+        ? (isNe() ? '📄 PDF र पूरा विवरण यहीं हेर्नुहोस्' : '📄 Read PDF & Details Here')
+        : (isNe() ? '📖 पूरा समाचार / विवरण यहीं पढ्नुहोस्' : '📖 Read Full Details Here');
+      readHereBtn.addEventListener('click', () => openNoticeReader(item));
+      foot.appendChild(readHereBtn);
+
+      const extLink = document.createElement('a');
+      extLink.className = 'date-txt';
+      extLink.href = safeUrl(item.url);
+      extLink.target = '_blank';
+      extLink.rel = 'noopener noreferrer';
+      extLink.textContent = isNe() ? 'स्रोत ↗' : 'Source ↗';
+      foot.appendChild(extLink);
 
       card.appendChild(wrap);
       card.appendChild(foot);
       return card;
     }
+
+    function openNoticeReader(item) {
+      const modal = document.getElementById('noticeReaderModal');
+      const badges = document.getElementById('readerModalBadges');
+      const titleEl = document.getElementById('readerModalTitle');
+      const bodyEl = document.getElementById('readerModalBody');
+
+      badges.replaceChildren();
+      [isNe() ? item.source_ne : item.source_en, isNe() ? item.loc_ne : item.loc_en, isNe() ? item.ward_ne : item.ward_en, isNe() ? item.act_ne : item.act_en]
+        .filter(Boolean)
+        .forEach(txt => {
+          const sp = document.createElement('span');
+          sp.className = 'badge';
+          sp.style.cssText = 'background:rgba(255,255,255,0.16);color:#fde68a;';
+          sp.textContent = txt;
+          badges.appendChild(sp);
+        });
+
+      titleEl.textContent = item.title || '';
+      bodyEl.replaceChildren();
+
+      const fullTxt = item.full_detail || item.detail || '';
+      if (fullTxt) {
+        const div = document.createElement('div');
+        div.className = 'reader-full-text';
+        div.textContent = fullTxt;
+        bodyEl.appendChild(div);
+      } else {
+        const infoP = document.createElement('p');
+        infoP.textContent = isNe()
+          ? 'यो सूचना स्क्यान गरिएको PDF वा बाह्य पृष्ठमा छ — तल सिधै यहीँ हेर्न सकिन्छ।'
+          : 'This official notice is a scanned PDF or external post — embedded directly below.';
+        bodyEl.appendChild(infoP);
+      }
+
+      const pdfUrl = item.pdf_url || ((item.url || '').toLowerCase().endsWith('.pdf') ? item.url : '');
+      if (pdfUrl) {
+        const lbl = document.createElement('strong');
+        lbl.style.color = 'var(--primary)';
+        lbl.textContent = isNe() ? '📄 आधिकारिक PDF दस्तावेज (यहीं भित्र लोड गरिएको):' : '📄 Official PDF Document (Embedded Below):';
+        bodyEl.appendChild(lbl);
+
+        const iframe = document.createElement('iframe');
+        iframe.className = 'reader-pdf-frame';
+        iframe.src = `https://docs.google.com/gview?embedded=true&url=${encodeURIComponent(safeUrl(pdfUrl))}`;
+        iframe.loading = 'lazy';
+        bodyEl.appendChild(iframe);
+      }
+
+      const footLink = document.createElement('a');
+      footLink.className = 'btn-primary';
+      footLink.style.cssText = 'align-self:flex-start; text-decoration:none; display:inline-block;';
+      footLink.href = safeUrl(pdfUrl || item.url);
+      footLink.target = '_blank';
+      footLink.rel = 'noopener noreferrer';
+      footLink.textContent = isNe() ? 'मूल वेबसाइट / फाइल खोल्नुहोस् ↗' : 'Open Original Page / File ↗';
+      bodyEl.appendChild(footLink);
+
+      modal.classList.add('open');
+    }
+
+    document.getElementById('readerCloseBtn').addEventListener('click', () => {
+      document.getElementById('noticeReaderModal').classList.remove('open');
+    });
+    document.getElementById('noticeReaderModal').addEventListener('click', (e) => {
+      if (e.target.id === 'noticeReaderModal') {
+        document.getElementById('noticeReaderModal').classList.remove('open');
+      }
+    });
 
     window.filterNotices = function(cat) {
       activeNoticeCat = cat;

@@ -20,10 +20,13 @@ jobs:
         with:
           python-version: '3.11'
 
-      - name: Install requests
-        run: pip install requests urllib3
+      - name: Install Nepali OCR & PDF/HTML dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y tesseract-ocr tesseract-ocr-nep poppler-utils
+          pip install requests urllib3 pypdf beautifulsoup4
 
-      - name: Sync Nepal Gov, ECN & 753 Nagarpalika Notices
+      - name: Sync Nepal Gov, ECN, 753 Nagarpalika, Ward & Party Details
         run: python sync_gov_notices.py
 
       - name: Commit updated notices
@@ -32,7 +35,7 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add nepal-gov-notices.json nepal-gov-notices.js
           if ! git diff --cached --quiet; then
-            git commit -m "Auto-sync Nepal gov & 753 Nagarpalika notices"
+            git commit -m "Auto-sync full notices, ward details & political party updates"
             git push
           else
             echo "No notice changes."
