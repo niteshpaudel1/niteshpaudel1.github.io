@@ -102,11 +102,11 @@
     nav {
       display: flex;
       align-items: center;
-      gap: 0.9rem;
+      gap: 0.72rem;
     }
 
     nav a {
-      font-size: 0.89rem;
+      font-size: 0.85rem;
       font-weight: 700;
       color: var(--muted);
       transition: color 0.2s ease;
@@ -821,6 +821,297 @@
       text-decoration: underline;
     }
 
+    /* 24 Hours Live Nepal News Ticker */
+    .news-ticker-wrap {
+      background: linear-gradient(90deg, #0b1f3a 0%, #163663 60%, #7f1d1d 100%);
+      color: #ffffff;
+      border-bottom: 2px solid #dc2626;
+      font-size: 0.88rem;
+    }
+
+    .news-ticker-inner {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0.45rem 1.25rem;
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+    }
+
+    .ticker-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      background: #dc2626;
+      color: #ffffff;
+      font-size: 0.75rem;
+      font-weight: 800;
+      padding: 0.24rem 0.65rem;
+      border-radius: 6px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    @keyframes livePulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.35; transform: scale(0.8); }
+    }
+
+    .live-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #fde047;
+      display: inline-block;
+      animation: livePulse 1.3s infinite;
+    }
+
+    .ticker-viewport {
+      overflow: hidden;
+      flex: 1;
+      white-space: nowrap;
+    }
+
+    .ticker-track {
+      display: inline-flex;
+      align-items: center;
+      gap: 2.2rem;
+      animation: tickerScroll 48s linear infinite;
+    }
+
+    .ticker-viewport:hover .ticker-track {
+      animation-play-state: paused;
+    }
+
+    @keyframes tickerScroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    .ticker-item {
+      color: #f8fafc;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .ticker-item:hover {
+      color: #fde047;
+      text-decoration: underline;
+    }
+
+    .ticker-src {
+      background: rgba(255, 255, 255, 0.16);
+      color: #fde68a;
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 0.1rem 0.45rem;
+      border-radius: 4px;
+    }
+
+    .ticker-clock {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #fde68a;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    /* 24 Hours Nepal News Section */
+    .nepal-news-bar {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 5px solid var(--crimson);
+      border-radius: var(--radius);
+      padding: 1rem 1.25rem;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.85rem;
+      margin-bottom: 1.1rem;
+    }
+
+    .nepal-news-status {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.65rem;
+      font-size: 0.86rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .nepal-news-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.38rem;
+      background: var(--crimson-soft);
+      color: var(--crimson);
+      font-size: 0.78rem;
+      font-weight: 800;
+      padding: 0.25rem 0.7rem;
+      border-radius: 999px;
+    }
+
+    .nepal-news-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.55rem;
+    }
+
+    .news-refresh-btn {
+      border: 1px solid var(--primary);
+      background: var(--primary);
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 0.83rem;
+      font-weight: 700;
+      padding: 0.45rem 0.95rem;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .news-refresh-btn:hover {
+      background: var(--primary-light);
+    }
+
+    .news-refresh-btn:disabled {
+      opacity: 0.65;
+      cursor: wait;
+    }
+
+    .nepal-news-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.2rem;
+      margin-top: 1.15rem;
+    }
+
+    .nepal-news-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.25rem;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 0.75rem;
+      transition: transform 0.16s ease, border-color 0.16s ease;
+    }
+
+    .nepal-news-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--primary-light);
+    }
+
+    .nepal-news-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.4rem;
+    }
+
+    .news-source-tag {
+      font-size: 0.75rem;
+      font-weight: 800;
+      padding: 0.22rem 0.65rem;
+      border-radius: 999px;
+      background: var(--surface-alt);
+      color: var(--primary);
+    }
+
+    .news-24h-badge {
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 0.16rem 0.52rem;
+      border-radius: 999px;
+      background: #dcfce7;
+      color: #166534;
+    }
+
+    .news-time-text {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    .nepal-news-card h3 {
+      font-size: 1.03rem;
+      line-height: 1.48;
+      color: var(--primary);
+      margin: 0.25rem 0 0.4rem;
+    }
+
+    .nepal-news-card h3 a:hover {
+      color: var(--crimson);
+      text-decoration: underline;
+    }
+
+    .nepal-news-card p {
+      font-size: 0.89rem;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    .nepal-news-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 0.6rem;
+      border-top: 1px solid var(--border);
+      font-size: 0.82rem;
+      font-weight: 700;
+    }
+
+    .news-portals-box {
+      margin-top: 1.35rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.15rem 1.25rem;
+      box-shadow: var(--shadow);
+    }
+
+    .news-portals-title {
+      font-size: 0.86rem;
+      font-weight: 800;
+      color: var(--primary);
+      margin-bottom: 0.7rem;
+    }
+
+    .news-portals-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.55rem;
+    }
+
+    .portal-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.38rem 0.82rem;
+      border-radius: 999px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--primary);
+      transition: all 0.18s ease;
+    }
+
+    .portal-chip:hover {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+
     .election-badge {
       display: inline-block;
       background: var(--crimson);
@@ -1236,7 +1527,7 @@
 
     /* Clean Print / PDF Bio-Data Layout */
     @media print {
-      header, .btn-row, .filter-bar, .floating-actions, #gallery, #contact form, footer, .lightbox, .news-popup-overlay, .popup-reopen-btn {
+      header, .btn-row, .filter-bar, .floating-actions, #gallery, #contact form, footer, .lightbox, .news-popup-overlay, .popup-reopen-btn, .news-ticker-wrap, #nepal-news {
         display: none !important;
       }
       body {
@@ -1299,8 +1590,12 @@
       .grid-3,
       .info-grid,
       .tribute-layout,
-      .updates-grid {
+      .updates-grid,
+      .nepal-news-grid {
         grid-template-columns: 1fr;
+      }
+      .ticker-clock {
+        display: none;
       }
       .tribute-photo-wrap {
         max-width: 240px;
@@ -1341,6 +1636,7 @@
         <nav id="navMenu">
           <a href="#statements"><span data-lang-block="ne">समाचार</span><span data-lang-block="en">News</span></a>
           <a href="#updates"><span data-lang-block="ne">अपडेट्स</span><span data-lang-block="en">Updates</span></a>
+          <a href="#nepal-news"><span data-lang-block="ne">२४ घण्टे समाचार</span><span data-lang-block="en">24H Nepal News</span></a>
           <a href="#personal"><span data-lang-block="ne">व्यक्तिगत विवरण</span><span data-lang-block="en">Profile</span></a>
           <a href="#secretariat"><span data-lang-block="ne">राजकीय अनुभव</span><span data-lang-block="en">Secretariat</span></a>
           <a href="#career"><span data-lang-block="ne">राजनीतिक यात्रा</span><span data-lang-block="en">Career</span></a>
@@ -1359,6 +1655,27 @@
       </div>
     </div>
   </header>
+
+  <!-- 24 Hours Live Nepal News Ticker -->
+  <div class="news-ticker-wrap" aria-label="24 Hours Nepal News Ticker">
+    <div class="news-ticker-inner">
+      <a href="#nepal-news" class="ticker-badge">
+        <span class="live-dot" aria-hidden="true"></span>
+        <span data-lang-block="ne">२४ घण्टे नेपाल समाचार</span>
+        <span data-lang-block="en">24H NEPAL NEWS</span>
+      </a>
+      <div class="ticker-viewport">
+        <div class="ticker-track" id="nepalTickerTrack">
+          <a href="#nepal-news" class="ticker-item">
+            <span class="ticker-src">LIVE</span>
+            <span data-lang-block="ne">नेपालका प्रमुख समाचार पोर्टलहरूबाट २४ घण्टे ताजा समाचार लोड हुँदैछ...</span>
+            <span data-lang-block="en">Loading 24-hour live news from Nepal's leading news portals...</span>
+          </a>
+        </div>
+      </div>
+      <div class="ticker-clock" id="nepalClock">NPT --:--:--</div>
+    </div>
+  </div>
 
   <!-- Hero Section -->
   <section class="hero" id="top">
@@ -1638,6 +1955,97 @@
             </a>
           </div>
         </article>
+      </div>
+    </section>
+
+    <!-- २४ घण्टे नेपाल समाचार / 24 Hours Nepal News -->
+    <section id="nepal-news">
+      <div class="section-head">
+        <div>
+          <span class="section-tag">
+            <span data-lang-block="ne">२४ घण्टे लाइभ समाचार फिड</span>
+            <span data-lang-block="en">24 Hours Live News Feed</span>
+          </span>
+          <h2 data-lang-block="ne">नेपालका ताजा समाचार (२४ घण्टा लाइभ अपडेट)</h2>
+          <h2 data-lang-block="en">24 Hours Nepal News (Auto-Updating Live)</h2>
+        </div>
+        <p class="section-sub" data-lang-block="ne">
+          अनलाइनखबर, सेतोपाटी, रातोपाटी, खबरहब, बाह्रखरी, देशसञ्चार, काठमाडौँ पोस्ट र द राइजिङ नेपालबाट २४ घण्टाभित्रका ताजा समाचार स्वचालित रूपमा अपडेट हुन्छन्।
+        </p>
+        <p class="section-sub" data-lang-block="en">
+          Automatically refreshes live headlines from Onlinekhabar, Setopati, Ratopati, Khabarhub, Baahrakhari, Deshsanchar, The Kathmandu Post, and The Rising Nepal 24 hours a day.
+        </p>
+      </div>
+
+      <div class="nepal-news-bar">
+        <div class="nepal-news-status">
+          <span class="nepal-news-pill">
+            <span class="live-dot" style="background:#dc2626;" aria-hidden="true"></span>
+            <span data-lang-block="ne">२४ घण्टे अटो-अपडेट</span>
+            <span data-lang-block="en">24H Auto-Update</span>
+          </span>
+          <span id="nepalNewsStatusText">Loading live feeds...</span>
+          <span id="nepalNewsCountdown"></span>
+        </div>
+        <div class="nepal-news-controls">
+          <button type="button" class="filter-btn active" id="btnOnly24h">
+            <span data-lang-block="ne">२४ घण्टाभित्र मात्र</span>
+            <span data-lang-block="en">Last 24 Hours Only</span>
+          </button>
+          <button type="button" class="news-refresh-btn" id="refreshNepalNewsBtn">
+            <span data-lang-block="ne">अहिले रिफ्रेस गर्नुहोस्</span>
+            <span data-lang-block="en">Refresh News Now</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="filter-bar" id="nepalSourceFilters" role="group" aria-label="Nepal News Sources">
+        <button type="button" class="filter-btn n-filter active" data-nsource="all">
+          <span data-lang-block="ne">सबै स्रोत</span>
+          <span data-lang-block="en">All Sources</span>
+        </button>
+        <button type="button" class="filter-btn n-filter" data-nsource="Onlinekhabar">Onlinekhabar</button>
+        <button type="button" class="filter-btn n-filter" data-nsource="Setopati">Setopati</button>
+        <button type="button" class="filter-btn n-filter" data-nsource="Ratopati">Ratopati</button>
+        <button type="button" class="filter-btn n-filter" data-nsource="Khabarhub">Khabarhub</button>
+        <button type="button" class="filter-btn n-filter" data-nsource="Baahrakhari">Baahrakhari</button>
+        <button type="button" class="filter-btn n-filter" data-nsource="Deshsanchar">Deshsanchar</button>
+        <button type="button" class="filter-btn n-filter" data-nsource="English">
+          <span data-lang-block="ne">English समाचार</span>
+          <span data-lang-block="en">English Portals</span>
+        </button>
+      </div>
+
+      <div class="nepal-news-grid" id="nepalNewsGrid">
+        <div class="card">
+          <h3 data-lang-block="ne">ताजा समाचार लोड हुँदैछ...</h3>
+          <h3 data-lang-block="en">Loading live Nepal news...</h3>
+          <p data-lang-block="ne">कृपया केही सेकेन्ड प्रतीक्षा गर्नुहोस्।</p>
+          <p data-lang-block="en">Please wait a few seconds while feeds are fetched.</p>
+        </div>
+      </div>
+
+      <div class="news-portals-box">
+        <div class="news-portals-title">
+          <span data-lang-block="ne">नेपालका प्रमुख समाचार वेबसाइटहरू (सिधै खोल्नुहोस्):</span>
+          <span data-lang-block="en">Direct Links to Major Nepal News Websites:</span>
+        </div>
+        <div class="news-portals-list">
+          <a class="portal-chip" href="https://www.onlinekhabar.com" target="_blank" rel="noopener noreferrer">Onlinekhabar &rarr;</a>
+          <a class="portal-chip" href="https://www.setopati.com" target="_blank" rel="noopener noreferrer">Setopati &rarr;</a>
+          <a class="portal-chip" href="https://www.ratopati.com" target="_blank" rel="noopener noreferrer">Ratopati &rarr;</a>
+          <a class="portal-chip" href="https://ekantipur.com" target="_blank" rel="noopener noreferrer">eKantipur &rarr;</a>
+          <a class="portal-chip" href="https://nagariknews.nagariknetwork.com" target="_blank" rel="noopener noreferrer">Nagarik News &rarr;</a>
+          <a class="portal-chip" href="https://annapurnapost.com" target="_blank" rel="noopener noreferrer">Annapurna Post &rarr;</a>
+          <a class="portal-chip" href="https://www.khabarhub.com" target="_blank" rel="noopener noreferrer">Khabarhub &rarr;</a>
+          <a class="portal-chip" href="https://baahrakhari.com" target="_blank" rel="noopener noreferrer">Baahrakhari &rarr;</a>
+          <a class="portal-chip" href="https://www.deshsanchar.com" target="_blank" rel="noopener noreferrer">Deshsanchar &rarr;</a>
+          <a class="portal-chip" href="https://www.nepalpress.com" target="_blank" rel="noopener noreferrer">NepalPress &rarr;</a>
+          <a class="portal-chip" href="https://www.pahilopost.com" target="_blank" rel="noopener noreferrer">PahiloPost &rarr;</a>
+          <a class="portal-chip" href="https://kathmandupost.com" target="_blank" rel="noopener noreferrer">The Kathmandu Post &rarr;</a>
+          <a class="portal-chip" href="https://risingnepaldaily.com" target="_blank" rel="noopener noreferrer">The Rising Nepal &rarr;</a>
+          <a class="portal-chip" href="https://www.bbc.com/nepali" target="_blank" rel="noopener noreferrer">BBC Nepali &rarr;</a>
+        </div>
       </div>
     </section>
 
@@ -3030,6 +3438,377 @@
     } else {
       setTimeout(openNewsPopup, 300);
     }
+
+    // 24 Hours Live Nepal News Aggregator
+    const NEPAL_FEEDS = [
+      { name: 'Onlinekhabar', group: 'Onlinekhabar', rss: 'https://www.onlinekhabar.com/feed' },
+      { name: 'Setopati', group: 'Setopati', rss: 'https://www.setopati.com/feed' },
+      { name: 'Ratopati', group: 'Ratopati', rss: 'https://www.ratopati.com/feed' },
+      { name: 'Khabarhub', group: 'Khabarhub', rss: 'https://www.khabarhub.com/feed' },
+      { name: 'Baahrakhari', group: 'Baahrakhari', rss: 'https://baahrakhari.com/feed' },
+      { name: 'Deshsanchar', group: 'Deshsanchar', rss: 'https://www.deshsanchar.com/feed' },
+      { name: 'Onlinekhabar EN', group: 'English', rss: 'https://english.onlinekhabar.com/feed' },
+      { name: 'Kathmandu Post', group: 'English', rss: 'https://kathmandupost.com/rss' },
+      { name: 'Rising Nepal', group: 'English', rss: 'https://risingnepaldaily.com/rss' }
+    ];
+
+    const NEWS_CACHE_KEY = 'np_nepal_24h_news_cache_v1';
+    const REFRESH_INTERVAL_SEC = 300;
+    const nepalNewsGrid = document.getElementById('nepalNewsGrid');
+    const nepalTickerTrack = document.getElementById('nepalTickerTrack');
+    const nepalNewsStatusText = document.getElementById('nepalNewsStatusText');
+    const nepalNewsCountdown = document.getElementById('nepalNewsCountdown');
+    const refreshNepalNewsBtn = document.getElementById('refreshNepalNewsBtn');
+    const btnOnly24h = document.getElementById('btnOnly24h');
+    const nepalClockEl = document.getElementById('nepalClock');
+
+    let allNepalNews = [];
+    let activeNewsSource = 'all';
+    let onlyLast24h = true;
+    let countdownSec = REFRESH_INTERVAL_SEC;
+    let lastNewsUpdatedAt = null;
+    let activeFeedCount = 0;
+
+    function updateNepalClock() {
+      try {
+        const nowStr = new Intl.DateTimeFormat('en-GB', {
+          timeZone: 'Asia/Kathmandu',
+          hour: '2-digit',
+          minute: '2-digit',
+          second: '2-digit',
+          hour12: false
+        }).format(new Date());
+        nepalClockEl.textContent = `NPT ${nowStr}`;
+      } catch (_) {}
+    }
+    updateNepalClock();
+    setInterval(updateNepalClock, 1000);
+
+    function stripHtmlText(html) {
+      if (!html) return '';
+      try {
+        const doc = new DOMParser().parseFromString(html, 'text/html');
+        return (doc.body.textContent || '').replace(/\s+/g, ' ').trim();
+      } catch (_) {
+        return String(html).replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
+      }
+    }
+
+    function safeHttpUrl(url) {
+      if (!url) return '#nepal-news';
+      const u = String(url).trim();
+      return (u.startsWith('https://') || u.startsWith('http://')) ? u : '#nepal-news';
+    }
+
+    function parseDateMs(rawDate) {
+      if (!rawDate) return 0;
+      const normalized = String(rawDate).trim().replace(' ', 'T');
+      let t = Date.parse(rawDate);
+      if (Number.isNaN(t)) t = Date.parse(normalized + 'Z');
+      return Number.isNaN(t) ? 0 : t;
+    }
+
+    function formatRelativeTime(tsMs, isNe) {
+      if (!tsMs) return isNe ? 'ताजा' : 'Recent';
+      const diffSec = Math.max(0, Math.floor((Date.now() - tsMs) / 1000));
+      const mins = Math.floor(diffSec / 60);
+      const hrs = Math.floor(diffSec / 3600);
+      const days = Math.floor(diffSec / 86400);
+      if (mins < 1) return isNe ? 'भर्खरै' : 'Just now';
+      if (mins < 60) return isNe ? `${mins} मिनेट अघि` : `${mins}m ago`;
+      if (hrs < 24) return isNe ? `${hrs} घण्टा अघि` : `${hrs}h ago`;
+      return isNe ? `${days} दिन अघि` : `${days}d ago`;
+    }
+
+    async function fetchFeedViaRss2Json(feed) {
+      const apiUrl = `https://api.rss2json.com/v1/api.json?rss_url=${encodeURIComponent(feed.rss)}`;
+      const res = await fetch(apiUrl, { cache: 'no-store' });
+      if (!res.ok) throw new Error('rss2json HTTP ' + res.status);
+      const data = await res.json();
+      if (data.status !== 'ok' || !Array.isArray(data.items)) {
+        throw new Error('rss2json invalid');
+      }
+      return data.items.slice(0, 10).map(item => ({
+        source: feed.name,
+        group: feed.group,
+        title: stripHtmlText(item.title),
+        link: safeHttpUrl(item.link),
+        desc: stripHtmlText(item.description || item.content).slice(0, 155),
+        ts: parseDateMs(item.pubDate)
+      })).filter(it => it.title);
+    }
+
+    async function fetchFeedViaAllOrigins(feed) {
+      const proxyUrl = `https://api.allorigins.win/raw?url=${encodeURIComponent(feed.rss)}`;
+      const res = await fetch(proxyUrl, { cache: 'no-store' });
+      if (!res.ok) throw new Error('allorigins HTTP ' + res.status);
+      const xmlText = await res.text();
+      const xml = new DOMParser().parseFromString(xmlText, 'text/xml');
+      const items = Array.from(xml.querySelectorAll('item, entry')).slice(0, 10);
+      return items.map(node => {
+        const title = node.querySelector('title')?.textContent || '';
+        const linkNode = node.querySelector('link');
+        const link = linkNode ? (linkNode.getAttribute('href') || linkNode.textContent) : '';
+        const desc = node.querySelector('description, summary, content')?.textContent || '';
+        const pub = node.querySelector('pubDate, updated, published')?.textContent || '';
+        return {
+          source: feed.name,
+          group: feed.group,
+          title: stripHtmlText(title),
+          link: safeHttpUrl(link),
+          desc: stripHtmlText(desc).slice(0, 155),
+          ts: parseDateMs(pub)
+        };
+      }).filter(it => it.title);
+    }
+
+    async function fetchSingleFeed(feed) {
+      try {
+        return await fetchFeedViaRss2Json(feed);
+      } catch (_) {
+        try {
+          return await fetchFeedViaAllOrigins(feed);
+        } catch (__) {
+          return [];
+        }
+      }
+    }
+
+    function renderNepalTicker(items) {
+      if (!items.length) return;
+      const top = items.slice(0, 16);
+      const frag = document.createDocumentFragment();
+      const appendList = () => {
+        top.forEach(item => {
+          const a = document.createElement('a');
+          a.className = 'ticker-item';
+          a.href = item.link;
+          a.target = '_blank';
+          a.rel = 'noopener noreferrer';
+
+          const src = document.createElement('span');
+          src.className = 'ticker-src';
+          src.textContent = item.source;
+
+          const txt = document.createElement('span');
+          txt.textContent = item.title;
+
+          a.appendChild(src);
+          a.appendChild(txt);
+          frag.appendChild(a);
+        });
+      };
+      appendList();
+      appendList();
+      nepalTickerTrack.replaceChildren(frag);
+    }
+
+    function renderNepalNews() {
+      const isNe = document.body.classList.contains('lang-ne');
+      const cutoff = Date.now() - (24 * 60 * 60 * 1000);
+
+      let filtered = allNepalNews.filter(it => {
+        if (activeNewsSource !== 'all' && it.group !== activeNewsSource) return false;
+        if (onlyLast24h && it.ts > 0 && it.ts < cutoff) return false;
+        return true;
+      });
+
+      if (!filtered.length && onlyLast24h) {
+        filtered = allNepalNews.filter(it => activeNewsSource === 'all' || it.group === activeNewsSource);
+      }
+
+      const displayList = filtered.slice(0, 24);
+      nepalNewsGrid.replaceChildren();
+
+      if (!displayList.length) {
+        const emptyCard = document.createElement('div');
+        emptyCard.className = 'card';
+        const h3 = document.createElement('h3');
+        h3.textContent = isNe ? 'समाचार लोड हुन सकेन' : 'Could not load news feeds';
+        const p = document.createElement('p');
+        p.textContent = isNe
+          ? 'ईन्टरनेट जडान जाँच गरी "अहिले रिफ्रेस गर्नुहोस्" थिच्नुहोस् वा तलका समाचार पोर्टल सिधै खोल्नुहोस्।'
+          : 'Please check your internet connection and click "Refresh News Now" or use the portal links below.';
+        emptyCard.appendChild(h3);
+        emptyCard.appendChild(p);
+        nepalNewsGrid.appendChild(emptyCard);
+      } else {
+        const frag = document.createDocumentFragment();
+        displayList.forEach(item => {
+          const card = document.createElement('article');
+          card.className = 'nepal-news-card';
+
+          const topDiv = document.createElement('div');
+
+          const meta = document.createElement('div');
+          meta.className = 'nepal-news-meta';
+
+          const metaLeft = document.createElement('div');
+          metaLeft.style.display = 'flex';
+          metaLeft.style.gap = '0.4rem';
+          metaLeft.style.alignItems = 'center';
+
+          const srcSpan = document.createElement('span');
+          srcSpan.className = 'news-source-tag';
+          srcSpan.textContent = item.source;
+          metaLeft.appendChild(srcSpan);
+
+          if (item.ts && item.ts >= cutoff) {
+            const b24 = document.createElement('span');
+            b24.className = 'news-24h-badge';
+            b24.textContent = isNe ? '२४ घण्टाभित्र' : '24h';
+            metaLeft.appendChild(b24);
+          }
+
+          const timeSpan = document.createElement('span');
+          timeSpan.className = 'news-time-text';
+          timeSpan.textContent = formatRelativeTime(item.ts, isNe);
+
+          meta.appendChild(metaLeft);
+          meta.appendChild(timeSpan);
+
+          const h3 = document.createElement('h3');
+          const link = document.createElement('a');
+          link.href = item.link;
+          link.target = '_blank';
+          link.rel = 'noopener noreferrer';
+          link.textContent = item.title;
+          h3.appendChild(link);
+
+          const p = document.createElement('p');
+          p.textContent = item.desc ? (item.desc.length >= 152 ? item.desc + '...' : item.desc) : (isNe ? 'विस्तृत समाचारका लागि शीर्षकमा क्लिक गर्नुहोस्।' : 'Click the headline to read the full story.');
+
+          topDiv.appendChild(meta);
+          topDiv.appendChild(h3);
+          topDiv.appendChild(p);
+
+          const footer = document.createElement('div');
+          footer.className = 'nepal-news-footer';
+          const readA = document.createElement('a');
+          readA.className = 'update-link';
+          readA.href = item.link;
+          readA.target = '_blank';
+          readA.rel = 'noopener noreferrer';
+          readA.textContent = isNe ? 'पूरा समाचार पढ्नुहोस् →' : 'Read Full Story →';
+          footer.appendChild(readA);
+
+          card.appendChild(topDiv);
+          card.appendChild(footer);
+          frag.appendChild(card);
+        });
+        nepalNewsGrid.appendChild(frag);
+      }
+
+      if (lastNewsUpdatedAt) {
+        const tStr = new Intl.DateTimeFormat('en-GB', {
+          timeZone: 'Asia/Kathmandu',
+          hour: '2-digit',
+          minute: '2-digit',
+          second: '2-digit',
+          hour12: false
+        }).format(lastNewsUpdatedAt);
+        nepalNewsStatusText.textContent = isNe
+          ? `सक्रिय स्रोत: ${activeFeedCount}/${NEPAL_FEEDS.length} | जम्मा समाचार: ${allNepalNews.length} | अन्तिम अपडेट: ${tStr} NPT`
+          : `Active sources: ${activeFeedCount}/${NEPAL_FEEDS.length} | Headlines: ${allNepalNews.length} | Updated: ${tStr} NPT`;
+      }
+    }
+
+    async function loadNepal24hNews() {
+      const isNe = document.body.classList.contains('lang-ne');
+      refreshNepalNewsBtn.disabled = true;
+      nepalNewsStatusText.textContent = isNe
+        ? 'नेपालका समाचार पोर्टलहरूबाट ताजा समाचार तान्दैछ...'
+        : 'Fetching latest 24-hour news from Nepal portals...';
+
+      const collected = [];
+      let okCount = 0;
+
+      // Fetch in batches of 3 to avoid public proxy rate-limits
+      for (let i = 0; i < NEPAL_FEEDS.length; i += 3) {
+        const batch = NEPAL_FEEDS.slice(i, i + 3);
+        const results = await Promise.all(batch.map(fetchSingleFeed));
+        results.forEach(items => {
+          if (items && items.length) {
+            okCount++;
+            collected.push(...items);
+          }
+        });
+      }
+
+      if (collected.length) {
+        const dedup = new Map();
+        collected.forEach(it => {
+          const key = (it.title || '').toLowerCase();
+          if (key && !dedup.has(key)) dedup.set(key, it);
+        });
+        allNepalNews = Array.from(dedup.values()).sort((a, b) => (b.ts || 0) - (a.ts || 0));
+        activeFeedCount = okCount;
+        lastNewsUpdatedAt = new Date();
+        try {
+          localStorage.setItem(NEWS_CACHE_KEY, JSON.stringify({
+            updatedAt: lastNewsUpdatedAt.getTime(),
+            activeFeedCount,
+            items: allNepalNews.slice(0, 60)
+          }));
+        } catch (_) {}
+      }
+
+      renderNepalTicker(allNepalNews);
+      renderNepalNews();
+      countdownSec = REFRESH_INTERVAL_SEC;
+      refreshNepalNewsBtn.disabled = false;
+    }
+
+    // Load cached news immediately if available, then live-fetch
+    try {
+      const cachedRaw = localStorage.getItem(NEWS_CACHE_KEY);
+      if (cachedRaw) {
+        const cached = JSON.parse(cachedRaw);
+        if (Array.isArray(cached.items) && cached.items.length) {
+          allNepalNews = cached.items;
+          activeFeedCount = cached.activeFeedCount || 0;
+          lastNewsUpdatedAt = cached.updatedAt ? new Date(cached.updatedAt) : null;
+          renderNepalTicker(allNepalNews);
+          renderNepalNews();
+        }
+      }
+    } catch (_) {}
+
+    document.querySelectorAll('.n-filter').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.n-filter').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        activeNewsSource = btn.dataset.nsource;
+        renderNepalNews();
+      });
+    });
+
+    btnOnly24h.addEventListener('click', () => {
+      onlyLast24h = !onlyLast24h;
+      btnOnly24h.classList.toggle('active', onlyLast24h);
+      renderNepalNews();
+    });
+
+    refreshNepalNewsBtn.addEventListener('click', loadNepal24hNews);
+
+    // Re-render news labels when language toggles
+    btnNe.addEventListener('click', () => setTimeout(renderNepalNews, 0));
+    btnEn.addEventListener('click', () => setTimeout(renderNepalNews, 0));
+
+    // 24-hour auto-refresh countdown (every 5 minutes)
+    setInterval(() => {
+      countdownSec--;
+      if (countdownSec <= 0) {
+        countdownSec = REFRESH_INTERVAL_SEC;
+        loadNepal24hNews();
+      }
+      const mm = String(Math.floor(countdownSec / 60)).padStart(2, '0');
+      const ss = String(countdownSec % 60).padStart(2, '0');
+      const isNe = document.body.classList.contains('lang-ne');
+      nepalNewsCountdown.textContent = isNe ? `• अर्को अटो-अपडेट: ${mm}:${ss}` : `• Next auto-update: ${mm}:${ss}`;
+    }, 1000);
+
+    loadNepal24hNews();
   </script>
 </body>
 </html>
