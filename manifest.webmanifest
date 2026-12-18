@@ -1,0 +1,16 @@
+{
+  "name": "नितेश पौडेल (Nitesh Paudel) — Official Portal & 24H Nepal News",
+  "short_name": "Nitesh Paudel",
+  "description": "Official personal and political profile of Nitesh Paudel (Central Committee Member, NCP) with 24-hour live Nepal news updates.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#0f294a",
+  "theme_color": "#0f294a",
+  "icons": [
+    {
+      "src": "./assets/profile-namaste.jpg",
+      "sizes": "512x512",
+      "type": "image/jpeg"
+    }
+  ]
+}
