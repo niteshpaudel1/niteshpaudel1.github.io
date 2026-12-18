@@ -801,6 +801,61 @@
       color: var(--crimson);
       text-decoration: underline;
     }
+    .contact-head-row {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+    .contact-avatar {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid var(--border);
+      background: linear-gradient(135deg, var(--primary), var(--crimson));
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 1.05rem;
+      flex-shrink: 0;
+    }
+    .freq-box {
+      background: linear-gradient(145deg, #fffbeb, #fef3c7);
+      border: 1px solid #fde68a;
+      border-left: 5px solid var(--accent);
+      border-radius: 14px;
+      padding: 0.9rem 1.05rem;
+      margin-bottom: 1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+    }
+    .freq-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.42rem 0.78rem;
+      border-radius: 999px;
+      background: #ffffff;
+      border: 1px solid #fcd34d;
+      color: #92400e;
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-decoration: none;
+    }
+    .freq-count-tag {
+      background: var(--crimson);
+      color: #fff;
+      border-radius: 999px;
+      padding: 0.08rem 0.45rem;
+      font-size: 0.7rem;
+      font-weight: 800;
+    }
+    .badge.personal {
+      background: #e0e7ff;
+      color: #3730a3;
+    }
     @media (max-width: 1080px) {
       .summary-digest-grid {
         grid-template-columns: repeat(2, 1fr);
@@ -1128,9 +1183,30 @@
 
       <div class="emergency-strip" id="emergencyHotlinesBar"></div>
 
-      <div class="toolbar" style="margin-bottom:1rem; justify-content:space-between; gap:0.75rem;">
-        <div class="filter-bar" id="securityFilterBar"></div>
-        <input type="search" id="securityContactSearch" placeholder="निकाय, नम्बर वा ईमेल खोज्नुहोस् (Police, Army, 100...)" style="width:270px;" />
+      <div class="freq-box" id="frequentContactsBox"></div>
+
+      <div class="toolbar" style="margin-bottom:1rem; flex-direction:column; align-items:stretch; gap:0.7rem;">
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:0.65rem;">
+          <div class="filter-bar" id="securityFilterBar"></div>
+          <div style="display:flex; flex-wrap:wrap; gap:0.5rem; align-items:center;">
+            <button type="button" class="btn-primary" style="background:var(--crimson);" id="btnOpenAddContact">
+              <span data-lang-block="ne">+ सम्पर्क थप्नुहोस्</span>
+              <span data-lang-block="en">+ Add Contact</span>
+            </button>
+            <button type="button" class="btn-primary" id="btnOpenImportContact">
+              <span data-lang-block="ne">📥 इम्पोर्ट / सेभ ब्याकअप</span>
+              <span data-lang-block="en">📥 Import / Backup</span>
+            </button>
+          </div>
+        </div>
+        <div style="display:flex; flex-wrap:wrap; gap:0.6rem; align-items:center; justify-content:space-between;">
+          <input type="search" id="securityContactSearch" placeholder="नाम, पद, जिल्ला, फोन, ईमेल वा वेबसाइट खोज्नुहोस्..." style="flex:1; min-width:240px;" />
+          <select id="contactSortSelect" aria-label="Sort Contacts" style="width:220px;">
+            <option value="frequent">⭐ धेरै सम्पर्क गरिएका पहिले (Most Frequent)</option>
+            <option value="personal">👤 मेरा निजी सम्पर्क पहिले (My Contacts)</option>
+            <option value="default">📋 डिफल्ट / श्रेणी अनुसार (Default)</option>
+          </select>
+        </div>
       </div>
       <div class="grid-3" id="securityContactsGrid" style="margin-bottom:1.25rem;"></div>
 
@@ -1297,6 +1373,127 @@
           </div>
           <div class="summary-status-msg" id="addCustomNewsStatus"></div>
         </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Add / Edit Personal & Official Contact Modal -->
+  <div class="reader-modal-backdrop" id="contactEditorModal" role="dialog" aria-modal="true" aria-labelledby="contactEditorTitle">
+    <div class="reader-modal" style="max-width:680px;">
+      <div class="reader-modal-head">
+        <div>
+          <h3 id="contactEditorTitle" data-lang-block="ne">👤 सम्पर्क थप्नुहोस् / अपडेट गर्नुहोस् (Photo, Email, Website &amp; All Sources)</h3>
+          <h3 data-lang-block="en">👤 Add / Update Contact (Photo, Email, Website &amp; Sources)</h3>
+        </div>
+        <button type="button" class="reader-close-btn" id="contactEditorCloseBtn">&times;</button>
+      </div>
+      <div class="reader-modal-body">
+        <form id="contactEditorForm" class="summary-editor-box" style="background:#ffffff; border:none; padding:0;">
+          <input type="hidden" id="editContactIdInput" />
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:0.65rem;">
+            <div>
+              <label style="font-size:0.82rem; font-weight:700; color:var(--primary); display:block; margin-bottom:0.2rem;">नाम / कार्यालय (Name) *</label>
+              <input type="text" id="contactNameInput" required placeholder="उदाहरण: रामबहादुर थापा / DSP / CDO..." />
+            </div>
+            <div>
+              <label style="font-size:0.82rem; font-weight:700; color:var(--primary); display:block; margin-bottom:0.2rem;">पद / भूमिका (Role / Org)</label>
+              <input type="text" id="contactRoleInput" placeholder="उदाहरण: इन्स्पेक्टर / वडा सचिव / निजी..." />
+            </div>
+          </div>
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:0.65rem;">
+            <div>
+              <label style="font-size:0.82rem; font-weight:700; color:var(--primary); display:block; margin-bottom:0.2rem;">श्रेणी (Category)</label>
+              <select id="contactGroupSelect">
+                <option value="personal">👤 मेरा निजी सम्पर्क (My Personal Contact)</option>
+                <option value="police">नेपाल प्रहरी / प्रदेश / जिल्ला प्रहरी</option>
+                <option value="army">नेपाली सेना (Nepal Army)</option>
+                <option value="apf">सशस्त्र प्रहरी (APF)</option>
+                <option value="moha">CDO / गृह / अख्तियार / सरकार</option>
+                <option value="cyber">NCSC / Cyber / SEBON</option>
+                <option value="helpline">आकस्मिक हेल्पलाइन (Helpline)</option>
+              </select>
+            </div>
+            <div>
+              <label style="font-size:0.82rem; font-weight:700; color:var(--primary); display:block; margin-bottom:0.2rem;">ठेगाना / जिल्ला (Address / District)</label>
+              <input type="text" id="contactAddressInput" placeholder="उदाहरण: कोटेश्वर, काठमाडौँ" />
+            </div>
+          </div>
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:0.65rem;">
+            <div>
+              <label style="font-size:0.82rem; font-weight:700; color:var(--primary); display:block; margin-bottom:0.2rem;">फोन नम्बरहरू (Comma separated)</label>
+              <input type="text" id="contactPhonesInput" placeholder="9851..., 01-4..." />
+            </div>
+            <div>
+              <label style="font-size:0.82rem; font-weight:700; color:var(--primary); display:block; margin-bottom:0.2rem;">ईमेलहरू (Comma separated)</label>
+              <input type="text" id="contactEmailsInput" placeholder="name@example.com, ..." />
+            </div>
+          </div>
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:0.65rem; align-items:end;">
+            <div>
+              <label style="font-size:0.82rem; font-weight:700; color:var(--primary); display:block; margin-bottom:0.2rem;">फोटो अपलोड (Upload Photo)</label>
+              <input type="file" id="contactPhotoFileInput" accept="image/*" />
+            </div>
+            <div>
+              <label style="font-size:0.82rem; font-weight:700; color:var(--primary); display:block; margin-bottom:0.2rem;">वा फोटो लिंक (Photo URL)</label>
+              <input type="url" id="contactPhotoUrlInput" placeholder="https://..." />
+            </div>
+          </div>
+          <div id="contactPhotoPreviewWrap" style="display:none; align-items:center; gap:0.65rem;">
+            <img id="contactPhotoPreviewImg" src="" alt="Preview" class="contact-avatar" />
+            <button type="button" class="summary-btn" id="btnClearContactPhoto">फोटो हटाउनुहोस्</button>
+          </div>
+          <div>
+            <label style="font-size:0.82rem; font-weight:700; color:var(--primary); display:block; margin-bottom:0.2rem;">मुख्य वेबसाइट (Main Website)</label>
+            <input type="url" id="contactWebsiteInput" placeholder="https://..." />
+          </div>
+          <div>
+            <label style="font-size:0.82rem; font-weight:700; color:var(--primary); display:block; margin-bottom:0.2rem;">सबै अतिरिक्त स्रोत / सोसल लिंक (All Sources — 1 per line: Label|URL or URL)</label>
+            <textarea id="contactSourcesInput" rows="3" placeholder="Facebook|https://facebook.com/...&#10;Portal|https://..."></textarea>
+          </div>
+          <div>
+            <label style="font-size:0.82rem; font-weight:700; color:var(--primary); display:block; margin-bottom:0.2rem;">नोट / विवरण (Notes)</label>
+            <textarea id="contactNotesInput" rows="2" placeholder="काम, विभाग वा अन्य विवरण..."></textarea>
+          </div>
+          <div class="summary-tools-bar">
+            <button type="submit" class="btn-primary">💾 सम्पर्क सेभ गर्नुहोस् (Save Privately in Browser)</button>
+            <button type="button" class="summary-btn" id="btnDeleteEditedContact" style="display:none; background:#fee2e2; color:#991b1b;">🗑️ डिलिट / रिसेट</button>
+          </div>
+          <div class="summary-status-msg" id="contactEditorStatus"></div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bulk Import / Export All Contacts Modal -->
+  <div class="reader-modal-backdrop" id="contactImportModal" role="dialog" aria-modal="true" aria-labelledby="contactImportTitle">
+    <div class="reader-modal" style="max-width:640px;">
+      <div class="reader-modal-head">
+        <div>
+          <h3 id="contactImportTitle" data-lang-block="ne">📥 सबै सम्पर्क इम्पोर्ट र ब्याकअप (VCF / CSV / Text / JSON)</h3>
+          <h3 data-lang-block="en">📥 Bulk Import &amp; Backup All Contacts</h3>
+        </div>
+        <button type="button" class="reader-close-btn" id="contactImportCloseBtn">&times;</button>
+      </div>
+      <div class="reader-modal-body">
+        <div class="summary-editor-box" style="background:#ffffff; border:none; padding:0;">
+          <p style="font-size:0.85rem; color:var(--muted);">
+            तपाईँको फोन/कम्प्युटरको <strong>.vcf (vCard)</strong>, <strong>.csv</strong> वा <strong>.json</strong> फाइल सिधै अपलोड गर्नुहोस्, वा तल प्रत्येक लाइनमा <code>नाम, फोन, ईमेल, वेबसाइट, नोट</code> लेखेर एकैपटक सबै सम्पर्क सेभ गर्नुहोस्। (सबै निजी सम्पर्क तपाईँकै ब्राउजरमा सुरक्षित रहन्छन्।)
+          </p>
+          <div>
+            <label style="font-size:0.82rem; font-weight:700; color:var(--primary); display:block; margin-bottom:0.2rem;">फाइलबाट इम्पोर्ट गर्नुहोस् (.vcf / .csv / .json)</label>
+            <input type="file" id="contactBulkFileInput" accept=".vcf,.csv,.txt,.json" />
+          </div>
+          <div>
+            <label style="font-size:0.82rem; font-weight:700; color:var(--primary); display:block; margin-bottom:0.2rem;">वा एकैपटक धेरै सम्पर्क पेस्ट गर्नुहोस् (प्रति लाइन १ सम्पर्क):</label>
+            <textarea id="contactBulkTextInput" rows="5" placeholder="Ram Thapa, 9851000000, ram@gmail.com, https://example.com, Kathmandu&#10;Sita Sharma, 9841000000, sita@gmail.com"></textarea>
+          </div>
+          <div class="summary-tools-bar">
+            <button type="button" class="btn-primary" id="btnRunBulkImport">📥 सबै सम्पर्क सेभ गर्नुहोस्</button>
+            <button type="button" class="summary-btn" id="btnExportContactsJson">⬇️ Backup JSON</button>
+            <button type="button" class="summary-btn wa" id="btnExportContactsVcf">⬇️ Export VCF</button>
+          </div>
+          <div class="summary-status-msg" id="contactImportStatus"></div>
+        </div>
       </div>
     </div>
   </div>
@@ -1767,155 +1964,520 @@
 
     const SECURITY_CONTACTS = [
       {
+        id: 'sec_nepal_police_hq',
         group: 'police',
         badgeNe: 'नेपाल प्रहरी',
         badgeEn: 'Nepal Police',
         nameNe: 'नेपाल प्रहरी प्रधान कार्यालय (Nepal Police HQ)',
         nameEn: 'Nepal Police Headquarters',
+        roleNe: 'राष्ट्रिय प्रहरी कन्ट्रोल तथा गुनासो',
+        roleEn: 'National Police Control & Complaints',
         hotline: '100 (Emergency) / 16600141516 (Toll-Free) / 1113 (Complaints)',
         phones: ['100', '16600141516', '1113', '01-5719821', '9851293000'],
         emails: ['ujurichhanbin@nepalpolice.gov.np', 'nepal.policecc@gmail.com'],
         addressNe: 'नक्साल, काठमाडौँ',
         addressEn: 'Naxal, Kathmandu',
-        url: 'https://www.nepalpolice.gov.np'
+        url: 'https://www.nepalpolice.gov.np',
+        sources: ['https://www.nepalpolice.gov.np']
       },
       {
+        id: 'sec_cyber_bureau',
         group: 'police',
         badgeNe: 'साइबर ब्युरो',
         badgeEn: 'Cyber Bureau',
         nameNe: 'नेपाल प्रहरी साइबर ब्युरो (Cyber Bureau)',
         nameEn: 'Nepal Police Cyber Bureau',
+        roleNe: '२४ घण्टे साइबर अपराध ड्युटी अफिसर',
+        roleEn: '24/7 Cyber Crime Duty Officer',
         hotline: '+977-1-5319044 (24/7 Duty Officer) / +977-9851286770',
         phones: ['+977-1-5319044', '+977-9851286770', '100'],
         emails: ['cyberbureau@nepalpolice.gov.np'],
         addressNe: 'भोटाहिटी, काठमाडौँ',
         addressEn: 'Bhotahity, Kathmandu',
-        url: 'https://cyberbureau.nepalpolice.gov.np/'
+        url: 'https://cyberbureau.nepalpolice.gov.np/',
+        sources: ['https://cyberbureau.nepalpolice.gov.np/', 'https://www.nepalpolice.gov.np']
       },
       {
+        id: 'sec_traffic_police',
         group: 'police',
         badgeNe: 'ट्राफिक प्रहरी',
         badgeEn: 'Traffic Police',
         nameNe: 'काठमाडौँ उपत्यका ट्राफिक प्रहरी कार्यालय',
         nameEn: 'Kathmandu Valley Traffic Police Office',
+        roleNe: 'ट्राफिक कन्ट्रोल र सडक सुरक्षा',
+        roleEn: 'Traffic Control & Road Safety',
         hotline: '103 (Traffic Control Hotline)',
         phones: ['103', '+977-1-5319641', '+977-1-4219641'],
         emails: ['vtpo@nepalpolice.gov.np'],
-        addressNe: 'बग्गीखाना / रामशाहपथ, काठमाडौँ',
+        addressNe: 'रामशाहपथ / बग्गीखाना, काठमाडौँ',
         addressEn: 'Ramshahpath, Kathmandu',
-        url: 'https://traffic.nepalpolice.gov.np'
+        url: 'https://traffic.nepalpolice.gov.np',
+        sources: ['https://traffic.nepalpolice.gov.np']
       },
       {
+        id: 'sec_valley_police',
+        group: 'police',
+        badgeNe: 'उपत्यका प्रहरी',
+        badgeEn: 'Valley Police',
+        nameNe: 'काठमाडौँ उपत्यका प्रहरी कार्यालय (रानीपोखरी)',
+        nameEn: 'Kathmandu Valley Police Office (Ranipokhari)',
+        roleNe: 'काठमाडौँ, ललितपुर र भक्तपुर समन्वय',
+        roleEn: 'Kathmandu, Lalitpur & Bhaktapur Police',
+        hotline: '+977-01-4269479 / 100',
+        phones: ['+977-01-4269479', '100'],
+        emails: ['mpco_account@nepalpolice.gov.np'],
+        addressNe: 'रानीपोखरी, काठमाडौँ',
+        addressEn: 'Ranipokhari, Kathmandu',
+        url: 'https://www.nepalpolice.gov.np',
+        sources: ['https://www.nepalpolice.gov.np']
+      },
+      {
+        id: 'sec_koshi_police',
+        group: 'police',
+        badgeNe: 'कोशी प्रदेश प्रहरी',
+        badgeEn: 'Koshi Police',
+        nameNe: 'कोशी प्रदेश प्रहरी कार्यालय (विराटनगर)',
+        nameEn: 'Koshi Province Police Office (Biratnagar)',
+        roleNe: 'कोशी प्रदेशका १४ जिल्ला प्रहरी समन्वय',
+        roleEn: 'All 14 Districts of Koshi Province',
+        hotline: '021-437001 / 100',
+        phones: ['021-437001', '100'],
+        emails: ['Koshi@nepalpolice.gov.np'],
+        addressNe: 'विराटनगर, मोरङ',
+        addressEn: 'Biratnagar, Morang',
+        url: 'https://koshi.nepalpolice.gov.np',
+        sources: ['https://koshi.nepalpolice.gov.np']
+      },
+      {
+        id: 'sec_madhesh_police',
+        group: 'police',
+        badgeNe: 'मधेश प्रदेश प्रहरी',
+        badgeEn: 'Madhesh Police',
+        nameNe: 'मधेश प्रदेश प्रहरी कार्यालय (जनकपुरधाम)',
+        nameEn: 'Madhesh Province Police Office (Janakpurdham)',
+        roleNe: 'मधेश प्रदेशका ८ जिल्ला प्रहरी समन्वय',
+        roleEn: 'All 8 Districts of Madhesh Province',
+        hotline: '100 / 16600141516',
+        phones: ['100', '16600141516'],
+        emails: ['madhesh_kapra@nepalpolice.gov.np'],
+        addressNe: 'जनकपुरधाम, धनुषा',
+        addressEn: 'Janakpurdham, Dhanusha',
+        url: 'https://madhesh.nepalpolice.gov.np',
+        sources: ['https://madhesh.nepalpolice.gov.np']
+      },
+      {
+        id: 'sec_bagmati_police',
+        group: 'police',
+        badgeNe: 'बागमती प्रदेश प्रहरी',
+        badgeEn: 'Bagmati Police',
+        nameNe: 'बागमती प्रदेश प्रहरी कार्यालय (हेटौँडा)',
+        nameEn: 'Bagmati Province Police Office (Hetauda)',
+        roleNe: 'बागमती प्रदेशका जिल्ला प्रहरी समन्वय',
+        roleEn: 'Bagmati Province Police Coordination',
+        hotline: '057-521499 / 9855090240',
+        phones: ['057-521499', '9855090240', '100'],
+        emails: ['bagmati@nepalpolice.gov.np'],
+        addressNe: 'हेटौँडा–११, मकवानपुर',
+        addressEn: 'Hetauda-11, Makwanpur',
+        url: 'https://bagmati.nepalpolice.gov.np',
+        sources: ['https://bagmati.nepalpolice.gov.np']
+      },
+      {
+        id: 'sec_gandaki_police',
+        group: 'police',
+        badgeNe: 'गण्डकी प्रदेश प्रहरी',
+        badgeEn: 'Gandaki Police',
+        nameNe: 'गण्डकी प्रदेश प्रहरी कार्यालय (पोखरा)',
+        nameEn: 'Gandaki Province Police Office (Pokhara)',
+        roleNe: 'गण्डकी प्रदेशका ११ जिल्ला प्रहरी समन्वय',
+        roleEn: 'All 11 Districts of Gandaki Province',
+        hotline: '061-452500 / 9856028433',
+        phones: ['061-452500', '9856028433', '100'],
+        emails: ['gandaki@nepalpolice.gov.np'],
+        addressNe: 'पोखरा–७, पार्दी, कास्की',
+        addressEn: 'Pokhara-7, Pardi, Kaski',
+        url: 'https://gandaki.nepalpolice.gov.np',
+        sources: ['https://gandaki.nepalpolice.gov.np']
+      },
+      {
+        id: 'sec_lumbini_police',
+        group: 'police',
+        badgeNe: 'लुम्बिनी प्रदेश प्रहरी',
+        badgeEn: 'Lumbini Police',
+        nameNe: 'लुम्बिनी प्रदेश प्रहरी कार्यालय (तुलसीपुर)',
+        nameEn: 'Lumbini Province Police Office (Tulsipur)',
+        roleNe: 'लुम्बिनी प्रदेशका १२ जिल्ला प्रहरी समन्वय',
+        roleEn: 'All 12 Districts of Lumbini Province',
+        hotline: '+977-082-523410 / 100',
+        phones: ['+977-082-523410', '100'],
+        emails: ['lumbini@nepalpolice.gov.np'],
+        addressNe: 'तुलसीपुर, दाङ',
+        addressEn: 'Tulsipur, Dang',
+        url: 'https://www.nepalpolice.gov.np',
+        sources: ['https://www.nepalpolice.gov.np']
+      },
+      {
+        id: 'sec_karnali_police',
+        group: 'police',
+        badgeNe: 'कर्णाली प्रदेश प्रहरी',
+        badgeEn: 'Karnali Police',
+        nameNe: 'कर्णाली प्रदेश प्रहरी कार्यालय (सुर्खेत)',
+        nameEn: 'Karnali Province Police Office (Surkhet)',
+        roleNe: 'कर्णाली प्रदेशका १० जिल्ला प्रहरी समन्वय',
+        roleEn: 'All 10 Districts of Karnali Province',
+        hotline: '+977-083-520811 / 100',
+        phones: ['+977-083-520811', '100'],
+        emails: ['kspo_admin@nepalpolice.gov.np', 'karnalispo_spokesperson@nepalpolice.gov.np'],
+        addressNe: 'वीरेन्द्रनगर, सुर्खेत',
+        addressEn: 'Birendranagar, Surkhet',
+        url: 'https://www.nepalpolice.gov.np',
+        sources: ['https://www.nepalpolice.gov.np']
+      },
+      {
+        id: 'sec_sudurpashchim_police',
+        group: 'police',
+        badgeNe: 'सुदूरपश्चिम प्रहरी',
+        badgeEn: 'Sudurpashchim Police',
+        nameNe: 'सुदूरपश्चिम प्रदेश प्रहरी कार्यालय (धनगढी)',
+        nameEn: 'Sudurpashchim Province Police Office (Dhangadhi)',
+        roleNe: 'सुदूरपश्चिमका ९ जिल्ला प्रहरी समन्वय',
+        roleEn: 'All 9 Districts of Sudurpashchim',
+        hotline: '+977-091-521103 / 100',
+        phones: ['+977-091-521103', '100'],
+        emails: ['spaschim_comm@nepalpolice.gov.np', 'sppo_spokesperson@nepalpolice.gov.np'],
+        addressNe: 'धनगढी, कैलाली',
+        addressEn: 'Dhangadhi, Kailali',
+        url: 'https://www.nepalpolice.gov.np',
+        sources: ['https://www.nepalpolice.gov.np']
+      },
+      {
+        id: 'sec_ktm_range',
+        group: 'police',
+        badgeNe: 'जिल्ला प्रहरी काठमाडौँ',
+        badgeEn: 'Kathmandu Police',
+        nameNe: 'जिल्ला प्रहरी परिसर, काठमाडौँ',
+        nameEn: 'District Police Range, Kathmandu',
+        roleNe: 'काठमाडौँ जिल्ला प्रहरी कन्ट्रोल',
+        roleEn: 'Kathmandu District Police Control',
+        hotline: '01-4290800 / 9851283012 / 100',
+        phones: ['01-4290800', '9851283012', '100'],
+        emails: [],
+        addressNe: 'भद्रकाली / काठमाडौँ',
+        addressEn: 'Kathmandu',
+        url: 'https://www.nepalpolice.gov.np',
+        sources: ['https://www.nepalpolice.gov.np']
+      },
+      {
+        id: 'sec_lalitpur_range',
+        group: 'police',
+        badgeNe: 'जिल्ला प्रहरी ललितपुर',
+        badgeEn: 'Lalitpur Police',
+        nameNe: 'जिल्ला प्रहरी परिसर, ललितपुर (जावलाखेल)',
+        nameEn: 'District Police Range, Lalitpur',
+        roleNe: 'ललितपुर जिल्ला प्रहरी कन्ट्रोल',
+        roleEn: 'Lalitpur District Police Control',
+        hotline: '01-5421350 / 9851283017',
+        phones: ['01-5421350', '9851283017', '100'],
+        emails: [],
+        addressNe: 'जावलाखेल, ललितपुर',
+        addressEn: 'Jawalakhel, Lalitpur',
+        url: 'https://www.nepalpolice.gov.np',
+        sources: ['https://www.nepalpolice.gov.np']
+      },
+      {
+        id: 'sec_bhaktapur_range',
+        group: 'police',
+        badgeNe: 'जिल्ला प्रहरी भक्तपुर',
+        badgeEn: 'Bhaktapur Police',
+        nameNe: 'जिल्ला प्रहरी परिसर, भक्तपुर',
+        nameEn: 'District Police Range, Bhaktapur',
+        roleNe: 'भक्तपुर जिल्ला प्रहरी कन्ट्रोल',
+        roleEn: 'Bhaktapur District Police Control',
+        hotline: '01-6611028 / 01-6614821 / 9851290976',
+        phones: ['01-6611028', '01-6614821', '9851290976'],
+        emails: ['bhaktapur@nepalpolice.gov.np'],
+        addressNe: 'भक्तपुर',
+        addressEn: 'Bhaktapur',
+        url: 'https://www.nepalpolice.gov.np',
+        sources: ['https://www.nepalpolice.gov.np']
+      },
+      {
+        id: 'sec_nepal_army',
         group: 'army',
         badgeNe: 'नेपाली सेना',
         badgeEn: 'Nepal Army',
         nameNe: 'नेपाली सेना जङ्गी अड्डा (Nepal Army HQ)',
         nameEn: 'Nepal Army Headquarters (Jangi Adda)',
+        roleNe: 'रक्षा तथा जनसम्पर्क निर्देशनालय',
+        roleEn: 'Directorate of Public Relations & HQ',
         hotline: '+977-1-5979000 / +977-1-5979568 (PR Directorate)',
         phones: ['+977-1-5979000', '+977-1-4269624', '+977-1-5979568'],
         emails: ['dte-dpr@nepalarmy.mil.np', 'dpr@nepalarmy.mil.np'],
         addressNe: 'भद्रकाली, काठमाडौँ',
         addressEn: 'Bhadrakali, Kathmandu',
-        url: 'https://www.nepalarmy.mil.np/'
+        url: 'https://www.nepalarmy.mil.np/',
+        sources: ['https://www.nepalarmy.mil.np/', 'https://www.mod.gov.np']
       },
       {
+        id: 'sec_apf_hq',
         group: 'apf',
         badgeNe: 'सशस्त्र प्रहरी (APF)',
         badgeEn: 'APF Nepal',
         nameNe: 'सशस्त्र प्रहरी बल नेपाल (APF Headquarters)',
         nameEn: 'Armed Police Force (APF) Nepal HQ',
+        roleNe: 'सीमा सुरक्षा, विपद् व्यवस्थापन र टोल-फ्री १११४',
+        roleEn: 'Border Security, Disaster Response & Hotline 1114',
         hotline: '1114 (Toll-Free) / 9851260730 (Border Security)',
         phones: ['1114', '+977-1-5249524', '01-5249211', '9851260730'],
         emails: ['info@apf.gov.np'],
         addressNe: 'हलचोक, स्वयम्भू, काठमाडौँ',
         addressEn: 'Halchowk, Swoyambhu, Kathmandu',
-        url: 'https://www.apf.gov.np'
+        url: 'https://www.apf.gov.np',
+        sources: ['https://www.apf.gov.np']
       },
       {
+        id: 'sec_moha_hq',
         group: 'moha',
         badgeNe: 'गृह मन्त्रालय',
         badgeEn: 'MoHA Nepal',
         nameNe: 'गृह मन्त्रालय (Ministry of Home Affairs)',
         nameEn: 'Ministry of Home Affairs (MoHA)',
+        roleNe: 'कन्ट्रोल रुम, ७७ जिल्ला प्रशासन (CDO) र गुनासो',
+        roleEn: 'Control Room, 77 DAOs (CDO) & Grievances',
         hotline: '1112 (Toll-Free Control Room)',
         phones: ['1112', '+977-1-4211208', '+977-1-4211214'],
         emails: ['control@moha.gov.np', 'gunaso@moha.gov.np'],
         addressNe: 'सिंहदरबार, काठमाडौँ',
         addressEn: 'Singhadurbar, Kathmandu',
-        url: 'https://moha.gov.np'
+        url: 'https://moha.gov.np',
+        sources: ['https://moha.gov.np']
       },
       {
+        id: 'sec_cdo_ktm',
+        group: 'moha',
+        badgeNe: 'CDO काठमाडौँ',
+        badgeEn: 'CDO Kathmandu',
+        nameNe: 'जिल्ला प्रशासन कार्यालय, काठमाडौँ (CDO Office)',
+        nameEn: 'District Administration Office (CDO), Kathmandu',
+        roleNe: 'नागरिकता, राहदानी, शान्ति सुरक्षा र मुद्दा फाँट',
+        roleEn: 'Citizenship, Security & Legal Desk',
+        hotline: '01-5971880',
+        phones: ['01-5971880'],
+        emails: ['daobabarmahal@gmail.com', 'mudda.daoktm@gmail.com', 'avilekh.daoktm@gmail.com'],
+        addressNe: 'बबरमहल, काठमाडौँ',
+        addressEn: 'Babarmahal, Kathmandu',
+        url: 'https://daokathmandu.moha.gov.np',
+        sources: ['https://daokathmandu.moha.gov.np', 'https://moha.gov.np']
+      },
+      {
+        id: 'sec_cdo_lalitpur',
+        group: 'moha',
+        badgeNe: 'CDO ललितपुर',
+        badgeEn: 'CDO Lalitpur',
+        nameNe: 'जिल्ला प्रशासन कार्यालय, ललितपुर (CDO Office)',
+        nameEn: 'District Administration Office (CDO), Lalitpur',
+        roleNe: 'दर्ता, सोधपुछ र प्रशासन',
+        roleEn: 'Registration & Administration',
+        hotline: '01-5423051 / 01-5421165',
+        phones: ['01-5423051', '01-5421165'],
+        emails: ['daolalitpur5@gmail.com', 'avilekh.daolalitpur@gmail.com'],
+        addressNe: 'मानभवन, ललितपुर',
+        addressEn: 'Manbhawan, Lalitpur',
+        url: 'https://daolalitpur.moha.gov.np',
+        sources: ['https://daolalitpur.moha.gov.np', 'https://moha.gov.np']
+      },
+      {
+        id: 'sec_cdo_bhaktapur',
+        group: 'moha',
+        badgeNe: 'CDO भक्तपुर',
+        badgeEn: 'CDO Bhaktapur',
+        nameNe: 'जिल्ला प्रशासन कार्यालय, भक्तपुर (CDO Office)',
+        nameEn: 'District Administration Office (CDO), Bhaktapur',
+        roleNe: 'जिल्ला प्रशासन र सुरक्षा समन्वय',
+        roleEn: 'District Administration & Security',
+        hotline: '01-6614437',
+        phones: ['01-6614437'],
+        emails: [],
+        addressNe: 'भक्तपुर',
+        addressEn: 'Bhaktapur',
+        url: 'https://daobhaktapur.moha.gov.np',
+        sources: ['https://daobhaktapur.moha.gov.np', 'https://moha.gov.np']
+      },
+      {
+        id: 'sec_ciaa',
         group: 'moha',
         badgeNe: 'अख्तियार (CIAA)',
         badgeEn: 'CIAA Nepal',
         nameNe: 'अख्तियार दुरुपयोग अनुसन्धान आयोग (CIAA)',
         nameEn: 'Commission for Investigation of Abuse of Authority (CIAA)',
+        roleNe: 'भ्रष्टाचार विरुद्ध उजुरी हटलाइन १०७',
+        roleEn: 'Anti-Corruption Complaint Hotline 107',
         hotline: '107 (Hotline) / 1660-01-22233 (Toll-Free)',
         phones: ['107', '1660-01-22233', '+977-1-5262151', '+977-1-5262119'],
         emails: ['ujuri@ciaa.gov.np', 'info@ciaa.gov.np'],
         addressNe: 'टङ्गाल, काठमाडौँ',
         addressEn: 'Tangal, Kathmandu',
-        url: 'https://ciaa.gov.np'
+        url: 'https://ciaa.gov.np',
+        sources: ['https://ciaa.gov.np']
       },
       {
+        id: 'sec_ncsc',
         group: 'cyber',
         badgeNe: 'NCSC नेपाल',
         badgeEn: 'NCSC Nepal',
         nameNe: 'राष्ट्रिय साइबर सुरक्षा केन्द्र (NCSC Nepal)',
         nameEn: 'National Cyber Security Center (NCSC Nepal)',
+        roleNe: 'राष्ट्रिय साइबर सुरक्षा तथा CERT समन्वय',
+        roleEn: 'National Cyber Security & CERT',
         hotline: '+977-1-5705842 / +977-1-5705282',
         phones: ['+977-1-5705842', '+977-1-5705282', '+977-1-4211130'],
         emails: ['info@ncsc.gov.np'],
         addressNe: 'सिंहदरबार, काठमाडौँ',
         addressEn: 'Singhadurbar, Kathmandu',
-        url: 'https://www.ncsc.gov.np'
+        url: 'https://www.ncsc.gov.np',
+        sources: ['https://www.ncsc.gov.np', 'https://npcert.org']
       },
       {
+        id: 'sec_hello_sarkar',
         group: 'moha',
         badgeNe: 'हेल्लो सरकार',
         badgeEn: 'Hello Sarkar',
         nameNe: 'हेल्लो सरकार — प्रधानमन्त्री कार्यालय (OPMCM)',
         nameEn: 'Hello Sarkar — OPMCM Citizen Grievance Desk',
+        roleNe: '२४ घण्टे नागरिक गुनासो सुनुवाइ',
+        roleEn: '24/7 Citizen Grievance Desk',
         hotline: '1111 (Toll-Free) / +977-9851145045 (WhatsApp/Viber)',
         phones: ['1111', '+977-9851145045', '+977-1-5970087'],
         emails: ['1111@nepal.gov.np'],
         addressNe: 'सिंहदरबार, काठमाडौँ',
         addressEn: 'Singhadurbar, Kathmandu',
-        url: 'https://gunaso.opmcm.gov.np'
+        url: 'https://gunaso.opmcm.gov.np',
+        sources: ['https://gunaso.opmcm.gov.np', 'https://www.opmcm.gov.np']
       },
       {
+        id: 'sec_sebon',
         group: 'cyber',
         badgeNe: 'SEBON नेपाल',
         badgeEn: 'SEBON Nepal',
         nameNe: 'नेपाल धितोपत्र बोर्ड (SEBON)',
         nameEn: 'Securities Board of Nepal (SEBON)',
+        roleNe: 'धितोपत्र तथा पुँजी बजार नियामक',
+        roleEn: 'Capital Market & Securities Regulator',
         hotline: '1660-01-44433 (Toll-Free) / +977-1-5254076 (Grievance)',
         phones: ['1660-01-44433', '+977-1-5254076', '+977-1-5254057'],
         emails: ['support@sebon.gov.np', 'gunaso@sebon.gov.np'],
         addressNe: 'खुमलटार, ललितपुर',
         addressEn: 'Khumaltar, Lalitpur',
-        url: 'https://www.sebon.gov.np'
+        url: 'https://www.sebon.gov.np',
+        sources: ['https://www.sebon.gov.np']
       },
       {
+        id: 'sec_helplines',
         group: 'helpline',
         badgeNe: 'आकस्मिक सेवा',
         badgeEn: 'Emergency Helplines',
         nameNe: 'पर्यटक प्रहरी, महिला, बालबालिका, दमकल र एम्बुलेन्स',
         nameEn: 'Tourist Police, Women, Child, Fire & Ambulance Helplines',
+        roleNe: 'देशभर २४ घण्टे आकस्मिक टोल-फ्री सेवा',
+        roleEn: '24/7 Nationwide Toll-Free Helplines',
         hotline: '1144 (Tourist) | 1145 (Women) | 1098 (Child) | 101 (Fire) | 102 (Ambulance)',
         phones: ['1144', '1145', '1098', '101', '102'],
         emails: [],
         addressNe: 'देशभर २४ घण्टे सेवा (नेपाल)',
         addressEn: '24/7 Nationwide Service (Nepal)',
-        url: 'https://www.nepalpolice.gov.np'
+        url: 'https://www.nepalpolice.gov.np',
+        sources: ['https://www.nepalpolice.gov.np']
       }
     ];
 
+    const CUSTOM_CONTACTS_KEY = 'np_portal_custom_contacts_v1';
+    const CONTACT_OVERRIDES_KEY = 'np_portal_contact_overrides_v1';
+    const CONTACT_FREQ_KEY = 'np_contact_freq_v1';
+    let currentEditorPhotoData = '';
+
+    function getContactFreqMap() {
+      return readJsonStore(CONTACT_FREQ_KEY, {});
+    }
+
+    function recordContactInteraction(contactId) {
+      if (!contactId) return;
+      const map = getContactFreqMap();
+      const cur = map[contactId] || { count: 0, lastAt: 0 };
+      map[contactId] = { count: cur.count + 1, lastAt: Date.now() };
+      writeJsonStore(CONTACT_FREQ_KEY, map);
+    }
+
+    function getAllMergedContacts() {
+      const overrides = readJsonStore(CONTACT_OVERRIDES_KEY, {});
+      const customList = readJsonStore(CUSTOM_CONTACTS_KEY, []);
+      const baseMapped = SECURITY_CONTACTS.map(c => {
+        const ov = overrides[c.id];
+        return ov ? { ...c, ...ov, isBuiltin: true } : { ...c, isBuiltin: true };
+      });
+      const customMapped = Array.isArray(customList) ? customList.map(c => ({ ...c, isBuiltin: false })) : [];
+      return [...customMapped, ...baseMapped];
+    }
+
+    function parseSourcesField(raw) {
+      if (!raw) return [];
+      return String(raw).split(/[\n,]+/).map(s => s.trim()).filter(Boolean).map(entry => {
+        if (entry.includes('|')) {
+          const idx = entry.indexOf('|');
+          return { label: entry.slice(0, idx).trim(), url: safeUrl(entry.slice(idx + 1).trim()) };
+        }
+        const u = safeUrl(entry);
+        let host = u.replace(/^https?:\/\//, '').split('/')[0];
+        return { label: host || 'Source', url: u };
+      });
+    }
+
+    function formatSourcesForTextarea(sources) {
+      if (!Array.isArray(sources)) return '';
+      return sources.map(s => typeof s === 'string' ? s : (s.label ? `${s.label}|${s.url}` : s.url)).join('\n');
+    }
+
+    function openContactEditor(contact = null) {
+      const modal = document.getElementById('contactEditorModal');
+      const statusEl = document.getElementById('contactEditorStatus');
+      const delBtn = document.getElementById('btnDeleteEditedContact');
+      statusEl.style.display = 'none';
+
+      document.getElementById('editContactIdInput').value = contact ? contact.id : '';
+      document.getElementById('contactNameInput').value = contact ? (contact.nameNe || contact.nameEn || '') : '';
+      document.getElementById('contactRoleInput').value = contact ? (contact.roleNe || contact.roleEn || '') : '';
+      document.getElementById('contactGroupSelect').value = contact ? (contact.group || 'personal') : 'personal';
+      document.getElementById('contactAddressInput').value = contact ? (contact.addressNe || contact.addressEn || '') : '';
+      document.getElementById('contactPhonesInput').value = contact && Array.isArray(contact.phones) ? contact.phones.join(', ') : '';
+      document.getElementById('contactEmailsInput').value = contact && Array.isArray(contact.emails) ? contact.emails.join(', ') : '';
+      document.getElementById('contactWebsiteInput').value = contact && contact.url && contact.url !== '#' ? contact.url : '';
+      document.getElementById('contactSourcesInput').value = contact ? formatSourcesForTextarea(contact.sources) : '';
+      document.getElementById('contactNotesInput').value = contact ? (contact.notes || '') : '';
+      document.getElementById('contactPhotoFileInput').value = '';
+      currentEditorPhotoData = contact && contact.photo ? contact.photo : '';
+      document.getElementById('contactPhotoUrlInput').value = (currentEditorPhotoData && !currentEditorPhotoData.startsWith('data:')) ? currentEditorPhotoData : '';
+
+      const prevWrap = document.getElementById('contactPhotoPreviewWrap');
+      const prevImg = document.getElementById('contactPhotoPreviewImg');
+      if (currentEditorPhotoData) {
+        prevImg.src = currentEditorPhotoData;
+        prevWrap.style.display = 'flex';
+      } else {
+        prevWrap.style.display = 'none';
+      }
+      delBtn.style.display = contact ? 'inline-flex' : 'none';
+      delBtn.textContent = (contact && contact.isBuiltin)
+        ? (isNe() ? '↺ डिफल्टमा रिसेट' : '↺ Reset to Default')
+        : (isNe() ? '🗑️ सम्पर्क डिलिट' : '🗑️ Delete Contact');
+      modal.classList.add('open');
+    }
+
     function renderSecurityContactsSection() {
       const hotBar = document.getElementById('emergencyHotlinesBar');
+      const freqBox = document.getElementById('frequentContactsBox');
       const bar = document.getElementById('securityFilterBar');
       const grid = document.getElementById('securityContactsGrid');
       const searchEl = document.getElementById('securityContactSearch');
+      const sortEl = document.getElementById('contactSortSelect');
       if (!bar || !grid || !hotBar) return;
 
       hotBar.replaceChildren();
@@ -1927,14 +2489,70 @@
         hotBar.appendChild(a);
       });
 
+      const allContacts = getAllMergedContacts();
+      const freqMap = getContactFreqMap();
+      const getCount = (c) => (freqMap[c.id] ? freqMap[c.id].count : 0);
+
+      // Most Frequently Contacted Detector Box
+      if (freqBox) {
+        freqBox.replaceChildren();
+        const topFreq = [...allContacts]
+          .filter(c => getCount(c) > 0)
+          .sort((a, b) => getCount(b) - getCount(a))
+          .slice(0, 6);
+
+        const fHead = document.createElement('div');
+        fHead.style.cssText = 'display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem;';
+        const fTitle = document.createElement('strong');
+        fTitle.style.color = '#92400e';
+        fTitle.style.fontSize = '0.88rem';
+        fTitle.textContent = isNe()
+          ? '⭐ धेरै सम्पर्क गरिएका (Auto-Detected Most Frequently Contacted):'
+          : '⭐ Most Frequently Contacted (Auto-Detected):';
+        fHead.appendChild(fTitle);
+        freqBox.appendChild(fHead);
+
+        const fRow = document.createElement('div');
+        fRow.style.cssText = 'display:flex; flex-wrap:wrap; gap:0.45rem;';
+        if (topFreq.length) {
+          topFreq.forEach(fc => {
+            const p = document.createElement('a');
+            p.className = 'freq-pill';
+            p.href = fc.phones && fc.phones.length ? `tel:${fc.phones[0].replace(/[^+\d]/g, '')}` : '#';
+            p.addEventListener('click', (ev) => {
+              if (!fc.phones || !fc.phones.length) { ev.preventDefault(); openContactEditor(fc); }
+              else { recordContactInteraction(fc.id); renderSecurityContactsSection(); }
+            });
+            const cntTag = document.createElement('span');
+            cntTag.className = 'freq-count-tag';
+            cntTag.textContent = `${getCount(fc)}x`;
+            p.appendChild(document.createTextNode(`📞 ${isNe() ? fc.nameNe : (fc.nameEn || fc.nameNe)} `));
+            p.appendChild(cntTag);
+            fRow.appendChild(p);
+          });
+        } else {
+          const hint = document.createElement('span');
+          hint.style.fontSize = '0.82rem';
+          hint.style.color = '#92400e';
+          hint.textContent = isNe()
+            ? 'कुनै पनि सम्पर्कमा कल, WhatsApp, ईमेल वा "+1 सम्पर्क" थिचेपछि यहाँ धेरै सम्पर्क गरिएका व्यक्तिहरू स्वतः देखिनेछन्।'
+            : 'Click Call, WhatsApp, Email, or "+1 Contacted" on any contact card — your most frequently contacted people will appear here automatically.';
+          fRow.appendChild(hint);
+        }
+        freqBox.appendChild(fRow);
+      }
+
+      const personalCount = allContacts.filter(c => c.group === 'personal').length;
       const secTabs = [
-        { key: 'all', ne: 'सबै सुरक्षा सम्पर्क (All)', en: 'All Contacts' },
-        { key: 'police', ne: 'नेपाल प्रहरी / ट्राफिक / साइबर', en: 'Police / Traffic / Cyber' },
-        { key: 'army', ne: 'नेपाली सेना (Nepal Army)', en: 'Nepal Army' },
-        { key: 'apf', ne: 'सशस्त्र प्रहरी (APF)', en: 'APF Nepal' },
-        { key: 'moha', ne: 'गृह / अख्तियार / हेल्लो सरकार', en: 'MoHA / CIAA / Hello Sarkar' },
+        { key: 'all', ne: `सबै (${allContacts.length})`, en: `All (${allContacts.length})` },
+        { key: 'frequent', ne: '⭐ धेरै सम्पर्क गरिएका', en: '⭐ Most Frequent' },
+        { key: 'personal', ne: `👤 मेरा निजी सम्पर्क (${personalCount})`, en: `👤 My Contacts (${personalCount})` },
+        { key: 'police', ne: 'प्रहरी / प्रदेश / जिल्ला', en: 'Police / Provinces' },
+        { key: 'army', ne: 'नेपाली सेना', en: 'Nepal Army' },
+        { key: 'apf', ne: 'सशस्त्र (APF)', en: 'APF' },
+        { key: 'moha', ne: 'CDO / गृह / अख्तियार', en: 'CDO / MoHA / CIAA' },
         { key: 'cyber', ne: 'NCSC / SEBON', en: 'NCSC / SEBON' },
-        { key: 'helpline', ne: 'आकस्मिक हेल्पलाइन', en: 'Emergency Helplines' }
+        { key: 'helpline', ne: 'हेल्पलाइन', en: 'Helplines' }
       ];
 
       bar.replaceChildren();
@@ -1948,19 +2566,33 @@
       });
 
       const q = (searchEl ? searchEl.value : '').trim().toLowerCase();
-      const matched = SECURITY_CONTACTS.filter(c => {
-        if (activeSecurityKey !== 'all' && c.group !== activeSecurityKey) return false;
+      let matched = allContacts.filter(c => {
+        if (activeSecurityKey === 'frequent') {
+          if (getCount(c) <= 0) return false;
+        } else if (activeSecurityKey !== 'all' && c.group !== activeSecurityKey) {
+          return false;
+        }
         if (!q) return true;
-        const hay = `${c.nameNe} ${c.nameEn} ${c.badgeNe} ${c.badgeEn} ${c.hotline} ${c.phones.join(' ')} ${c.emails.join(' ')} ${c.addressNe} ${c.addressEn}`.toLowerCase();
+        const srcTxt = formatSourcesForTextarea(c.sources);
+        const hay = `${c.nameNe} ${c.nameEn || ''} ${c.roleNe || ''} ${c.roleEn || ''} ${c.badgeNe || ''} ${c.badgeEn || ''} ${c.hotline || ''} ${(c.phones || []).join(' ')} ${(c.emails || []).join(' ')} ${c.addressNe || ''} ${c.addressEn || ''} ${c.url || ''} ${srcTxt} ${c.notes || ''}`.toLowerCase();
         return hay.includes(q);
       });
+
+      const sortMode = sortEl ? sortEl.value : 'frequent';
+      if (sortMode === 'frequent') {
+        matched.sort((a, b) => getCount(b) - getCount(a));
+      } else if (sortMode === 'personal') {
+        matched.sort((a, b) => (a.group === 'personal' ? -1 : 1) - (b.group === 'personal' ? -1 : 1));
+      }
 
       grid.replaceChildren();
       if (!matched.length) {
         const empty = document.createElement('div');
         empty.className = 'card';
         const p = document.createElement('p');
-        p.textContent = isNe() ? 'खोजिएको सुरक्षा सम्पर्क फेला परेन।' : 'No matching security contact found.';
+        p.textContent = isNe()
+          ? 'यस खण्डमा सम्पर्क फेला परेन — "+ सम्पर्क थप्नुहोस्" वा "📥 इम्पोर्ट" प्रयोग गरी आफ्नो सम्पर्क थप्नुहोस्।'
+          : 'No contacts matched here — use "+ Add Contact" or "📥 Import" to save your contacts.';
         empty.appendChild(p);
         grid.appendChild(empty);
         return;
@@ -1969,98 +2601,181 @@
       matched.forEach(c => {
         const card = document.createElement('article');
         card.className = 'card';
-        card.style.borderLeft = '4px solid var(--crimson)';
+        card.style.borderLeft = c.group === 'personal' ? '4px solid var(--primary)' : '4px solid var(--crimson)';
 
         const top = document.createElement('div');
         top.className = 'card-top';
+        const leftBadges = document.createElement('div');
+        leftBadges.style.cssText = 'display:flex; gap:0.35rem; align-items:center; flex-wrap:wrap;';
         const b = document.createElement('span');
-        b.className = 'badge security';
-        b.textContent = isNe() ? c.badgeNe : c.badgeEn;
+        b.className = c.group === 'personal' ? 'badge personal' : 'badge security';
+        b.textContent = isNe() ? (c.badgeNe || 'निजी सम्पर्क') : (c.badgeEn || 'Personal');
+        leftBadges.appendChild(b);
+
+        const cntVal = getCount(c);
+        if (cntVal > 0) {
+          const fb = document.createElement('span');
+          fb.className = 'freq-count-tag';
+          fb.textContent = `⭐ ${cntVal}x`;
+          leftBadges.appendChild(fb);
+        }
+
         const loc = document.createElement('span');
         loc.className = 'date-txt';
-        loc.textContent = isNe() ? c.addressNe : c.addressEn;
-        top.appendChild(b);
+        loc.textContent = isNe() ? (c.addressNe || '') : (c.addressEn || c.addressNe || '');
+        top.appendChild(leftBadges);
         top.appendChild(loc);
 
+        // Head row with Photo Avatar + Name + Role
+        const headRow = document.createElement('div');
+        headRow.className = 'contact-head-row';
+        const displayName = isNe() ? (c.nameNe || c.nameEn) : (c.nameEn || c.nameNe);
+        if (c.photo) {
+          const img = document.createElement('img');
+          img.className = 'contact-avatar';
+          img.src = c.photo;
+          img.alt = displayName;
+          img.onerror = () => { img.style.display = 'none'; };
+          headRow.appendChild(img);
+        } else {
+          const av = document.createElement('div');
+          av.className = 'contact-avatar';
+          av.textContent = (displayName || 'NP').trim().slice(0, 2).toUpperCase();
+          headRow.appendChild(av);
+        }
+        const nameCol = document.createElement('div');
         const h3 = document.createElement('h3');
-        h3.textContent = isNe() ? c.nameNe : c.nameEn;
+        h3.textContent = displayName;
+        nameCol.appendChild(h3);
+        const roleTxt = isNe() ? (c.roleNe || c.roleEn) : (c.roleEn || c.roleNe);
+        if (roleTxt) {
+          const rSpan = document.createElement('div');
+          rSpan.style.cssText = 'font-size:0.8rem; color:var(--muted); font-weight:600;';
+          rSpan.textContent = roleTxt;
+          nameCol.appendChild(rSpan);
+        }
+        headRow.appendChild(nameCol);
 
         const ul = document.createElement('ul');
         ul.className = 'contact-detail-list';
 
-        const liHot = document.createElement('li');
-        const hotLbl = document.createElement('strong');
-        hotLbl.textContent = isNe() ? 'हेल्पलाइन / मुख्य नम्बर: ' : 'Hotline / Main: ';
-        liHot.appendChild(hotLbl);
-        liHot.appendChild(document.createTextNode(c.hotline));
-        ul.appendChild(liHot);
+        if (c.hotline && c.hotline !== (c.phones || []).join(', ')) {
+          const liHot = document.createElement('li');
+          const hotLbl = document.createElement('strong');
+          hotLbl.textContent = isNe() ? 'हेल्पलाइन: ' : 'Hotline: ';
+          liHot.appendChild(hotLbl);
+          liHot.appendChild(document.createTextNode(c.hotline));
+          ul.appendChild(liHot);
+        }
 
-        const liPh = document.createElement('li');
-        const phLbl = document.createElement('strong');
-        phLbl.textContent = isNe() ? 'फोन (कल गर्न क्लिक): ' : 'Call: ';
-        liPh.appendChild(phLbl);
-        c.phones.forEach((ph, idx) => {
-          if (idx > 0) liPh.appendChild(document.createTextNode(' • '));
-          const pa = document.createElement('a');
-          pa.href = `tel:${ph.replace(/[^+\d]/g, '')}`;
-          pa.textContent = ph;
-          liPh.appendChild(pa);
-        });
-        ul.appendChild(liPh);
+        const phones = Array.isArray(c.phones) ? c.phones.filter(Boolean) : [];
+        if (phones.length) {
+          const liPh = document.createElement('li');
+          const phLbl = document.createElement('strong');
+          phLbl.textContent = isNe() ? 'फोन: ' : 'Phone: ';
+          liPh.appendChild(phLbl);
+          phones.forEach((ph, idx) => {
+            if (idx > 0) liPh.appendChild(document.createTextNode(' • '));
+            const pa = document.createElement('a');
+            pa.href = `tel:${ph.replace(/[^+\d]/g, '')}`;
+            pa.textContent = ph;
+            pa.addEventListener('click', () => { recordContactInteraction(c.id); setTimeout(renderSecurityContactsSection, 50); });
+            liPh.appendChild(pa);
+          });
+          ul.appendChild(liPh);
+        }
 
-        if (c.emails.length) {
+        const emails = Array.isArray(c.emails) ? c.emails.filter(Boolean) : [];
+        if (emails.length) {
           const liEm = document.createElement('li');
           const emLbl = document.createElement('strong');
           emLbl.textContent = isNe() ? 'ईमेल: ' : 'Email: ';
           liEm.appendChild(emLbl);
-          c.emails.forEach((em, idx) => {
+          emails.forEach((em, idx) => {
             if (idx > 0) liEm.appendChild(document.createTextNode(' • '));
             const ea = document.createElement('a');
             ea.href = `mailto:${em}`;
             ea.textContent = em;
+            ea.addEventListener('click', () => { recordContactInteraction(c.id); setTimeout(renderSecurityContactsSection, 50); });
             liEm.appendChild(ea);
           });
           ul.appendChild(liEm);
         }
 
+        if (c.notes) {
+          const liNote = document.createElement('li');
+          liNote.style.color = 'var(--muted)';
+          liNote.textContent = `📝 ${c.notes}`;
+          ul.appendChild(liNote);
+        }
+
+        // All Websites & Sources chips
+        const srcList = parseSourcesField(formatSourcesForTextarea(c.sources));
+        if (c.url && c.url !== '#' && !srcList.some(s => s.url === safeUrl(c.url))) {
+          srcList.unshift({ label: isNe() ? 'वेबसाइट' : 'Website', url: safeUrl(c.url) });
+        }
+        const srcChips = document.createElement('div');
+        srcChips.className = 'portal-chips';
+        srcChips.style.marginTop = '0.35rem';
+        srcList.forEach(s => {
+          if (!s.url || s.url === '#') return;
+          const sa = document.createElement('a');
+          sa.className = 'portal-chip';
+          sa.style.cssText = 'font-size:0.74rem; padding:0.25rem 0.6rem;';
+          sa.href = s.url;
+          sa.target = '_blank';
+          sa.rel = 'noopener noreferrer';
+          sa.textContent = `🔗 ${s.label} ↗`;
+          srcChips.appendChild(sa);
+        });
+
         const wrap = document.createElement('div');
         wrap.appendChild(top);
-        wrap.appendChild(h3);
+        wrap.appendChild(headRow);
         wrap.appendChild(ul);
+        if (srcChips.childElementCount) wrap.appendChild(srcChips);
 
-        const contactCopyTxt = `${isNe() ? c.nameNe : c.nameEn}\nHotline: ${c.hotline}\nPhones: ${c.phones.join(', ')}${c.emails.length ? '\nEmail: ' + c.emails.join(', ') : ''}\nAddress: ${isNe() ? c.addressNe : c.addressEn}\nWebsite: ${c.url}`;
+        const contactCopyTxt = `${displayName}${roleTxt ? ' (' + roleTxt + ')' : ''}${phones.length ? '\nPhone: ' + phones.join(', ') : ''}${emails.length ? '\nEmail: ' + emails.join(', ') : ''}${c.addressNe ? '\nAddress: ' + c.addressNe : ''}${c.url && c.url !== '#' ? '\nWebsite: ' + c.url : ''}${c.notes ? '\nNotes: ' + c.notes : ''}`;
 
         const foot = document.createElement('div');
         foot.className = 'card-foot';
 
-        const callBtn = document.createElement('a');
-        callBtn.className = 'summary-btn primary';
-        callBtn.href = `tel:${c.phones[0].replace(/[^+\d]/g, '')}`;
-        callBtn.textContent = `📞 ${c.phones[0]}`;
+        if (phones.length) {
+          const callBtn = document.createElement('a');
+          callBtn.className = 'summary-btn primary';
+          callBtn.href = `tel:${phones[0].replace(/[^+\d]/g, '')}`;
+          callBtn.textContent = `📞 ${phones[0]}`;
+          callBtn.addEventListener('click', () => { recordContactInteraction(c.id); setTimeout(renderSecurityContactsSection, 50); });
+          foot.appendChild(callBtn);
+        }
+
+        const logBtn = document.createElement('button');
+        logBtn.type = 'button';
+        logBtn.className = 'summary-btn';
+        logBtn.textContent = isNe() ? '⭐ +१ सम्पर्क' : '⭐ +1 Frequent';
+        logBtn.addEventListener('click', () => { recordContactInteraction(c.id); renderSecurityContactsSection(); });
+        foot.appendChild(logBtn);
+
+        const editBtn = document.createElement('button');
+        editBtn.type = 'button';
+        editBtn.className = 'summary-btn';
+        editBtn.textContent = isNe() ? '✏️ अपडेट' : '✏️ Edit';
+        editBtn.addEventListener('click', () => openContactEditor(c));
+        foot.appendChild(editBtn);
 
         const cpBtn = document.createElement('button');
         cpBtn.type = 'button';
         cpBtn.className = 'summary-btn';
         cpBtn.textContent = isNe() ? '📋 कपी' : '📋 Copy';
-        cpBtn.addEventListener('click', () => copyTextWithFeedback(cpBtn, contactCopyTxt));
+        cpBtn.addEventListener('click', () => { recordContactInteraction(c.id); copyTextWithFeedback(cpBtn, contactCopyTxt); setTimeout(renderSecurityContactsSection, 150); });
+        foot.appendChild(cpBtn);
 
         const waBtn = document.createElement('button');
         waBtn.type = 'button';
         waBtn.className = 'summary-btn wa';
         waBtn.textContent = '💬 WA';
-        waBtn.addEventListener('click', () => openWaShare(contactCopyTxt));
-
-        const webA = document.createElement('a');
-        webA.className = 'date-txt';
-        webA.href = safeUrl(c.url);
-        webA.target = '_blank';
-        webA.rel = 'noopener noreferrer';
-        webA.textContent = isNe() ? 'वेबसाइट ↗' : 'Site ↗';
-
-        foot.appendChild(callBtn);
-        foot.appendChild(cpBtn);
+        waBtn.addEventListener('click', () => { recordContactInteraction(c.id); openWaShare(contactCopyTxt); renderSecurityContactsSection(); });
         foot.appendChild(waBtn);
-        foot.appendChild(webA);
 
         card.appendChild(wrap);
         card.appendChild(foot);
@@ -2608,6 +3323,8 @@
       if (e.key === 'Escape') {
         document.getElementById('noticeReaderModal').classList.remove('open');
         document.getElementById('addCustomNewsModal').classList.remove('open');
+        document.getElementById('contactEditorModal').classList.remove('open');
+        document.getElementById('contactImportModal').classList.remove('open');
       }
     });
 
@@ -3051,6 +3768,266 @@
       if (ktmMatch) selectWardMunicipality(ktmMatch.id, 32);
     });
     document.getElementById('securityContactSearch').addEventListener('input', renderSecurityContactsSection);
+    document.getElementById('contactSortSelect').addEventListener('change', renderSecurityContactsSection);
+    document.getElementById('btnOpenAddContact').addEventListener('click', () => openContactEditor(null));
+    document.getElementById('contactEditorCloseBtn').addEventListener('click', () => document.getElementById('contactEditorModal').classList.remove('open'));
+    document.getElementById('contactEditorModal').addEventListener('click', (e) => {
+      if (e.target.id === 'contactEditorModal') e.target.classList.remove('open');
+    });
+    document.getElementById('btnOpenImportContact').addEventListener('click', () => {
+      document.getElementById('contactImportStatus').style.display = 'none';
+      document.getElementById('contactImportModal').classList.add('open');
+    });
+    document.getElementById('contactImportCloseBtn').addEventListener('click', () => document.getElementById('contactImportModal').classList.remove('open'));
+    document.getElementById('contactImportModal').addEventListener('click', (e) => {
+      if (e.target.id === 'contactImportModal') e.target.classList.remove('open');
+    });
+
+    // Photo upload -> compressed 160x160 JPEG DataURL for fast localStorage saving
+    document.getElementById('contactPhotoFileInput').addEventListener('change', (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        const img = new Image();
+        img.onload = () => {
+          const size = 160;
+          const canvas = document.createElement('canvas');
+          canvas.width = size;
+          canvas.height = size;
+          const ctx = canvas.getContext('2d');
+          const minSide = Math.min(img.width, img.height);
+          const sx = (img.width - minSide) / 2;
+          const sy = (img.height - minSide) / 2;
+          ctx.drawImage(img, sx, sy, minSide, minSide, 0, 0, size, size);
+          currentEditorPhotoData = canvas.toDataURL('image/jpeg', 0.82);
+          document.getElementById('contactPhotoPreviewImg').src = currentEditorPhotoData;
+          document.getElementById('contactPhotoPreviewWrap').style.display = 'flex';
+        };
+        img.src = reader.result;
+      };
+      reader.readAsDataURL(file);
+    });
+
+    document.getElementById('contactPhotoUrlInput').addEventListener('input', (e) => {
+      const val = e.target.value.trim();
+      if (val) {
+        currentEditorPhotoData = val;
+        document.getElementById('contactPhotoPreviewImg').src = val;
+        document.getElementById('contactPhotoPreviewWrap').style.display = 'flex';
+      }
+    });
+
+    document.getElementById('btnClearContactPhoto').addEventListener('click', () => {
+      currentEditorPhotoData = '';
+      document.getElementById('contactPhotoFileInput').value = '';
+      document.getElementById('contactPhotoUrlInput').value = '';
+      document.getElementById('contactPhotoPreviewWrap').style.display = 'none';
+    });
+
+    document.getElementById('contactEditorForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const existingId = document.getElementById('editContactIdInput').value.trim();
+      const name = document.getElementById('contactNameInput').value.trim();
+      if (!name) return;
+      const role = document.getElementById('contactRoleInput').value.trim();
+      const group = document.getElementById('contactGroupSelect').value || 'personal';
+      const address = document.getElementById('contactAddressInput').value.trim();
+      const phones = document.getElementById('contactPhonesInput').value.split(',').map(x => x.trim()).filter(Boolean);
+      const emails = document.getElementById('contactEmailsInput').value.split(',').map(x => x.trim()).filter(Boolean);
+      const url = document.getElementById('contactWebsiteInput').value.trim() || '#';
+      const sources = parseSourcesField(document.getElementById('contactSourcesInput').value);
+      const notes = document.getElementById('contactNotesInput').value.trim();
+      const photo = currentEditorPhotoData || '';
+
+      const isBuiltin = existingId && SECURITY_CONTACTS.some(c => c.id === existingId);
+      const badgeMap = {
+        personal: ['निजी सम्पर्क', 'Personal'],
+        police: ['प्रहरी सम्पर्क', 'Police'],
+        army: ['नेपाली सेना', 'Nepal Army'],
+        apf: ['सशस्त्र (APF)', 'APF'],
+        moha: ['CDO / सरकार', 'CDO / Gov'],
+        cyber: ['NCSC / SEBON', 'NCSC / SEBON'],
+        helpline: ['हेल्पलाइन', 'Helpline']
+      };
+      const bg = badgeMap[group] || badgeMap.personal;
+
+      if (isBuiltin) {
+        const overrides = readJsonStore(CONTACT_OVERRIDES_KEY, {});
+        overrides[existingId] = {
+          nameNe: name, nameEn: name, roleNe: role, roleEn: role, group,
+          addressNe: address, addressEn: address, phones, emails, url, sources, notes, photo
+        };
+        writeJsonStore(CONTACT_OVERRIDES_KEY, overrides);
+      } else {
+        const customList = readJsonStore(CUSTOM_CONTACTS_KEY, []);
+        const rec = {
+          id: existingId || ('usr_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6)),
+          group, badgeNe: bg[0], badgeEn: bg[1],
+          nameNe: name, nameEn: name, roleNe: role, roleEn: role,
+          hotline: phones.join(' / '), phones, emails,
+          addressNe: address, addressEn: address, url, sources, notes, photo
+        };
+        const idx = existingId ? customList.findIndex(x => x.id === existingId) : -1;
+        if (idx >= 0) customList[idx] = rec; else customList.unshift(rec);
+        writeJsonStore(CUSTOM_CONTACTS_KEY, customList);
+      }
+
+      const st = document.getElementById('contactEditorStatus');
+      st.textContent = isNe() ? '✓ सम्पर्क सफलतापूर्वक सेभ भयो!' : '✓ Contact saved privately in your browser!';
+      st.style.display = 'block';
+      renderSecurityContactsSection();
+      setTimeout(() => document.getElementById('contactEditorModal').classList.remove('open'), 650);
+    });
+
+    document.getElementById('btnDeleteEditedContact').addEventListener('click', () => {
+      const existingId = document.getElementById('editContactIdInput').value.trim();
+      if (!existingId) return;
+      if (SECURITY_CONTACTS.some(c => c.id === existingId)) {
+        const overrides = readJsonStore(CONTACT_OVERRIDES_KEY, {});
+        delete overrides[existingId];
+        writeJsonStore(CONTACT_OVERRIDES_KEY, overrides);
+      } else {
+        const customList = readJsonStore(CUSTOM_CONTACTS_KEY, []).filter(x => x.id !== existingId);
+        writeJsonStore(CUSTOM_CONTACTS_KEY, customList);
+      }
+      document.getElementById('contactEditorModal').classList.remove('open');
+      renderSecurityContactsSection();
+    });
+
+    function parseAndSaveBulkContacts(rawText) {
+      const txt = String(rawText || '').trim();
+      if (!txt) return 0;
+      const customList = readJsonStore(CUSTOM_CONTACTS_KEY, []);
+      const added = [];
+
+      if (txt.startsWith('[') || txt.startsWith('{')) {
+        try {
+          const parsed = JSON.parse(txt);
+          const arr = Array.isArray(parsed) ? parsed : (parsed.contacts || []);
+          arr.forEach(item => {
+            if (item && (item.nameNe || item.name || item.nameEn)) {
+              added.push({
+                id: 'usr_' + Date.now() + '_' + Math.random().toString(36).slice(2, 7),
+                group: item.group || 'personal',
+                badgeNe: item.badgeNe || 'निजी सम्पर्क',
+                badgeEn: item.badgeEn || 'Personal',
+                nameNe: item.nameNe || item.name || item.nameEn,
+                nameEn: item.nameEn || item.name || item.nameNe,
+                roleNe: item.roleNe || item.role || '',
+                roleEn: item.roleEn || item.role || '',
+                phones: Array.isArray(item.phones) ? item.phones : (item.phone ? [String(item.phone)] : []),
+                emails: Array.isArray(item.emails) ? item.emails : (item.email ? [String(item.email)] : []),
+                url: item.url || '#',
+                sources: Array.isArray(item.sources) ? item.sources : [],
+                addressNe: item.addressNe || item.address || '',
+                addressEn: item.addressEn || item.address || '',
+                notes: item.notes || '',
+                photo: item.photo || ''
+              });
+            }
+          });
+        } catch (_) {}
+      } else if (/BEGIN:VCARD/i.test(txt)) {
+        const blocks = txt.split(/END:VCARD/i);
+        blocks.forEach(blk => {
+          const fnMatch = blk.match(/^FN[^:]*:(.+)$/im);
+          if (!fnMatch) return;
+          const name = fnMatch[1].trim();
+          const phones = Array.from(blk.matchAll(/^TEL[^:]*:(.+)$/gim)).map(m => m[1].trim());
+          const emails = Array.from(blk.matchAll(/^EMAIL[^:]*:(.+)$/gim)).map(m => m[1].trim());
+          const orgMatch = blk.match(/^ORG[^:]*:(.+)$/im);
+          const urlMatch = blk.match(/^URL[^:]*:(.+)$/im);
+          const noteMatch = blk.match(/^NOTE[^:]*:(.+)$/im);
+          added.push({
+            id: 'usr_' + Date.now() + '_' + Math.random().toString(36).slice(2, 7),
+            group: 'personal', badgeNe: 'निजी सम्पर्क', badgeEn: 'Personal',
+            nameNe: name, nameEn: name,
+            roleNe: orgMatch ? orgMatch[1].replace(/;/g, ' ').trim() : '',
+            roleEn: orgMatch ? orgMatch[1].replace(/;/g, ' ').trim() : '',
+            phones, emails,
+            url: urlMatch ? urlMatch[1].trim() : '#',
+            sources: urlMatch ? [urlMatch[1].trim()] : [],
+            addressNe: '', addressEn: '',
+            notes: noteMatch ? noteMatch[1].trim() : '', photo: ''
+          });
+        });
+      } else {
+        txt.split(/\r?\n/).map(l => l.trim()).filter(Boolean).forEach(line => {
+          const cols = line.split(/[,\t|]/).map(c => c.trim());
+          if (!cols[0] || /^(name|नाम)$/i.test(cols[0])) return;
+          const phones = [];
+          const emails = [];
+          let url = '#';
+          const notes = [];
+          cols.slice(1).forEach(val => {
+            if (!val) return;
+            if (/@/.test(val)) emails.push(val);
+            else if (/^https?:\/\//i.test(val) || /\.(com|org|net|gov|np)\b/i.test(val)) url = safeUrl(val);
+            else if (/[0-9]{3,}/.test(val)) phones.push(val);
+            else notes.push(val);
+          });
+          added.push({
+            id: 'usr_' + Date.now() + '_' + Math.random().toString(36).slice(2, 7),
+            group: 'personal', badgeNe: 'निजी सम्पर्क', badgeEn: 'Personal',
+            nameNe: cols[0], nameEn: cols[0], roleNe: '', roleEn: '',
+            phones, emails, url, sources: url !== '#' ? [url] : [],
+            addressNe: '', addressEn: '', notes: notes.join(' • '), photo: ''
+          });
+        });
+      }
+
+      if (added.length) {
+        writeJsonStore(CUSTOM_CONTACTS_KEY, [...added, ...customList]);
+        renderSecurityContactsSection();
+      }
+      return added.length;
+    }
+
+    document.getElementById('contactBulkFileInput').addEventListener('change', (e) => {
+      const f = e.target.files && e.target.files[0];
+      if (!f) return;
+      const r = new FileReader();
+      r.onload = () => {
+        document.getElementById('contactBulkTextInput').value = r.result;
+      };
+      r.readAsText(f);
+    });
+
+    document.getElementById('btnRunBulkImport').addEventListener('click', () => {
+      const count = parseAndSaveBulkContacts(document.getElementById('contactBulkTextInput').value);
+      const st = document.getElementById('contactImportStatus');
+      st.textContent = count
+        ? (isNe() ? `✓ ${count} ओटा सम्पर्क सफलतापूर्वक सेभ गरियो!` : `✓ Imported & saved ${count} contacts!`)
+        : (isNe() ? 'कृपया मान्य सम्पर्क विवरण पेस्ट वा फाइल छान्नुहोस्।' : 'Please paste valid contacts or select a file.');
+      st.style.display = 'block';
+    });
+
+    document.getElementById('btnExportContactsJson').addEventListener('click', () => {
+      const data = JSON.stringify(getAllMergedContacts(), null, 2);
+      const blob = new Blob([data], { type: 'application/json' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'nepal-contacts-backup.json';
+      a.click();
+    });
+
+    document.getElementById('btnExportContactsVcf').addEventListener('click', () => {
+      const vcf = getAllMergedContacts().map(c => {
+        const lines = ['BEGIN:VCARD', 'VERSION:3.0', `FN:${c.nameNe || c.nameEn}`];
+        (c.phones || []).forEach(p => lines.push(`TEL:${p}`));
+        (c.emails || []).forEach(e => lines.push(`EMAIL:${e}`));
+        if (c.url && c.url !== '#') lines.push(`URL:${c.url}`);
+        if (c.notes) lines.push(`NOTE:${c.notes}`);
+        lines.push('END:VCARD');
+        return lines.join('\r\n');
+      }).join('\r\n');
+      const blob = new Blob([vcf], { type: 'text/vcard' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'nepal-contacts-backup.vcf';
+      a.click();
+    });
 
     function renderAll() {
       populateProvinceAndCategoryFilters();
