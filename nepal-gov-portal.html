@@ -6,6 +6,8 @@
   <title>नेपाल सरकार, ७ प्रदेश, ७५३ नगरपालिका, वडा र निर्वाचन आयोग पोर्टल | Nepal Civic Portal</title>
   <meta name="description" content="नेपाल सरकार, ७ प्रदेश, ७७ जिल्ला, ७५३ स्थानीय तह (नगरपालिका/गाउँपालिका), ६,७४३ वडा र निर्वाचन आयोग नेपाल (election.gov.np) का आधिकारिक वेबसाइट र ताजा सूचनाहरूको एकीकृत पोर्टल।" />
   <meta name="theme-color" content="#0f294a" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <link rel="manifest" href="./manifest-portal.webmanifest" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f294a'/%3E%3Ctext x='50%25' y='56%25' text-anchor='middle' dominant-baseline='middle' fill='white' font-family='Segoe UI,Arial,sans-serif' font-weight='800' font-size='26'%3ENP%3C/text%3E%3C/svg%3E" />
   <style>
     :root {
@@ -876,6 +878,436 @@
         grid-template-columns: 1fr;
       }
     }
+
+    /* Header utility buttons & Hero Global Search bar */
+    .hdr-tool-btn {
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      color: #ffffff;
+      border-radius: 999px;
+      padding: 0.34rem 0.72rem;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      white-space: nowrap;
+      transition: background 0.15s;
+    }
+    .hdr-tool-btn:hover {
+      background: rgba(255, 255, 255, 0.24);
+    }
+    .offline-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 0.26rem 0.62rem;
+      border-radius: 999px;
+      background: rgba(16, 185, 129, 0.2);
+      color: #a7f3d0;
+      border: 1px solid rgba(16, 185, 129, 0.45);
+      white-space: nowrap;
+    }
+    .offline-pill.offline {
+      background: rgba(239, 68, 68, 0.25);
+      color: #fecaca;
+      border-color: rgba(239, 68, 68, 0.5);
+    }
+    .hero-search-trigger {
+      margin-top: 1.15rem;
+      width: 100%;
+      max-width: 760px;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.34);
+      backdrop-filter: blur(8px);
+      color: #f8fafc;
+      border-radius: 999px;
+      padding: 0.75rem 1.15rem;
+      font-size: 0.94rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      text-align: left;
+      transition: transform 0.15s, background 0.15s, border-color 0.15s;
+    }
+    .hero-search-trigger:hover {
+      background: rgba(255, 255, 255, 0.22);
+      border-color: rgba(255, 255, 255, 0.6);
+      transform: translateY(-1px);
+    }
+    .cmd-kbd {
+      background: rgba(15, 23, 42, 0.55);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      border-radius: 6px;
+      padding: 0.16rem 0.48rem;
+      font-size: 0.74rem;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      color: #e2e8f0;
+      white-space: nowrap;
+    }
+
+    /* Pinned Wards & Saved Notices Watchlist */
+    .pinned-watchlist-box {
+      background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%);
+      border: 1px solid #fcd34d;
+      border-radius: 16px;
+      padding: 1rem 1.15rem;
+      margin-bottom: 1.4rem;
+      box-shadow: var(--shadow);
+    }
+    .pinned-watchlist-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.6rem;
+      margin-bottom: 0.65rem;
+    }
+    .pinned-watchlist-head h3 {
+      margin: 0;
+      font-size: 1rem;
+      color: #92400e;
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+    .pin-chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      align-items: center;
+    }
+    .pin-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      background: #ffffff;
+      border: 1px solid #f59e0b;
+      color: #78350f;
+      border-radius: 999px;
+      padding: 0.34rem 0.75rem;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      max-width: 100%;
+    }
+    .pin-chip:hover {
+      background: #fef9c3;
+    }
+    .pin-chip.notice-pin {
+      border-color: #93c5fd;
+      color: #1e3a8a;
+    }
+    .pin-chip.notice-pin:hover {
+      background: #eff6ff;
+    }
+    .pin-chip-del {
+      background: rgba(0, 0, 0, 0.08);
+      border: none;
+      border-radius: 50%;
+      width: 18px;
+      height: 18px;
+      line-height: 18px;
+      text-align: center;
+      font-size: 0.75rem;
+      cursor: pointer;
+      color: inherit;
+      padding: 0;
+    }
+    .summary-btn.pinned {
+      background: #fef3c7;
+      border-color: #f59e0b;
+      color: #92400e;
+    }
+
+    /* Live Civic Activity Visual Breakdown Strip */
+    .civic-analytics-strip {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 1rem 1.15rem;
+      margin-bottom: 1.25rem;
+      box-shadow: var(--shadow);
+    }
+    .civic-analytics-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.65rem;
+      margin-bottom: 0.75rem;
+    }
+    .civic-analytics-top h3 {
+      margin: 0;
+      font-size: 0.96rem;
+      color: var(--primary);
+    }
+    .analytics-bars-wrap {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 0.6rem 1.1rem;
+    }
+    .analytics-bar-row {
+      cursor: pointer;
+      padding: 0.25rem 0.4rem;
+      border-radius: 8px;
+      transition: background 0.15s;
+    }
+    .analytics-bar-row:hover {
+      background: #f1f5f9;
+    }
+    .analytics-bar-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 0.24rem;
+    }
+    .analytics-bar-track {
+      height: 8px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .analytics-bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      transition: width 0.35s ease;
+    }
+
+    /* Global Ctrl+K Command Palette Modal */
+    .cmd-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.72);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: flex-start;
+      justify-content: center;
+      padding: 7vh 1rem 1rem;
+      z-index: 250;
+    }
+    .cmd-modal-backdrop.open {
+      display: flex;
+    }
+    .cmd-modal {
+      background: var(--card);
+      width: 100%;
+      max-width: 780px;
+      border-radius: 18px;
+      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.4);
+      border: 1px solid var(--border);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      max-height: 82vh;
+    }
+    .cmd-input-row {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      padding: 0.85rem 1.1rem;
+      border-bottom: 1px solid var(--border);
+      background: #f8fafc;
+    }
+    .cmd-input-row input {
+      flex: 1;
+      border: none;
+      background: transparent;
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--text);
+      outline: none;
+    }
+    .cmd-results {
+      overflow-y: auto;
+      padding: 0.75rem 1rem 1rem;
+    }
+    .cmd-group-label {
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+      margin: 0.65rem 0 0.35rem;
+    }
+    .cmd-item {
+      width: 100%;
+      text-align: left;
+      background: transparent;
+      border: 1px solid transparent;
+      border-radius: 10px;
+      padding: 0.55rem 0.75rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      color: var(--text);
+      margin-bottom: 0.25rem;
+    }
+    .cmd-item:hover,
+    .cmd-item.selected {
+      background: #eff6ff;
+      border-color: #bfdbfe;
+    }
+    .cmd-item-sub {
+      font-size: 0.76rem;
+      color: var(--muted);
+      display: block;
+    }
+    .cmd-item-badge {
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 0.16rem 0.5rem;
+      border-radius: 999px;
+      background: #e2e8f0;
+      color: #334155;
+      white-space: nowrap;
+    }
+
+    /* Floating Quick Bar */
+    .floating-portal-bar {
+      position: fixed;
+      right: 16px;
+      bottom: 18px;
+      z-index: 120;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      background: rgba(15, 41, 74, 0.92);
+      backdrop-filter: blur(8px);
+      padding: 0.45rem 0.6rem;
+      border-radius: 999px;
+      box-shadow: 0 12px 28px rgba(15, 23, 42, 0.32);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+    }
+    .float-btn {
+      background: rgba(255, 255, 255, 0.14);
+      border: none;
+      color: #ffffff;
+      border-radius: 999px;
+      padding: 0.38rem 0.72rem;
+      font-size: 0.76rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .float-btn:hover {
+      background: rgba(255, 255, 255, 0.28);
+    }
+
+    /* Dark Mode Theme */
+    body.dark-mode {
+      --bg: #0b1120;
+      --card: #111827;
+      --text: #e2e8f0;
+      --muted: #94a3b8;
+      --border: #1e293b;
+      --primary: #60a5fa;
+      --primary-light: #1e3a8a;
+      --shadow: 0 10px 26px rgba(0, 0, 0, 0.45);
+    }
+    body.dark-mode .toolbar,
+    body.dark-mode .card,
+    body.dark-mode .ward-panel,
+    body.dark-mode .province-explorer-panel,
+    body.dark-mode .civic-analytics-strip,
+    body.dark-mode .summary-digest-card,
+    body.dark-mode .reader-modal,
+    body.dark-mode .cmd-modal,
+    body.dark-mode .custom-summary-box,
+    body.dark-mode .ward-summary-panel,
+    body.dark-mode .freq-box {
+      background: #111827;
+      border-color: #1f2937;
+      color: #e2e8f0;
+    }
+    body.dark-mode .pinned-watchlist-box {
+      background: linear-gradient(135deg, #1f1910 0%, #271e10 100%);
+      border-color: #92400e;
+    }
+    body.dark-mode .pinned-watchlist-head h3 {
+      color: #fcd34d;
+    }
+    body.dark-mode .pin-chip {
+      background: #1e293b;
+      color: #fde68a;
+      border-color: #b45309;
+    }
+    body.dark-mode .pin-chip.notice-pin {
+      color: #93c5fd;
+      border-color: #1d4ed8;
+    }
+    body.dark-mode .search-input,
+    body.dark-mode select,
+    body.dark-mode .summary-editor-box textarea,
+    body.dark-mode .summary-editor-box input,
+    body.dark-mode .cmd-input-row,
+    body.dark-mode .cmd-input-row input {
+      background: #0f172a !important;
+      color: #f1f5f9 !important;
+      border-color: #334155 !important;
+    }
+    body.dark-mode .summary-editor-box {
+      background: #0f172a !important;
+      border-color: #334155 !important;
+    }
+    body.dark-mode .filter-btn,
+    body.dark-mode .summary-btn,
+    body.dark-mode .portal-chip,
+    body.dark-mode .ward-pill {
+      background: #1e293b;
+      color: #cbd5e1;
+      border-color: #334155;
+    }
+    body.dark-mode .analytics-bar-track {
+      background: #1e293b;
+    }
+    body.dark-mode .analytics-bar-row:hover,
+    body.dark-mode .cmd-item:hover,
+    body.dark-mode .cmd-item.selected {
+      background: #1e293b;
+      border-color: #3b82f6;
+    }
+    body.dark-mode footer {
+      background: #020617;
+    }
+
+    @media print {
+      header,
+      .live-ticker-bar,
+      .toolbar,
+      .floating-portal-bar,
+      .reader-modal-backdrop,
+      .cmd-modal-backdrop,
+      .hero-search-trigger,
+      .summary-tools-bar,
+      #btnOpenAddNewsSummary,
+      #refreshNoticesBtn,
+      #loadMoreNoticesBtn {
+        display: none !important;
+      }
+      body {
+        background: #ffffff !important;
+        color: #000000 !important;
+      }
+      .card,
+      .ward-panel,
+      .pinned-watchlist-box,
+      .civic-analytics-strip {
+        break-inside: avoid;
+        box-shadow: none !important;
+        border: 1px solid #cbd5e1 !important;
+      }
+    }
   </style>
 </head>
 <body class="lang-ne">
@@ -900,6 +1332,10 @@
           <span data-lang-block="ne">&larr; नितेश पौडेल साइट</span>
           <span data-lang-block="en">&larr; Main Profile</span>
         </a>
+        <button type="button" class="hdr-tool-btn" id="btnOpenGlobalSearch" title="Ctrl+K Search">🔍 <span class="cmd-kbd">Ctrl+K</span></button>
+        <button type="button" class="hdr-tool-btn" id="btnThemeToggle" title="Dark / Light Mode">🌙</button>
+        <button type="button" class="hdr-tool-btn" id="btnPrintBriefing" title="Print / Save PDF Briefing">🖨️</button>
+        <span class="offline-pill" id="offlineStatusPill">🟢 Online</span>
         <div class="lang-switch">
           <button type="button" class="lang-btn active" id="btnNe">नेपाली</button>
           <button type="button" class="lang-btn" id="btnEn">English</button>
@@ -923,6 +1359,11 @@
       <p data-lang-block="en">
         Explore official websites for all <a href="#provinces" style="color:#fde68a; text-decoration:underline; font-weight:700;">7 Provinces</a>, <a href="#local-levels" style="color:#fde68a; text-decoration:underline; font-weight:700;">77 Districts, 753 Local Levels</a>, and <a href="#ward-hub" style="color:#fde68a; text-decoration:underline; font-weight:700;">6,743 Wards</a> across Nepal alongside live <a href="#election-commission" style="color:#fde68a; text-decoration:underline; font-weight:700;">Election Commission Nepal</a> notices and <a href="#live-notices" style="color:#fde68a; text-decoration:underline; font-weight:700;">government updates</a> in one unified hub.
       </p>
+
+      <button type="button" class="hero-search-trigger" id="heroSearchTrigger">
+        <span>🔍 <span data-lang-block="ne">७ प्रदेश, ७७ जिल्ला, ७५३ नगरपालिका, ६,७४३ वडा, सुरक्षा सम्पर्क वा ताजा सूचना एकैचोटि खोज्नुहोस्...</span><span data-lang-block="en">Instant Search across 7 Provinces, 77 Districts, 753 Municipalities, Contacts &amp; Notices...</span></span>
+        <span class="cmd-kbd">Ctrl + K</span>
+      </button>
 
       <div class="stats-row">
         <a href="#provinces" class="stat-box" id="statLinkProvinces"><strong id="statProvinces">7</strong><span data-lang-block="ne">प्रदेश सरकार &rarr;</span><span data-lang-block="en">Provinces &rarr;</span></a>
@@ -948,6 +1389,18 @@
   </div>
 
   <main>
+    <section class="pinned-watchlist-box" id="pinnedWatchlistSection" aria-label="Pinned Wards and Saved Notices">
+      <div class="pinned-watchlist-head">
+        <h3>
+          <span>⭐</span>
+          <span data-lang-block="ne">मेरो पिन गरिएको वडा र सेभ सूचना वाचलिस्ट (My Watchlist)</span>
+          <span data-lang-block="en">My Pinned Wards &amp; Saved Notices Watchlist</span>
+        </h3>
+        <button type="button" class="summary-btn" id="btnClearAllPins" style="display:none; font-size:0.74rem; padding:0.25rem 0.6rem;">🗑 Clear All</button>
+      </div>
+      <div class="pin-chip-row" id="pinnedWatchlistChips"></div>
+    </section>
+
     <!-- 1. Live Notification & Updates Aggregator -->
     <section id="live-notices">
       <div class="section-head">
@@ -960,6 +1413,17 @@
       </div>
 
       <div class="summary-digest-grid" id="portalSummaryGrid"></div>
+
+      <div class="civic-analytics-strip" id="civicAnalyticsStrip">
+        <div class="civic-analytics-top">
+          <h3>
+            <span data-lang-block="ne">📊 लाइभ सूचना तथा कार्यक्षेत्र विश्लेषण (क्लिक गरेर फिल्टर गर्नुहोस्)</span>
+            <span data-lang-block="en">📊 Live Civic &amp; Sector Breakdown (Click bar to filter)</span>
+          </h3>
+          <span class="date-txt" id="analyticsTotalBadge">0 notices</span>
+        </div>
+        <div class="analytics-bars-wrap" id="civicAnalyticsBars"></div>
+      </div>
 
       <div class="toolbar" style="flex-direction:column; align-items:stretch; gap:0.75rem;">
         <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:0.75rem;">
@@ -1508,6 +1972,24 @@
         </div>
       </div>
     </div>
+  </div>
+
+  <!-- Global Ctrl+K Command Palette Search Modal -->
+  <div class="cmd-modal-backdrop" id="globalSearchModal" role="dialog" aria-modal="true" aria-label="Global Instant Search">
+    <div class="cmd-modal">
+      <div class="cmd-input-row">
+        <span style="font-size:1.15rem;">🔍</span>
+        <input type="text" id="globalSearchInput" autocomplete="off" placeholder="खोज्नुहोस्: प्रदेश, जिल्ला, ७५३ नगरपालिका, वडा, प्रहरी/सम्पर्क वा ताजा सूचना (e.g. Kathmandu Ward 32, Cyber Bureau, ECN)..." />
+        <button type="button" class="summary-btn" id="globalSearchCloseBtn">Esc</button>
+      </div>
+      <div class="cmd-results" id="globalSearchResults"></div>
+    </div>
+  </div>
+
+  <div class="floating-portal-bar" id="floatingPortalBar">
+    <button type="button" class="float-btn" id="floatSearchBtn">🔍 Ctrl+K</button>
+    <button type="button" class="float-btn" id="floatPrintBtn">🖨️ Print</button>
+    <button type="button" class="float-btn" id="floatTopBtn">↑ Top</button>
   </div>
 
   <script src="./nepal-gov-data.js"></script>
@@ -2902,6 +3384,17 @@
       waBtn.addEventListener('click', () => openWaShare(buildSharePayload(item).text));
       foot.appendChild(waBtn);
 
+      const pinNoticeBtn = document.createElement('button');
+      pinNoticeBtn.type = 'button';
+      pinNoticeBtn.className = 'summary-btn' + (typeof isNoticePinned === 'function' && isNoticePinned(item) ? ' pinned' : '');
+      pinNoticeBtn.textContent = (typeof isNoticePinned === 'function' && isNoticePinned(item))
+        ? (isNe() ? '⭐ पिन गरिएको' : '⭐ Saved')
+        : (isNe() ? '☆ पिन' : '☆ Save');
+      pinNoticeBtn.addEventListener('click', () => {
+        if (typeof toggleNoticePin === 'function') toggleNoticePin(item);
+      });
+      foot.appendChild(pinNoticeBtn);
+
       const extLink = document.createElement('a');
       extLink.className = 'date-txt';
       extLink.href = safeUrl(item.url);
@@ -3327,6 +3820,8 @@
         INITIAL_NOTICES.updated_at = new Date().toLocaleTimeString();
       }
       renderNotices();
+      if (typeof renderCivicAnalytics === 'function') renderCivicAnalytics();
+      if (typeof renderPinnedWatchlist === 'function') renderPinnedWatchlist();
       renderWardCard();
       if (btn) btn.disabled = false;
     }
@@ -3699,10 +4194,27 @@
       const card = document.getElementById('wardDetailCard');
       card.replaceChildren();
 
+      const wardHeadRow = document.createElement('div');
+      wardHeadRow.style.cssText = 'display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:0.6rem;';
+
       const h3 = document.createElement('h3');
+      h3.style.margin = '0';
       h3.textContent = isNe()
         ? `${m.name_ne} ${cat.ne} — वडा नं. ${selectedWardNo} (जम्मा ${m.wards} वडा)`
         : `${m.name_en} ${cat.en} — Ward No. ${selectedWardNo} (Total ${m.wards} Wards)`;
+      wardHeadRow.appendChild(h3);
+
+      const pinWardBtn = document.createElement('button');
+      pinWardBtn.type = 'button';
+      const wardPinnedNow = typeof isWardPinned === 'function' && isWardPinned(m.id, selectedWardNo);
+      pinWardBtn.className = 'summary-btn' + (wardPinnedNow ? ' pinned' : '');
+      pinWardBtn.textContent = wardPinnedNow
+        ? (isNe() ? '⭐ यो वडा पिन गरिएको छ' : '⭐ Ward Pinned')
+        : (isNe() ? '☆ यो वडा पिन गर्नुहोस्' : '☆ Pin This Ward');
+      pinWardBtn.addEventListener('click', () => {
+        if (typeof toggleWardPin === 'function') toggleWardPin(m, selectedWardNo);
+      });
+      wardHeadRow.appendChild(pinWardBtn);
 
       const sub = document.createElement('p');
       sub.textContent = isNe()
@@ -3756,7 +4268,7 @@
       const provMatched = distMatched.length ? distMatched : allNotices.filter(n => provKeys.some(k => hayOf(n).includes(k)));
       const related = (wardMatched.length ? [...wardMatched, ...munMatched.filter(x => !wardMatched.includes(x))] : provMatched).slice(0, 6);
 
-      card.appendChild(h3);
+      card.appendChild(wardHeadRow);
       card.appendChild(sub);
       card.appendChild(chips);
       card.appendChild(pills);
@@ -4174,6 +4686,405 @@
       syncWardSelectorsFromMun(selectedWardMunId);
       renderWardCard();
       renderNotices();
+      renderPinnedWatchlist();
+      renderCivicAnalytics();
+    }
+
+    // --- 6. Pinned Wards & Saved Notices Watchlist ---
+    const PINNED_WARDS_KEY = 'np_pinned_wards_v1';
+    const PINNED_NOTICES_KEY = 'np_pinned_notices_v1';
+    const PORTAL_THEME_KEY = 'np_portal_theme_v1';
+
+    function getPinnedWards() {
+      const arr = readJsonStore(PINNED_WARDS_KEY, []);
+      return Array.isArray(arr) ? arr : [];
+    }
+
+    function getPinnedNotices() {
+      const arr = readJsonStore(PINNED_NOTICES_KEY, []);
+      return Array.isArray(arr) ? arr : [];
+    }
+
+    function isWardPinned(munId, wardNo) {
+      const key = `${munId}:${wardNo}`;
+      return getPinnedWards().some(w => w.key === key);
+    }
+
+    function toggleWardPin(munObj, wardNo) {
+      const key = `${munObj.id}:${wardNo}`;
+      let list = getPinnedWards();
+      if (list.some(w => w.key === key)) {
+        list = list.filter(w => w.key !== key);
+      } else {
+        list.unshift({
+          key,
+          munId: munObj.id,
+          wardNo,
+          nameNe: munObj.name_ne,
+          nameEn: munObj.name_en
+        });
+      }
+      writeJsonStore(PINNED_WARDS_KEY, list.slice(0, 20));
+      renderPinnedWatchlist();
+      renderWardCard();
+    }
+
+    function noticePinId(item) {
+      return `${(item.title || '').trim().toLowerCase().slice(0, 80)}::${(item.url || '').trim().slice(0, 120)}`;
+    }
+
+    function isNoticePinned(item) {
+      const id = noticePinId(item);
+      return getPinnedNotices().some(n => n.id === id);
+    }
+
+    function toggleNoticePin(item) {
+      const id = noticePinId(item);
+      let list = getPinnedNotices();
+      if (list.some(n => n.id === id)) {
+        list = list.filter(n => n.id !== id);
+      } else {
+        list.unshift({
+          id,
+          title: item.title || '',
+          url: item.url || '#',
+          date: item.date || '',
+          cat: item.cat || 'gov',
+          source_ne: item.source_ne || '',
+          source_en: item.source_en || '',
+          detail: item.detail || '',
+          full_detail: item.full_detail || '',
+          pdf_url: item.pdf_url || '',
+          loc_ne: item.loc_ne || '',
+          loc_en: item.loc_en || '',
+          ward_ne: item.ward_ne || '',
+          ward_en: item.ward_en || ''
+        });
+      }
+      writeJsonStore(PINNED_NOTICES_KEY, list.slice(0, 30));
+      renderPinnedWatchlist();
+      renderNotices();
+    }
+
+    function renderPinnedWatchlist() {
+      const box = document.getElementById('pinnedWatchlistChips');
+      const clearBtn = document.getElementById('btnClearAllPins');
+      if (!box) return;
+      box.replaceChildren();
+      const wards = getPinnedWards();
+      const notices = getPinnedNotices();
+
+      if (!wards.length && !notices.length) {
+        if (clearBtn) clearBtn.style.display = 'none';
+        const hint = document.createElement('span');
+        hint.style.cssText = 'font-size:0.83rem; color:var(--muted);';
+        hint.textContent = isNe()
+          ? 'अहिले कुनै वडा वा सूचना पिन गरिएको छैन। तलको कुनै पनि सूचनामा "☆ पिन" वा वडा खण्डमा "☆ यो वडा पिन गर्नुहोस्" थिच्नुहोस् — तुरुन्त यहाँ सेभ हुन्छ।'
+          : 'No pinned wards or saved notices yet. Click "☆ Save" on any notice or "☆ Pin This Ward" in the Ward Hub to bookmark it here.';
+        box.appendChild(hint);
+        return;
+      }
+
+      if (clearBtn) clearBtn.style.display = 'inline-flex';
+      wards.forEach(w => {
+        const chip = document.createElement('div');
+        chip.className = 'pin-chip';
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.style.cssText = 'background:none;border:none;color:inherit;font:inherit;cursor:pointer;padding:0;';
+        btn.textContent = isNe() ? `📍 ${w.nameNe} — वडा ${w.wardNo}` : `📍 ${w.nameEn} Ward ${w.wardNo}`;
+        btn.addEventListener('click', () => selectWardMunicipality(w.munId, w.wardNo));
+        const del = document.createElement('button');
+        del.type = 'button';
+        del.className = 'pin-chip-del';
+        del.textContent = '×';
+        del.title = 'Remove';
+        del.addEventListener('click', (e) => {
+          e.stopPropagation();
+          writeJsonStore(PINNED_WARDS_KEY, getPinnedWards().filter(x => x.key !== w.key));
+          renderPinnedWatchlist();
+          renderWardCard();
+        });
+        chip.appendChild(btn);
+        chip.appendChild(del);
+        box.appendChild(chip);
+      });
+
+      notices.forEach(n => {
+        const chip = document.createElement('div');
+        chip.className = 'pin-chip notice-pin';
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.style.cssText = 'background:none;border:none;color:inherit;font:inherit;cursor:pointer;padding:0;text-align:left;';
+        const shortT = (n.title || '').length > 52 ? (n.title.slice(0, 52).trim() + '...') : n.title;
+        btn.textContent = `📰 ${shortT}`;
+        btn.addEventListener('click', () => openNoticeReader(n));
+        const del = document.createElement('button');
+        del.type = 'button';
+        del.className = 'pin-chip-del';
+        del.textContent = '×';
+        del.title = 'Remove';
+        del.addEventListener('click', (e) => {
+          e.stopPropagation();
+          writeJsonStore(PINNED_NOTICES_KEY, getPinnedNotices().filter(x => x.id !== n.id));
+          renderPinnedWatchlist();
+          renderNotices();
+        });
+        chip.appendChild(btn);
+        chip.appendChild(del);
+        box.appendChild(chip);
+      });
+    }
+
+    const clearPinsBtn = document.getElementById('btnClearAllPins');
+    if (clearPinsBtn) {
+      clearPinsBtn.addEventListener('click', () => {
+        writeJsonStore(PINNED_WARDS_KEY, []);
+        writeJsonStore(PINNED_NOTICES_KEY, []);
+        renderPinnedWatchlist();
+        renderWardCard();
+        renderNotices();
+      });
+    }
+
+    // --- 7. Live Civic Visual Activity Breakdown Strip ---
+    function renderCivicAnalytics() {
+      const barsEl = document.getElementById('civicAnalyticsBars');
+      const totalBadge = document.getElementById('analyticsTotalBadge');
+      if (!barsEl) return;
+      barsEl.replaceChildren();
+      const total = allNotices.length || 1;
+      if (totalBadge) {
+        totalBadge.textContent = isNe() ? `कुल लाइभ सूचना: ${allNotices.length}` : `Total Live Notices: ${allNotices.length}`;
+      }
+      const defs = [
+        { cat: 'local', ne: '७५३ नगरपालिका / वडा', en: '753 Local & Wards', color: '#0ea5e9' },
+        { cat: 'security', ne: 'नेपाल सुरक्षा / प्रहरी / सेना', en: 'Security / Police / Army', color: '#dc2626' },
+        { cat: 'ecn', ne: 'निर्वाचन आयोग (ECN)', en: 'Election Commission', color: '#7c3aed' },
+        { cat: 'gov', ne: 'संघीय सरकार / मन्त्रालय', en: 'Federal Government', color: '#2563eb' },
+        { cat: 'province', ne: '७ प्रदेश सरकार', en: '7 Provincial Govs', color: '#059669' },
+        { cat: 'aarthik', ne: 'आर्थिक / नेप्से / राष्ट्र बैंक', en: 'Aarthik / NEPSE / NRB', color: '#d97706' },
+        { cat: 'party', ne: 'राजनीतिक दलहरू', en: 'Political Parties', color: '#db2777' }
+      ];
+      defs.forEach(d => {
+        const cnt = allNotices.filter(n => n.cat === d.cat).length;
+        const pct = Math.max(cnt ? 6 : 0, Math.round((cnt / total) * 100));
+        const row = document.createElement('div');
+        row.className = 'analytics-bar-row';
+        row.addEventListener('click', () => {
+          if (typeof window.filterNotices === 'function') window.filterNotices(d.cat);
+          document.getElementById('live-notices').scrollIntoView({ behavior: 'smooth' });
+        });
+        const meta = document.createElement('div');
+        meta.className = 'analytics-bar-meta';
+        const lbl = document.createElement('span');
+        lbl.textContent = isNe() ? d.ne : d.en;
+        const num = document.createElement('span');
+        num.textContent = `${cnt} (${Math.round((cnt / total) * 100)}%)`;
+        meta.appendChild(lbl);
+        meta.appendChild(num);
+
+        const track = document.createElement('div');
+        track.className = 'analytics-bar-track';
+        const fill = document.createElement('div');
+        fill.className = 'analytics-bar-fill';
+        fill.style.width = `${pct}%`;
+        fill.style.background = d.color;
+        track.appendChild(fill);
+
+        row.appendChild(meta);
+        row.appendChild(track);
+        barsEl.appendChild(row);
+      });
+    }
+
+    // --- 8. Global Ctrl+K Command Palette Search ---
+    function openGlobalSearch() {
+      const modal = document.getElementById('globalSearchModal');
+      const inp = document.getElementById('globalSearchInput');
+      if (!modal || !inp) return;
+      modal.classList.add('open');
+      inp.focus();
+      inp.select();
+      renderGlobalSearchResults(inp.value);
+    }
+
+    function closeGlobalSearch() {
+      const modal = document.getElementById('globalSearchModal');
+      if (modal) modal.classList.remove('open');
+    }
+
+    function renderGlobalSearchResults(queryRaw) {
+      const container = document.getElementById('globalSearchResults');
+      if (!container) return;
+      container.replaceChildren();
+      const q = (queryRaw || '').trim().toLowerCase();
+
+      const addGroup = (labelText, items, renderItem) => {
+        if (!items.length) return;
+        const g = document.createElement('div');
+        g.className = 'cmd-group-label';
+        g.textContent = labelText;
+        container.appendChild(g);
+        items.forEach(it => container.appendChild(renderItem(it)));
+      };
+
+      const provMatches = GOV_DATA.provinces.filter(p => !q || `${p.name_ne} ${p.name_en} ${p.capital}`.toLowerCase().includes(q)).slice(0, q ? 7 : 3);
+      const distMatches = GOV_DATA.districts.filter(d => q && `${d.name_ne} ${d.name_en}`.toLowerCase().includes(q)).slice(0, 6);
+      const munMatches = GOV_DATA.municipalities.filter(m => {
+        const d = distMap.get(m.did);
+        const hay = `${m.name_ne} ${m.name_en} ${d ? d.name_ne + ' ' + d.name_en : ''}`.toLowerCase();
+        return q ? hay.includes(q) : [263, 128, 376, 514].includes(m.id);
+      }).slice(0, 10);
+
+      const mergedContacts = typeof getAllMergedContacts === 'function' ? getAllMergedContacts() : [];
+      const contactMatches = mergedContacts.filter(c => {
+        const hay = `${c.nameNe || ''} ${c.nameEn || ''} ${c.roleNe || ''} ${c.roleEn || ''} ${(c.phones || []).join(' ')} ${(c.emails || []).join(' ')} ${c.notes || ''}`.toLowerCase();
+        return q ? hay.includes(q) : true;
+      }).slice(0, q ? 8 : 4);
+
+      const noticeMatches = allNotices.filter(n => {
+        const hay = `${n.title || ''} ${n.source_ne || ''} ${n.source_en || ''} ${n.loc_ne || ''} ${n.loc_en || ''} ${n.ward_ne || ''} ${n.detail || ''}`.toLowerCase();
+        return q ? hay.includes(q) : true;
+      }).slice(0, q ? 12 : 5);
+
+      const makeRow = (titleTxt, subTxt, badgeTxt, onClick) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'cmd-item';
+        const left = document.createElement('div');
+        const t = document.createElement('strong');
+        t.textContent = titleTxt;
+        t.style.fontSize = '0.9rem';
+        const s = document.createElement('span');
+        s.className = 'cmd-item-sub';
+        s.textContent = subTxt;
+        left.appendChild(t);
+        left.appendChild(s);
+        const b = document.createElement('span');
+        b.className = 'cmd-item-badge';
+        b.textContent = badgeTxt;
+        btn.appendChild(left);
+        btn.appendChild(b);
+        btn.addEventListener('click', () => {
+          closeGlobalSearch();
+          onClick();
+        });
+        return btn;
+      };
+
+      addGroup(isNe() ? '🏛️ ७ प्रदेश (Provinces)' : '🏛️ Provinces', provMatches, (p) =>
+        makeRow(`${p.name_ne} (${p.name_en})`, `${isNe() ? 'मुकाम' : 'Capital'}: ${p.capital}`, isNe() ? 'प्रदेश' : 'Province', () => {
+          if (typeof activeExplorerProvinceId !== 'undefined') {
+            activeExplorerProvinceId = String(p.id);
+            renderProvinceExplorer();
+          }
+          document.getElementById('provinces').scrollIntoView({ behavior: 'smooth' });
+        })
+      );
+
+      addGroup(isNe() ? '🗺️ जिल्लाहरू (Districts)' : '🗺️ Districts', distMatches, (d) =>
+        makeRow(`${d.name_ne} (${d.name_en})`, isNe() ? 'जिल्लाका सबै स्थानीय तह हेर्नुहोस्' : 'View local levels in district', isNe() ? 'जिल्ला' : 'District', () => {
+          const ps = document.getElementById('filterProvince');
+          const ds = document.getElementById('filterDistrict');
+          if (ps && ds) {
+            ps.value = String(d.pid);
+            populateDistrictFilter();
+            ds.value = String(d.id);
+            renderLocalLevels();
+          }
+          document.getElementById('local-levels').scrollIntoView({ behavior: 'smooth' });
+        })
+      );
+
+      addGroup(isNe() ? '🏘️ ७५३ नगरपालिका / वडा (Municipalities)' : '🏘️ 753 Municipalities & Wards', munMatches, (m) => {
+        const d = distMap.get(m.did);
+        return makeRow(`${m.name_ne} (${m.name_en})`, `${d ? d.name_ne : ''} • ${m.wards} ${isNe() ? 'वडा' : 'Wards'} • ${m.website}`, isNe() ? 'वडा खोल्नुहोस्' : 'Open Wards', () => {
+          const wardReq = (q.match(/ward\s*(\d+)|वडा\s*(\d+)/i) || []).slice(1).find(Boolean);
+          selectWardMunicipality(m.id, wardReq ? Number(wardReq) : 1);
+        });
+      });
+
+      addGroup(isNe() ? '🛡️ सुरक्षा र निजी सम्पर्क (Contacts)' : '🛡️ Security & Personal Contacts', contactMatches, (c) =>
+        makeRow(isNe() ? (c.nameNe || c.nameEn) : (c.nameEn || c.nameNe), `${(c.phones || []).join(', ')} ${(c.emails || []).join(' ')}`, isNe() ? (c.badgeNe || 'सम्पर्क') : (c.badgeEn || 'Contact'), () => {
+          if (typeof recordContactInteraction === 'function') recordContactInteraction(c.id);
+          const inp = document.getElementById('securityContactSearch');
+          if (inp) {
+            inp.value = c.nameNe || c.nameEn || '';
+            renderSecurityContactsSection();
+          }
+          document.getElementById('security-authorities').scrollIntoView({ behavior: 'smooth' });
+        })
+      );
+
+      addGroup(isNe() ? '📰 ताजा सरकारी / वडा सूचना (Live Notices & PDFs)' : '📰 Live Notices & PDFs', noticeMatches, (n) =>
+        makeRow(n.title || '', `${isNe() ? (n.source_ne || n.source_en) : (n.source_en || n.source_ne)} ${n.date ? '• ' + n.date : ''}`, isNe() ? 'पढ्नुहोस्' : 'Read', () => openNoticeReader(n))
+      );
+
+      if (!container.childElementCount) {
+        const empty = document.createElement('p');
+        empty.style.cssText = 'text-align:center; color:var(--muted); padding:1.5rem 0;';
+        empty.textContent = isNe() ? 'कुनै नतिजा भेटिएन। अर्को शब्द टाइप गर्नुहोस्।' : 'No matching items found. Try another keyword.';
+        container.appendChild(empty);
+      }
+    }
+
+    document.getElementById('btnOpenGlobalSearch').addEventListener('click', openGlobalSearch);
+    document.getElementById('heroSearchTrigger').addEventListener('click', openGlobalSearch);
+    document.getElementById('floatSearchBtn').addEventListener('click', openGlobalSearch);
+    document.getElementById('globalSearchCloseBtn').addEventListener('click', closeGlobalSearch);
+    document.getElementById('globalSearchModal').addEventListener('click', (e) => {
+      if (e.target.id === 'globalSearchModal') closeGlobalSearch();
+    });
+    document.getElementById('globalSearchInput').addEventListener('input', (e) => renderGlobalSearchResults(e.target.value));
+
+    document.addEventListener('keydown', (e) => {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        openGlobalSearch();
+      } else if (e.key === 'Escape') {
+        closeGlobalSearch();
+      }
+    });
+
+    // --- 9. Dark Mode, Print Briefing, Offline Indicator & PWA Service Worker ---
+    const themeToggleBtn = document.getElementById('btnThemeToggle');
+    function applyTheme(mode) {
+      const isDark = mode === 'dark';
+      document.body.classList.toggle('dark-mode', isDark);
+      if (themeToggleBtn) themeToggleBtn.textContent = isDark ? '☀️' : '🌙';
+    }
+    try {
+      applyTheme(localStorage.getItem(PORTAL_THEME_KEY) || 'light');
+    } catch (_) {}
+    if (themeToggleBtn) {
+      themeToggleBtn.addEventListener('click', () => {
+        const nextMode = document.body.classList.contains('dark-mode') ? 'light' : 'dark';
+        applyTheme(nextMode);
+        try { localStorage.setItem(PORTAL_THEME_KEY, nextMode); } catch (_) {}
+      });
+    }
+
+    const doPrint = () => window.print();
+    document.getElementById('btnPrintBriefing').addEventListener('click', doPrint);
+    document.getElementById('floatPrintBtn').addEventListener('click', doPrint);
+    document.getElementById('floatTopBtn').addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+    function syncOnlinePill() {
+      const pill = document.getElementById('offlineStatusPill');
+      if (!pill) return;
+      const online = navigator.onLine;
+      pill.classList.toggle('offline', !online);
+      pill.textContent = online ? '🟢 Online' : '🔴 Offline Cache';
+    }
+    window.addEventListener('online', syncOnlinePill);
+    window.addEventListener('offline', syncOnlinePill);
+    syncOnlinePill();
+
+    if ('serviceWorker' in navigator && /^https?:$/i.test(window.location.protocol)) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw-portal.js').catch(() => {});
+      });
     }
 
     renderAll();
