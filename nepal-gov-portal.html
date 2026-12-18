@@ -341,6 +341,7 @@
     .badge.gov { background: var(--crimson-soft); color: var(--crimson); }
     .badge.party { background: #f3e8ff; color: #6b21a8; }
     .badge.aarthik { background: #ecfdf5; color: #065f46; }
+    .badge.security { background: #fee2e2; color: #991b1b; }
     .date-txt { font-size: 0.76rem; font-weight: 600; color: var(--muted); }
     .card h3 { font-size: 1rem; color: var(--primary); line-height: 1.42; }
     .card h3 a:hover { color: var(--crimson); text-decoration: underline; }
@@ -618,7 +619,7 @@
     /* Powerful News Summary Dashboard, Ward Summary & Add/Share Tools */
     .summary-digest-grid {
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
+      grid-template-columns: repeat(auto-fit, minmax(215px, 1fr));
       gap: 0.95rem;
       margin-bottom: 1.15rem;
     }
@@ -861,7 +862,8 @@
             <button type="button" class="filter-btn ncat" data-ncat="province"><span data-lang-block="ne">७ प्रदेश</span><span data-lang-block="en">7 Provinces</span></button>
             <button type="button" class="filter-btn ncat" data-ncat="party"><span data-lang-block="ne">राजनीतिक दलहरू</span><span data-lang-block="en">Political Parties</span></button>
             <button type="button" class="filter-btn ncat" data-ncat="aarthik"><span data-lang-block="ne">आर्थिक सारांश</span><span data-lang-block="en">Aarthik Summary</span></button>
-            <button type="button" class="filter-btn ncat" data-ncat="gov"><span data-lang-block="ne">संघीय / सुरक्षा</span><span data-lang-block="en">Federal / Security</span></button>
+            <button type="button" class="filter-btn ncat" data-ncat="security"><span data-lang-block="ne">नेपाल सुरक्षा / प्रहरी / सेना</span><span data-lang-block="en">Security / Police / Army</span></button>
+            <button type="button" class="filter-btn ncat" data-ncat="gov"><span data-lang-block="ne">संघीय सरकार</span><span data-lang-block="en">Federal Gov</span></button>
           </div>
           <div style="display:flex; gap:0.55rem; align-items:center; flex-wrap:wrap;">
             <span class="auto-timer-pill" id="autoRefreshCountdown">Auto: 05:00</span>
@@ -1079,6 +1081,11 @@
         </div>
       </div>
 
+      <div class="toolbar" style="margin-bottom:1rem;">
+        <div class="filter-bar" id="securityFilterBar"></div>
+      </div>
+      <div class="grid-3" id="securityNewsGrid" style="margin-bottom:1.25rem;"></div>
+
       <div class="grid-2">
         <div class="card" style="border-left: 5px solid var(--crimson);">
           <div class="card-top">
@@ -1094,6 +1101,8 @@
             <a class="portal-chip" href="https://nepalarmy.mil.np" target="_blank" rel="noopener noreferrer">Nepal Army &rarr;</a>
             <a class="portal-chip" href="https://www.mod.gov.np" target="_blank" rel="noopener noreferrer">Ministry of Defence &rarr;</a>
             <a class="portal-chip" href="https://www.apf.gov.np" target="_blank" rel="noopener noreferrer">Armed Police Force (APF) &rarr;</a>
+            <a class="portal-chip" href="https://traffic.nepalpolice.gov.np" target="_blank" rel="noopener noreferrer">Traffic Police Nepal &rarr;</a>
+            <a class="portal-chip" href="https://ciaa.gov.np" target="_blank" rel="noopener noreferrer">CIAA (Anti-Corruption) &rarr;</a>
             <a class="portal-chip" href="https://npcert.org" target="_blank" rel="noopener noreferrer">npCert Nepal &rarr;</a>
             <a class="portal-chip" href="https://moha.gov.np" target="_blank" rel="noopener noreferrer">Ministry of Home Affairs &rarr;</a>
           </div>
@@ -1195,6 +1204,7 @@
               </label>
               <select id="customNewsCatSelect">
                 <option value="local">नगरपालिका / वडा (Local / Ward)</option>
+                <option value="security">नेपाल सुरक्षा / प्रहरी / सेना (Security)</option>
                 <option value="aarthik">आर्थिक / बजार (Aarthik)</option>
                 <option value="ecn">निर्वाचन आयोग (ECN)</option>
                 <option value="party">राजनीतिक दल (Political Party)</option>
@@ -1259,6 +1269,7 @@
     let activeNoticeCat = 'all';
     let activeNoticeAct = 'all';
     let activePartyKey = 'all';
+    let activeSecurityKey = 'all';
     let noticesLimit = 36;
     let countdownSec = 300;
     let localLimit = 36;
@@ -1346,8 +1357,8 @@
           actCode = 'notice'; actNe = 'सूचना / बोलपत्र / विज्ञापन'; actEn = 'Notice / Tender / Job';
         } else if (/बजेट|नीति|कार्यक्रम|निर्णय|बैठक|कार्यपालिका|नगर सभा|गाउँ सभा|कर|राजस्व|अनुदान|विनियोजन|budget|decision|policy/i.test(txt)) {
           actCode = 'budget'; actNe = 'बजेट / निर्णय / नीति'; actEn = 'Budget / Decision';
-        } else if (/प्रहरी|पक्राउ|साइबर|कारबाही|अनुगमन|सेबोन|सुरक्षा|police|cyber|inspection|sebon/i.test(txt)) {
-          actCode = 'security'; actNe = 'सुरक्षा / अनुगमन / नियम'; actEn = 'Security / Regulation';
+        } else if (/नेपाल प्रहरी|नेपाली सेना|सशस्त्र प्रहरी|ट्राफिक प्रहरी|साइबर ब्युरो|गृह मन्त्रालय|अख्तियार|सीडीओ|प्रहरी|सेना|आर्मी|पक्राउ|साइबर|कारबाही|अनुगमन|सेबोन|सुरक्षा|police|army|apf|ciaa|moha|cyber|inspection|sebon|security/i.test(txt)) {
+          actCode = 'security'; actNe = 'सुरक्षा / प्रहरी / सेना / नियम'; actEn = 'Security / Police / Army';
         } else if (/वडा|वडाध्यक्ष|सिफारिस|नागरिकता|भत्ता|राहत|दर्ता|ward|service/i.test(txt)) {
           actCode = 'ward'; actNe = 'वडा गतिविधि / सेवा'; actEn = 'Ward Activity / Service';
         }
@@ -1557,6 +1568,7 @@
       ecnItems.forEach(item => ecnGrid.appendChild(buildNoticeCard(item)));
 
       renderPoliticalParties();
+      renderSecuritySection();
 
       const statusEl = document.getElementById('noticeSyncStatus');
       statusEl.textContent = isNe()
@@ -1570,13 +1582,18 @@
       if (!grid) return;
       const groups = [
         { cat: 'local', cls: 'top-crimson', ne: '७५३ नगरपालिका / वडा सारांश', en: 'Nagarpalika & Ward Summary' },
+        { cat: 'security', cls: 'top-crimson', ne: 'नेपाल सुरक्षा (प्रहरी/सेना/साइबर)', en: 'Nepal Security (Police/Army/Cyber)' },
         { cat: 'ecn', cls: 'top-amber', ne: 'निर्वाचन आयोग सारांश', en: 'Election Commission Summary' },
         { cat: 'aarthik', cls: 'top-green', ne: 'आर्थिक / बजेट / बजार सारांश', en: 'Aarthik & Budget Summary' },
         { cat: 'party', cls: '', ne: 'राजनीतिक दल र सरकार सारांश', en: 'Parties & Gov Summary' }
       ];
       grid.replaceChildren();
       groups.forEach(g => {
-        const list = allNotices.filter(it => g.cat === 'party' ? (it.cat === 'party' || it.cat === 'gov' || it.cat === 'province') : it.cat === g.cat);
+        const list = allNotices.filter(it => {
+          if (g.cat === 'party') return it.cat === 'party' || it.cat === 'gov' || it.cat === 'province';
+          if (g.cat === 'security') return it.cat === 'security' || it.act_code === 'security';
+          return it.cat === g.cat;
+        });
         const top = list[0];
         const card = document.createElement('article');
         card.className = `summary-digest-card ${g.cls}`.trim();
@@ -1680,6 +1697,53 @@
         p.textContent = isNe()
           ? 'यस दलका ताजा समाचार/निर्णय हाल सिङ्क हुँदैछन् — माथिको "अहिले लाइभ अपडेट" थिच्नुहोस् वा आधिकारिक पोर्टल हेर्नुहोस्।'
           : 'No items matched this party in the current snapshot — click "Refresh Live" above or check the official registry links below.';
+        empty.appendChild(p);
+        grid.appendChild(empty);
+      }
+    }
+
+    function renderSecuritySection() {
+      const bar = document.getElementById('securityFilterBar');
+      const grid = document.getElementById('securityNewsGrid');
+      if (!bar || !grid) return;
+
+      const secTabs = [
+        { key: 'all', ne: 'सबै सुरक्षा समाचार (All Security)', en: 'All Security News' },
+        { key: 'police', ne: 'नेपाल प्रहरी / ट्राफिक / साइबर', en: 'Nepal Police / Traffic / Cyber', rx: /नेपाल प्रहरी|ट्राफिक|साइबर ब्युरो|प्रहरी|पक्राउ|police|cyber|traffic/i },
+        { key: 'army', ne: 'नेपाली सेना (Nepal Army)', en: 'Nepal Army', rx: /नेपाली सेना|रक्षा मन्त्रालय|सैनिक|army|defence/i },
+        { key: 'apf', ne: 'सशस्त्र प्रहरी बल (APF)', en: 'Armed Police Force (APF)', rx: /सशस्त्र प्रहरी|\bapf\b|सीमा सुरक्षा/i },
+        { key: 'moha', ne: 'गृह / अख्तियार / NCSC / SEBON', en: 'MoHA / CIAA / NCSC / SEBON', rx: /गृह मन्त्रालय|अख्तियार|साइबर सुरक्षा|राष्ट्रिय सुरक्षा|सेबोन|सीडीओ|moha|ciaa|ncsc|sebon/i }
+      ];
+
+      bar.replaceChildren();
+      secTabs.forEach(t => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'filter-btn' + (activeSecurityKey === t.key ? ' active' : '');
+        b.textContent = isNe() ? t.ne : t.en;
+        b.addEventListener('click', () => { activeSecurityKey = t.key; renderSecuritySection(); });
+        bar.appendChild(b);
+      });
+
+      const secItems = allNotices.filter(it => {
+        const isSec = it.cat === 'security' || it.act_code === 'security';
+        if (!isSec) return false;
+        if (activeSecurityKey === 'all') return true;
+        const tab = secTabs.find(x => x.key === activeSecurityKey);
+        if (!tab || !tab.rx) return true;
+        const txt = `${it.title || ''} ${it.source_ne || ''} ${it.source_en || ''} ${it.full_detail || ''} ${it.detail || ''}`;
+        return tab.rx.test(txt);
+      });
+
+      grid.replaceChildren();
+      secItems.slice(0, 18).forEach(item => grid.appendChild(buildNoticeCard(item)));
+      if (!secItems.length) {
+        const empty = document.createElement('div');
+        empty.className = 'card';
+        const p = document.createElement('p');
+        p.textContent = isNe()
+          ? 'यस सुरक्षा निकायको ताजा अपडेट सिङ्क हुँदैछ — माथिको "अहिले लाइभ अपडेट" थिच्नुहोस् वा तलका आधिकारिक वेबसाइट हेर्नुहोस्।'
+          : 'No items matched this security agency yet — click Refresh Live above or check the official links below.';
         empty.appendChild(p);
         grid.appendChild(empty);
       }
@@ -2128,6 +2192,8 @@
         { name_en: 'Political Parties Live', name_ne: 'राजनीतिक दल लाइभ', rss: 'https://news.google.com/rss/search?q=%E0%A4%A8%E0%A5%87%E0%A4%AA%E0%A4%BE%E0%A4%B2%E0%A5%80+%E0%A4%95%E0%A4%BE%E0%A4%82%E0%A4%97%E0%A5%8D%E0%A4%B0%E0%A5%87%E0%A4%B8+OR+%E0%A4%8F%E0%A4%AE%E0%A4%BE%E0%A4%B2%E0%A5%87+OR+%E0%A4%AE%E0%A4%BE%E0%A4%93%E0%A4%B5%E0%A4%BE%E0%A4%A6%E0%A5%80+OR+%E0%A4%B0%E0%A4%BE%E0%A4%B8%E0%A5%8D%E0%A4%B5%E0%A4%AA%E0%A4%BE+OR+%E0%A4%B0%E0%A4%BE%E0%A4%AA%E0%A5%8D%E0%A4%B0%E0%A4%AA%E0%A4%BE&hl=ne&gl=NP&ceid=NP:ne', force: true, cat: 'party' },
         { name_en: 'Other Parties Live', name_ne: 'जसपा/जनमत/लोसपा/समाजवादी', rss: 'https://news.google.com/rss/search?q=%E0%A4%9C%E0%A4%B8%E0%A4%AA%E0%A4%BE+OR+%E0%A4%9C%E0%A4%A8%E0%A4%AE%E0%A4%A4+%E0%A4%AA%E0%A4%BE%E0%A4%B0%E0%A5%8D%E0%A4%9F%E0%A5%80+OR+%E0%A4%B2%E0%A5%8B%E0%A4%B8%E0%A4%AA%E0%A4%BE+OR+%E0%A4%8F%E0%A4%95%E0%A5%80%E0%A4%95%E0%A5%83%E0%A4%A4+%E0%A4%B8%E0%A4%AE%E0%A4%BE%E0%A4%9C%E0%A4%B5%E0%A4%BE%E0%A4%A6%E0%A5%80+OR+%E0%A4%A8%E0%A4%BE%E0%A4%97%E0%A4%B0%E0%A4%BF%E0%A4%95+%E0%A4%89%E0%A4%A8%E0%A5%8D%E0%A4%AE%E0%A5%81%E0%A4%95%E0%A5%8D%E0%A4%A4%E0%A4%BF&hl=ne&gl=NP&ceid=NP:ne', force: true, cat: 'party' },
         { name_en: 'Aarthik Live', name_ne: 'नेपाल आर्थिक / नेप्से', rss: 'https://news.google.com/rss/search?q=%E0%A4%85%E0%A4%B0%E0%A5%8D%E0%A4%A5%E0%A4%A4%E0%A4%A8%E0%A5%8D%E0%A4%A4%E0%A5%8D%E0%A4%B0+OR+%E0%A4%A8%E0%A5%87%E0%A4%AA%E0%A5%8D%E0%A4%B8%E0%A5%87+OR+%E0%A4%B0%E0%A4%BE%E0%A4%B7%E0%A5%8D%E0%A4%9F%E0%A5%8D%E0%A4%B0+%E0%A4%AC%E0%A5%88%E0%A4%82%E0%A4%95+OR+%E0%A4%AC%E0%A4%9C%E0%A5%87%E0%A4%9F+Nepal&hl=ne&gl=NP&ceid=NP:ne', force: true, cat: 'aarthik' },
+        { name_en: 'Nepal Police & Cyber Live', name_ne: 'नेपाल प्रहरी र साइबर ब्युरो', rss: 'https://news.google.com/rss/search?q=%22%E0%A4%A8%E0%A5%87%E0%A4%AA%E0%A4%BE%E0%A4%B2+%E0%A4%AA%E0%A5%8D%E0%A4%B0%E0%A4%B9%E0%A4%B0%E0%A5%80%22+OR+%22%E0%A4%B8%E0%A4%BE%E0%A4%87%E0%A4%AC%E0%A4%B0+%E0%A4%AC%E0%A5%8D%E0%A4%AF%E0%A5%81%E0%A4%B0%E0%A5%8B%22+OR+%22%E0%A4%9F%E0%A5%8D%E0%A4%B0%E0%A4%BE%E0%A4%AB%E0%A4%BF%E0%A4%95+%E0%A4%AA%E0%A5%8D%E0%A4%B0%E0%A4%B9%E0%A4%B0%E0%A5%80%22+Nepal&hl=ne&gl=NP&ceid=NP:ne', force: true, cat: 'security' },
+        { name_en: 'Nepal Army, APF & MoHA Live', name_ne: 'नेपाली सेना, सशस्त्र र गृह मन्त्रालय', rss: 'https://news.google.com/rss/search?q=%22%E0%A4%A8%E0%A5%87%E0%A4%AA%E0%A4%BE%E0%A4%B2%E0%A5%80+%E0%A4%B8%E0%A5%87%E0%A4%A8%E0%A4%BE%22+OR+%22%E0%A4%B8%E0%A4%B6%E0%A4%B8%E0%A5%8D%E0%A4%A4%E0%A5%8D%E0%A4%B0+%E0%A4%AA%E0%A5%8D%E0%A4%B0%E0%A4%B9%E0%A4%B0%E0%A5%80%22+OR+%E0%A4%85%E0%A4%96%E0%A5%8D%E0%A4%A4%E0%A4%BF%E0%A4%AF%E0%A4%BE%E0%A4%B0+OR+%22%E0%A4%97%E0%A5%83%E0%A4%B9+%E0%A4%AE%E0%A4%A8%E0%A5%8D%E0%A4%A4%E0%A5%8D%E0%A4%B0%E0%A4%BE%E0%A4%B2%E0%A4%AF%22+Nepal&hl=ne&gl=NP&ceid=NP:ne', force: true, cat: 'security' },
         { name_en: 'Bizmandu Aarthik', name_ne: 'बिजमाण्डू (आर्थिक)', rss: 'https://www.bizmandu.com/feed', force: true, cat: 'aarthik' },
         { name_en: 'Onlinekhabar Civic', name_ne: 'अनलाइनखबर (स्थानीय/सरकारी)', rss: 'https://www.onlinekhabar.com/feed', force: false, cat: '' },
         { name_en: 'Gorkhapatra Civic', name_ne: 'गोरखापत्र (सरकारी/स्थानीय)', rss: 'https://gorkhapatraonline.com/rss', force: false, cat: '' },
@@ -2135,7 +2201,7 @@
         { name_en: 'Ratopati Civic', name_ne: 'रातोपाटी (सरकारी/स्थानीय)', rss: 'https://www.ratopati.com/feed', force: false, cat: '' },
         { name_en: 'Khabarhub Civic', name_ne: 'खबरहब (सरकारी/स्थानीय)', rss: 'https://www.khabarhub.com/feed', force: false, cat: '' }
       ];
-      const civicRe = /नगरपालिका|गाउँपालिका|महानगर|उपमहानगर|वडा|प्रदेश|निर्वाचन|सरकार|मन्त्रिपरिषद्|स्थानीय|आयोग|बोलपत्र|सूचना|बजेट|प्रहरी|कांग्रेस|एमाले|माओवादी|रास्वपा|राप्रपा|जसपा|जनमत|लोसपा|समाजवादी|उन्मुक्ति|नेमकिपा|जनमोर्चा|पार्टी|नेप्से|सेयर|राष्ट्र बैंक|रेमिट्यान्स|अर्थतन्त्र|municipality|ward|province|election|nepse|economy/i;
+      const civicRe = /नगरपालिका|गाउँपालिका|महानगर|उपमहानगर|वडा|प्रदेश|निर्वाचन|सरकार|मन्त्रिपरिषद्|स्थानीय|आयोग|बोलपत्र|सूचना|बजेट|नेपाल प्रहरी|नेपाली सेना|सशस्त्र प्रहरी|साइबर ब्युरो|अख्तियार|गृह मन्त्रालय|प्रहरी|सुरक्षा|कांग्रेस|एमाले|माओवादी|रास्वपा|राप्रपा|जसपा|जनमत|लोसपा|समाजवादी|उन्मुक्ति|नेमकिपा|जनमोर्चा|पार्टी|नेप्से|सेयर|राष्ट्र बैंक|रेमिट्यान्स|अर्थतन्त्र|municipality|ward|province|election|nepse|economy|police|army|apf|ciaa|cyber|security/i;
       const irrelevantRe = /राशिफल|पञ्चाङ्ग|फिल्म|अभिनेत्री|बलिउड|क्रिकेट|फुटबल|आइपिएल|घाना|बेलायत|युक्रेन|इजरायल|गाजा|आदिपुरुष|हुस्सुकुहीरो|ट्रम्प|पुटिन|horoscope|cricket|football|celebrity/i;
       const fresh = [];
 
@@ -2161,6 +2227,7 @@
             }
           }
           const cat = f.cat || (/निर्वाचन|election/i.test(title) ? 'ecn'
+            : /नेपाल प्रहरी|नेपाली सेना|सशस्त्र प्रहरी|ट्राफिक प्रहरी|साइबर ब्युरो|गृह मन्त्रालय|अख्तियार|प्रहरी|सेना|सुरक्षा|police|army|apf|ciaa|cyber|security/i.test(title) ? 'security'
             : /नगरपालिका|गाउँपालिका|महानगर|उपमहानगर|वडा|स्थानीय|ward|municipality/i.test(title) ? 'local'
             : /नेप्से|सेयर|राष्ट्र बैंक|रेमिट्यान्स|अर्थतन्त्र|बजेट|nepse|economy/i.test(title) ? 'aarthik'
             : /प्रदेश|मुख्यमन्त्री|province/i.test(title) ? 'province' : 'gov');

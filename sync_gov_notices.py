@@ -75,7 +75,7 @@ ACTIVITY_RULES = [
     ("notice", "सूचना / बोलपत्र / विज्ञापन", "Notice / Tender / Job", re.compile(r"सूचना|बोलपत्र|टेन्डर|दरभाउपत्र|विज्ञापन|पदपूर्ति|परीक्षा|नतिजा|बिदा|अवसर|छनोट|आवेदन|notice|tender|vacancy|exam|result|bid|procure", re.I)),
     ("budget", "बजेट / निर्णय / नीति", "Budget / Decision", re.compile(r"बजेट|नीति|कार्यक्रम|निर्णय|बैठक|कार्यपालिका|नगर सभा|गाउँ सभा|सभा|कर|राजस्व|अनुदान|विनियोजन|पारित|प्रस्ताव|विधेयक|budget|policy|decision|assembly|cabinet|tax|grant", re.I)),
     ("ward", "वडा गतिविधि / सेवा", "Ward Activity / Service", re.compile(r"वडा|वडाध्यक्ष|सिफारिस|नागरिकता|भत्ता|राहत|दर्ता|परिचयपत्र|शिविर|वितरण|सहयोग|ward|allowance|relief|camp|service", re.I)),
-    ("security", "सुरक्षा / अनुगमन / नियम", "Security / Regulation", re.compile(r"प्रहरी|पक्राउ|साइबर|कारबाही|अनुगमन|बजार|सेबोन|धितोपत्र|सुरक्षा|न्यायिक|उजुरी|police|arrest|cyber|monitor|inspection|sebon|security", re.I)),
+    ("security", "सुरक्षा / प्रहरी / सेना / नियम", "Security / Police / Army", re.compile(r"नेपाल प्रहरी|नेपाली सेना|सशस्त्र प्रहरी|ट्राफिक प्रहरी|साइबर ब्युरो|गृह मन्त्रालय|अख्तियार|सीडीओ|प्रहरी|सेना|आर्मी|पक्राउ|साइबर|कारबाही|अनुगमन|बजार|सेबोन|धितोपत्र|सुरक्षा|न्यायिक|उजुरी|निषेधाज्ञा|police|army|apf|ciaa|moha|arrest|cyber|monitor|inspection|sebon|security", re.I)),
     ("ecn", "निर्वाचन आयोग गतिविधि", "Election Commission", re.compile(r"निर्वाचन आयोग|मतदाता|उम्मेदवार|आचारसंहिता|उपनिर्वाचन|समानुपातिक|election commission|voter|ballot", re.I)),
     ("party", "राजनीतिक दल गतिविधि", "Political Party Update", re.compile(r"पार्टी|कांग्रेस|एमाले|माओवादी|रास्वपा|राप्रपा|जसपा|जनमत|लोसपा|समाजवादी|उन्मुक्ति|नेमकिपा|जनमोर्चा|अधिवेशन|महाधिवेशन|केन्द्रीय समिति|संसदीय दल", re.I)),
     ("aarthik", "आर्थिक / बजार / अर्थतन्त्र", "Aarthik / Economy / Market", re.compile(r"अर्थ|आर्थिक|नेप्से|सेयर|शेयर|आईपीओ|आइपिओ|राष्ट्र बैंक|बैंक|ब्याज|रेमिट्यान्स|राजस्व|कर|व्यापार|जलविद्युत|सुनचाँदी|nepse|ipo|bank|nrb|economy|remittance|trade", re.I)),
@@ -444,7 +444,7 @@ def fetch_gov_portal(cfg):
 
 
 CIVIC_OR_PARTY_KW = re.compile(
-    r"नगरपालिका|गाउँपालिका|महानगर|उपमहानगर|वडा|प्रदेश|निर्वाचन|मन्त्रिपरिषद्|संसद्|स्थानीय|आयोग|बोलपत्र|बजेट|शिलान्यास|उद्घाटन|कांग्रेस|एमाले|माओवादी|रास्वपा|राप्रपा|जसपा|जनमत|लोसपा|समाजवादी|उन्मुक्ति|नेमकिपा|जनमोर्चा|नेप्से|सेयर|राष्ट्र बैंक|रेमिट्यान्स|अर्थतन्त्र|राजस्व|municipality|ward|province|election|nepse|economy",
+    r"नगरपालिका|गाउँपालिका|महानगर|उपमहानगर|वडा|प्रदेश|निर्वाचन|मन्त्रिपरिषद्|संसद्|स्थानीय|आयोग|बोलपत्र|बजेट|शिलान्यास|उद्घाटन|कांग्रेस|एमाले|माओवादी|रास्वपा|राप्रपा|जसपा|जनमत|लोसपा|समाजवादी|उन्मुक्ति|नेमकिपा|जनमोर्चा|नेप्से|सेयर|राष्ट्र बैंक|रेमिट्यान्स|अर्थतन्त्र|राजस्व|नेपाल प्रहरी|नेपाली सेना|सशस्त्र प्रहरी|साइबर ब्युरो|गृह मन्त्रालय|अख्तियार|प्रहरी|सुरक्षा|municipality|ward|province|election|nepse|economy|police|army|cyber|security",
     re.I,
 )
 
@@ -469,11 +469,12 @@ def fetch_rss(cfg):
                 if not cat:
                     p_ne, _ = match_party(title)
                     cat = "ecn" if re.search(r"निर्वाचन आयोग|मतदाता|election commission", title, re.I) else (
+                        "security" if re.search(r"नेपाल प्रहरी|नेपाली सेना|सशस्त्र प्रहरी|ट्राफिक प्रहरी|साइबर ब्युरो|गृह मन्त्रालय|अख्तियार|सीडीओ|सेबोन|प्रहरी|सेना|सुरक्षा|police|army|apf|ciaa|cyber|sebon|security", title, re.I) else (
                         "local" if re.search(r"नगरपालिका|गाउँपालिका|महानगर|उपमहानगर|वडा|स्थानीय|ward|municipality", title, re.I) else (
                         "party" if p_ne else (
                         "aarthik" if re.search(r"नेप्से|सेयर|शेयर|आइपिओ|राष्ट्र बैंक|बैंक|ब्याज|रेमिट्यान्स|अर्थतन्त्र|बजेट|कर|राजस्व|सुनचाँदी|nepse|economy|bank|budget", title, re.I) else (
                         "province" if re.search(r"प्रदेश|मुख्यमन्त्री|province", title, re.I) else "gov"
-                    ))))
+                    )))))
                 g_src = ""
                 if ("Feed" in src_en or "लाइभ" in src_ne or "दल" in src_ne) and " - " in title:
                     parts = title.rsplit(" - ", 1)
@@ -493,7 +494,14 @@ def fetch_rss(cfg):
 def main():
     gov_portals = [
         ("gov", "OPMCM (Prime Minister Office)", "प्रधानमन्त्री तथा मन्त्रिपरिषद्", "https://www.opmcm.gov.np/", r"/content/[0-9]+", "नेपाल सरकार (संघीय)", "Federal Gov Nepal"),
-        ("gov", "SEBON (Securities Board)", "नेपाल धितोपत्र बोर्ड (SEBON)", "https://sebon.gov.np/", r"(?:notice|news|press|uploads|circular|content).+[0-9]", "SEBON नेपाल", "SEBON Nepal"),
+        ("security", "SEBON (Securities Board)", "नेपाल धितोपत्र बोर्ड (SEBON)", "https://sebon.gov.np/", r"(?:notice|news|press|uploads|circular|content).+[0-9]", "SEBON नेपाल", "SEBON Nepal"),
+        ("security", "Nepal Police HQ", "नेपाल प्रहरी (Nepal Police)", "https://www.nepalpolice.gov.np/", r"(?:notice|news|press|bulletin|alert|content|page).+", "नेपाल प्रहरी", "Nepal Police"),
+        ("security", "Nepal Police Cyber Bureau", "साइबर ब्युरो (Cyber Bureau)", "https://cyberbureau.nepalpolice.gov.np/", r"(?:notice|news|press|alert|content|bulletin).+", "नेपाल प्रहरी साइबर ब्युरो", "Nepal Police Cyber Bureau"),
+        ("security", "Nepal Army", "नेपाली सेना (Nepal Army)", "https://www.nepalarmy.mil.np/", r"(?:notice|news|press|vacancy|article|content).+", "नेपाली सेना", "Nepal Army"),
+        ("security", "Armed Police Force (APF)", "सशस्त्र प्रहरी बल (APF)", "https://www.apf.gov.np/", r"(?:notice|news|press|tender|content).+", "सशस्त्र प्रहरी बल (APF)", "Armed Police Force (APF)"),
+        ("security", "NCSC Nepal (National CERT)", "राष्ट्रिय साइबर सुरक्षा केन्द्र (NCSC)", "https://www.ncsc.gov.np/", r"(?:advisory|alert|notice|news|content).+", "NCSC नेपाल", "NCSC Nepal"),
+        ("security", "Ministry of Home Affairs (MoHA)", "गृह मन्त्रालय (MoHA)", "https://moha.gov.np/", r"(?:notice|news|press|suchana|content).+", "गृह मन्त्रालय", "Ministry of Home Affairs"),
+        ("security", "CIAA (Anti-Corruption)", "अख्तियार दुरुपयोग अनुसन्धान आयोग", "https://ciaa.gov.np/", r"(?:press|news|notice|content).+", "अख्तियार (CIAA)", "CIAA Nepal"),
         ("province", "Koshi Province Portal", "कोशी प्रदेश सरकार", "https://koshi.gov.np/", r"/notices/[0-9]+", "कोशी प्रदेश", "Koshi Province"),
         ("province", "Madhesh Province Portal", "मधेश प्रदेश सरकार", "https://madhesh.gov.np/", r"(?:notice|news|suchana|press)/.+", "मधेश प्रदेश", "Madhesh Province"),
         ("local", "Kathmandu Metro", "काठमाडौँ महानगरपालिका", "https://kathmandu.gov.np/", r"(?:content/|notice|news|suchana|press)/.+", "काठमाडौँ महानगरपालिका", "Kathmandu Metro"),
@@ -514,6 +522,10 @@ def main():
         ("Aarthik & NEPSE Feed", "नेपाल आर्थिक / नेप्से सारांश", "https://news.google.com/rss/search?q=%E0%A4%85%E0%A4%B0%E0%A5%8D%E0%A4%A5%E0%A4%A4%E0%A4%A8%E0%A5%8D%E0%A4%A4%E0%A5%8D%E0%A4%B0+OR+%E0%A4%A8%E0%A5%87%E0%A4%AA%E0%A5%8D%E0%A4%B8%E0%A5%87+OR+%E0%A4%B0%E0%A4%BE%E0%A4%B7%E0%A5%8D%E0%A4%9F%E0%A5%8D%E0%A4%B0+%E0%A4%AC%E0%A5%88%E0%A4%82%E0%A4%95+OR+%E0%A4%AC%E0%A4%9C%E0%A5%87%E0%A4%9F+Nepal&hl=ne&gl=NP&ceid=NP:ne", True, "aarthik"),
         ("Bizmandu Aarthik", "बिजमाण्डू (आर्थिक)", "https://www.bizmandu.com/feed", True, "aarthik"),
         ("Arthasarokar Aarthik", "अर्थसरोकार (आर्थिक)", "https://www.arthasarokar.com/feed", True, "aarthik"),
+        # Nepal Security: Nepal Police, Nepal Army, APF, Cyber Bureau, MoHA, CIAA
+        ("Nepal Police & Cyber Feed", "नेपाल प्रहरी र साइबर ब्युरो", "https://news.google.com/rss/search?q=%22%E0%A4%A8%E0%A5%87%E0%A4%AA%E0%A4%BE%E0%A4%B2+%E0%A4%AA%E0%A5%8D%E0%A4%B0%E0%A4%B9%E0%A4%B0%E0%A5%80%22+OR+%22%E0%A4%B8%E0%A4%BE%E0%A4%87%E0%A4%AC%E0%A4%B0+%E0%A4%AC%E0%A5%8D%E0%A4%AF%E0%A5%81%E0%A4%B0%E0%A5%8B%22+OR+%22%E0%A4%9F%E0%A5%8D%E0%A4%B0%E0%A4%BE%E0%A4%AB%E0%A4%BF%E0%A4%95+%E0%A4%AA%E0%A5%8D%E0%A4%B0%E0%A4%B9%E0%A4%B0%E0%A5%80%22+Nepal&hl=ne&gl=NP&ceid=NP:ne", True, "security"),
+        ("Nepal Army & APF Security Feed", "नेपाली सेना र सशस्त्र प्रहरी (APF)", "https://news.google.com/rss/search?q=%22%E0%A4%A8%E0%A5%87%E0%A4%AA%E0%A4%BE%E0%A4%B2%E0%A5%80+%E0%A4%B8%E0%A5%87%E0%A4%A8%E0%A4%BE%22+OR+%22%E0%A4%B8%E0%A4%B6%E0%A4%B8%E0%A5%8D%E0%A4%A4%E0%A5%8D%E0%A4%B0+%E0%A4%AA%E0%A5%8D%E0%A4%B0%E0%A4%B9%E0%A4%B0%E0%A5%80%22+OR+%22%E0%A4%97%E0%A5%83%E0%A4%B9+%E0%A4%AE%E0%A4%A8%E0%A5%8D%E0%A4%A4%E0%A5%8D%E0%A4%B0%E0%A4%BE%E0%A4%B2%E0%A4%AF%22+Nepal&hl=ne&gl=NP&ceid=NP:ne", True, "security"),
+        ("CIAA & National Security Feed", "अख्तियार र राष्ट्रिय सुरक्षा", "https://news.google.com/rss/search?q=%E0%A4%85%E0%A4%96%E0%A5%8D%E0%A4%A4%E0%A4%BF%E0%A4%AF%E0%A4%BE%E0%A4%B0+OR+%22%E0%A4%B8%E0%A4%BE%E0%A4%87%E0%A4%AC%E0%A4%B0+%E0%A4%B8%E0%A5%81%E0%A4%B0%E0%A4%95%E0%A5%8D%E0%A4%B7%E0%A4%BE%22+OR+%22%E0%A4%B0%E0%A4%BE%E0%A4%B7%E0%A5%8D%E0%A4%9F%E0%A5%8D%E0%A4%B0%E0%A4%BF%E0%A4%AF+%E0%A4%B8%E0%A5%81%E0%A4%B0%E0%A4%95%E0%A5%8D%E0%A4%B7%E0%A4%BE%22+Nepal&hl=ne&gl=NP&ceid=NP:ne", True, "security"),
         # All Political Parties Live Updates
         ("Parties Feed (NC / UML / Maoist)", "राजनीतिक दल अपडेट (कांग्रेस/एमाले/माओवादी)", "https://news.google.com/rss/search?q=%E0%A4%A8%E0%A5%87%E0%A4%AA%E0%A4%BE%E0%A4%B2%E0%A5%80+%E0%A4%95%E0%A4%BE%E0%A4%82%E0%A4%97%E0%A5%8D%E0%A4%B0%E0%A5%87%E0%A4%B8+OR+%E0%A4%8F%E0%A4%AE%E0%A4%BE%E0%A4%B2%E0%A5%87+OR+%E0%A4%AE%E0%A4%BE%E0%A4%93%E0%A4%B5%E0%A4%BE%E0%A4%A6%E0%A5%80+Nepal&hl=ne&gl=NP&ceid=NP:ne", True, "party"),
         ("Parties Feed (RSP / RPP / JSP / US)", "राजनीतिक दल अपडेट (रास्वपा/राप्रपा/जसपा/समाजवादी)", "https://news.google.com/rss/search?q=%E0%A4%B0%E0%A4%BE%E0%A4%B8%E0%A5%8D%E0%A4%B5%E0%A4%AA%E0%A4%BE+OR+%E0%A4%B0%E0%A4%BE%E0%A4%AA%E0%A5%8D%E0%A4%B0%E0%A4%AA%E0%A4%BE+OR+%E0%A4%9C%E0%A4%B8%E0%A4%AA%E0%A4%BE+OR+%E0%A4%8F%E0%A4%95%E0%A5%80%E0%A4%95%E0%A5%83%E0%A4%A4+%E0%A4%B8%E0%A4%AE%E0%A4%BE%E0%A4%9C%E0%A4%B5%E0%A4%BE%E0%A4%A6%E0%A5%80&hl=ne&gl=NP&ceid=NP:ne", True, "party"),
@@ -548,7 +560,7 @@ def main():
     seen_titles = set()
     seen_urls = set()
     cat_counts = {}
-    cat_caps = {"local": 75, "ecn": 30, "province": 25, "gov": 30, "party": 50, "aarthik": 45}
+    cat_caps = {"local": 75, "security": 40, "ecn": 30, "province": 25, "gov": 30, "party": 50, "aarthik": 45}
     for it in all_items:
         nt = re.sub(r"\W+", "", it["title"].lower())[:80]
         if not nt or nt in seen_titles or (it["url"] and it["url"] in seen_urls):
@@ -562,7 +574,7 @@ def main():
         cat_counts[c] = cat_counts.get(c, 0) + 1
         it.pop("ts", None)
         deduped.append(it)
-        if len(deduped) >= 200:
+        if len(deduped) >= 230:
             break
 
     if not deduped:
