@@ -8,9 +8,14 @@ on:
 permissions:
   contents: write
 
+concurrency:
+  group: sync-gov-notices
+  cancel-in-progress: false
+
 jobs:
   sync:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - name: Checkout site
         uses: actions/checkout@v4
@@ -36,6 +41,7 @@ jobs:
           git add nepal-gov-notices.json nepal-gov-notices.js
           if ! git diff --cached --quiet; then
             git commit -m "Auto-sync full notices, ward details & political party updates"
+            git pull --rebase --autostash origin main || true
             git push
           else
             echo "No notice changes."
