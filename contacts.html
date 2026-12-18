@@ -408,6 +408,63 @@
     .sec-badge.sp { background: #fee2e2; color: #b91c1c; }
     .sec-badge.ward { background: #dcfce7; color: #15803d; }
 
+    /* Cascading Province -> Jila -> City Cards */
+    .geo-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px;
+      margin-bottom: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .geo-level-hdr {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11.5px;
+      font-weight: 800;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      margin-bottom: 6px;
+    }
+    .geo-cards {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+    .geo-card {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 7px 11px;
+      font-size: 12.5px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: 0.12s;
+    }
+    .geo-card:hover { border-color: var(--primary-2); }
+    .geo-card.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+    .geo-cnt {
+      font-size: 11px;
+      padding: 1px 6px;
+      border-radius: 999px;
+      background: var(--surface);
+      color: var(--muted);
+    }
+    .geo-card.active .geo-cnt {
+      background: rgba(255,255,255,0.22);
+      color: #fff;
+    }
+
     /* 3-Level Hierarchy Explorer (Ministry -> Department -> Sub-Part) */
     .hier-panel {
       background: var(--surface);
@@ -1036,6 +1093,31 @@
 
     <!-- TAB 1: CONTACTS -->
     <section id="tab-contacts">
+      <!-- Cascading Province -> District (Jila) -> City Cards AT TOP -->
+      <div class="geo-box" id="geoBox">
+        <div>
+          <div class="geo-level-hdr">
+            <span>📍 1. Select Province / Pradesh</span>
+            <button class="chip" onclick="selectProvince('')" style="padding:2px 9px;">Show All Nepal</button>
+          </div>
+          <div class="geo-cards" id="provCardsGrid"></div>
+        </div>
+        <div id="distCardsWrap" class="hidden" style="border-top:1px solid var(--border);padding-top:9px;">
+          <div class="geo-level-hdr">
+            <span id="distLevelLabel">🗺️ 2. Select District (Jila)</span>
+            <button class="chip" onclick="selectDistrict('')" style="padding:2px 9px;">All Districts</button>
+          </div>
+          <div class="geo-cards" id="distCardsGrid"></div>
+        </div>
+        <div id="cityCardsWrap" class="hidden" style="border-top:1px solid var(--border);padding-top:9px;">
+          <div class="geo-level-hdr">
+            <span id="cityLevelLabel">🏙️ 3. Select City / Palika / Office</span>
+            <button class="chip" onclick="selectCity('')" style="padding:2px 9px;">All Cities</button>
+          </div>
+          <div class="geo-cards" id="cityCardsGrid"></div>
+        </div>
+      </div>
+
       <!-- Dedicated Contact Sections (CDO, SP, Ward Karyalaya, etc.) -->
       <div class="sections-grid" id="sectionsGrid"></div>
 
@@ -1061,7 +1143,7 @@
           <strong id="activeSectionTitle">All Contacts</strong>
           <span id="activeSectionCount" style="font-size:12.5px;color:var(--muted);margin-left:6px;"></span>
         </div>
-        <button class="btn-secondary" onclick="setTagFilter('ALL')">Show All Sections</button>
+        <button class="btn-secondary" onclick="resetHierarchy()">Show All</button>
       </div>
 
       <!-- Favorites Speed Dial Strip -->
@@ -1478,6 +1560,9 @@
     let isSyncing = false;
     let activeTab = "contacts";
     let activeTagFilter = "ALL";
+    let selProvince = "";
+    let selDistrict = "";
+    let selCity = "";
     let selMinistry = "";
     let selDept = "";
     let selSubpart = "";
@@ -1818,12 +1903,125 @@
     function renderAll(triggerCloud = true) {
       saveData(triggerCloud);
       renderStats();
+      renderGeoCards();
       renderSectionsGrid();
       renderHierarchyControls();
       renderTagFilters();
       renderFavStrip();
       renderContacts();
       renderLogs();
+    }
+
+    const PROVINCE_ORDER = [
+      "Koshi Province", "Madhesh Province", "Bagmati Province", "Gandaki Province",
+      "Lumbini Province", "Karnali Province", "Sudurpaschim Province", "Central / Federal", "Personal / General"
+    ];
+
+    function renderGeoCards() {
+      const provGrid = document.getElementById("provCardsGrid");
+      if (!provGrid) return;
+      const pCounts = {};
+      contacts.forEach((c) => {
+        const p = c.province || "Personal / General";
+        pCounts[p] = (pCounts[p] || 0) + 1;
+      });
+      const orderedProvs = PROVINCE_ORDER.filter((p) => pCounts[p]);
+      Object.keys(pCounts).forEach((p) => { if (!orderedProvs.includes(p)) orderedProvs.push(p); });
+
+      provGrid.innerHTML =
+        `<button class="geo-card ${selProvince === "" ? "active" : ""}" onclick="selectProvince('')">
+          <span>🇳🇵 All Nepal</span><span class="geo-cnt">${contacts.length}</span>
+        </button>` +
+        orderedProvs.map((p) => `
+          <button class="geo-card ${selProvince === p ? "active" : ""}" onclick="selectProvince('${escJs(p)}')">
+            <span>${esc(p)}</span><span class="geo-cnt">${pCounts[p]}</span>
+          </button>
+        `).join("");
+
+      const distWrap = document.getElementById("distCardsWrap");
+      const distGrid = document.getElementById("distCardsGrid");
+      if (!selProvince) {
+        distWrap.classList.add("hidden");
+        document.getElementById("cityCardsWrap").classList.add("hidden");
+        return;
+      }
+
+      const dCounts = {};
+      contacts.forEach((c) => {
+        if ((c.province || "Personal / General") === selProvince && c.district) {
+          dCounts[c.district] = (dCounts[c.district] || 0) + 1;
+        }
+      });
+      const dists = Object.keys(dCounts).sort((a, b) => a.localeCompare(b));
+      if (!dists.length) {
+        distWrap.classList.add("hidden");
+        document.getElementById("cityCardsWrap").classList.add("hidden");
+        return;
+      }
+      distWrap.classList.remove("hidden");
+      document.getElementById("distLevelLabel").textContent = `🗺️ 2. Districts (Jila) in ${selProvince} (${dists.length})`;
+      distGrid.innerHTML =
+        `<button class="geo-card ${selDistrict === "" ? "active" : ""}" onclick="selectDistrict('')">
+          <span>All ${esc(selProvince)}</span><span class="geo-cnt">${pCounts[selProvince] || 0}</span>
+        </button>` +
+        dists.map((d) => `
+          <button class="geo-card ${selDistrict === d ? "active" : ""}" onclick="selectDistrict('${escJs(d)}')">
+            <span>${esc(d)}</span><span class="geo-cnt">${dCounts[d]}</span>
+          </button>
+        `).join("");
+
+      const cityWrap = document.getElementById("cityCardsWrap");
+      const cityGrid = document.getElementById("cityCardsGrid");
+      if (!selDistrict) {
+        cityWrap.classList.add("hidden");
+        return;
+      }
+      const cCounts = {};
+      contacts.forEach((c) => {
+        if ((c.province || "Personal / General") === selProvince && c.district === selDistrict) {
+          const ct = c.city || `${selDistrict} (General)`;
+          cCounts[ct] = (cCounts[ct] || 0) + 1;
+        }
+      });
+      const cities = Object.keys(cCounts).sort((a, b) => a.localeCompare(b));
+      cityWrap.classList.remove("hidden");
+      document.getElementById("cityLevelLabel").textContent = `🏙️ 3. Cities / Palikas / Offices in ${selDistrict} (${cities.length})`;
+      cityGrid.innerHTML =
+        `<button class="geo-card ${selCity === "" ? "active" : ""}" onclick="selectCity('')">
+          <span>All ${esc(selDistrict)}</span><span class="geo-cnt">${dCounts[selDistrict] || 0}</span>
+        </button>` +
+        cities.map((ct) => `
+          <button class="geo-card ${selCity === ct ? "active" : ""}" onclick="selectCity('${escJs(ct)}')">
+            <span>${esc(ct)}</span><span class="geo-cnt">${cCounts[ct]}</span>
+          </button>
+        `).join("");
+    }
+
+    function selectProvince(p) {
+      selProvince = p;
+      selDistrict = "";
+      selCity = "";
+      visibleLimit = 80;
+      renderGeoCards();
+      renderSectionsGrid();
+      renderContacts();
+    }
+
+    function selectDistrict(d) {
+      selDistrict = d;
+      selCity = "";
+      visibleLimit = 80;
+      renderGeoCards();
+      renderSectionsGrid();
+      renderContacts();
+    }
+
+    function selectCity(ct) {
+      selCity = ct;
+      visibleLimit = 80;
+      renderGeoCards();
+      renderSectionsGrid();
+      renderContacts();
     }
 
     function getContactHierarchy(c) {
@@ -1890,11 +2088,15 @@
     }
 
     function resetHierarchy() {
+      selProvince = "";
+      selDistrict = "";
+      selCity = "";
       selMinistry = "";
       selDept = "";
       selSubpart = "";
       activeTagFilter = "ALL";
       visibleLimit = 80;
+      renderGeoCards();
       renderSectionsGrid();
       renderHierarchyControls();
       renderTagFilters();
@@ -1917,8 +2119,14 @@
     function renderSectionsGrid() {
       const grid = document.getElementById("sectionsGrid");
       if (!grid) return;
+      const geoScope = contacts.filter((c) => {
+        if (selProvince && (c.province || "Personal / General") !== selProvince) return false;
+        if (selDistrict && c.district !== selDistrict) return false;
+        if (selCity && (c.city || `${selDistrict} (General)`) !== selCity) return false;
+        return true;
+      });
       grid.innerHTML = SECTION_DEFS.map((s) => {
-        const cnt = contacts.filter(s.match).length;
+        const cnt = geoScope.filter(s.match).length;
         return `
           <button class="sec-card ${activeTagFilter === s.key ? "active" : ""}" onclick="setTagFilter('${escJs(s.key)}')">
             <span class="sec-card-title">${s.icon} ${esc(s.title)}</span>
@@ -2025,6 +2233,9 @@
 
       const secDef = SECTION_DEFS.find((s) => s.key === activeTagFilter);
       let list = contacts.filter((c) => {
+        if (selProvince && (c.province || "Personal / General") !== selProvince) return false;
+        if (selDistrict && c.district !== selDistrict) return false;
+        if (selCity && (c.city || `${selDistrict} (General)`) !== selCity) return false;
         if (selMinistry || selDept || selSubpart) {
           const { m, d, s } = getContactHierarchy(c);
           if (selMinistry && m !== selMinistry) return false;
@@ -2044,7 +2255,7 @@
         }
         if (!q) return true;
         const haystack = [
-          c.name, c.role, c.section, c.ministry, c.department, c.subpart, c.company, c.email, c.address, c.notes,
+          c.name, c.role, c.section, c.province, c.district, c.city, c.ministry, c.department, c.subpart, c.company, c.email, c.address, c.notes,
           (c.tags || []).join(" "),
           (c.phones || []).map((p) => p.number).join(" ")
         ].join(" ").toLowerCase();
@@ -2074,15 +2285,15 @@
       const banner = document.getElementById("activeSectionBanner");
       const secDef = SECTION_DEFS.find((s) => s.key === activeTagFilter);
       if (banner) {
+        const hasGeo = !!(selProvince || selDistrict || selCity);
         const hasHier = !!(selMinistry || selDept || selSubpart);
-        const showBanner = activeTagFilter !== "ALL" || hasHier;
+        const showBanner = activeTagFilter !== "ALL" || hasHier || hasGeo;
         banner.classList.toggle("show", showBanner);
         if (showBanner) {
-          const pathParts = [selMinistry, selDept, selSubpart].filter(Boolean);
-          const titleTxt = pathParts.length
-            ? pathParts.join(" › ")
-            : (secDef ? `${secDef.icon} ${secDef.title} Section` : activeTagFilter.replace("TAG:", "🏷️ "));
-          document.getElementById("activeSectionTitle").textContent = titleTxt;
+          const pathParts = [selProvince, selDistrict, selCity, selMinistry, selDept, selSubpart].filter(Boolean);
+          if (secDef && activeTagFilter !== "ALL") pathParts.push(`${secDef.icon} ${secDef.title}`);
+          else if (activeTagFilter.startsWith("TAG:")) pathParts.push(activeTagFilter.replace("TAG:", "🏷️ "));
+          document.getElementById("activeSectionTitle").textContent = pathParts.join(" › ");
           document.getElementById("activeSectionCount").textContent = `(${list.length} contacts)`;
         }
       }
