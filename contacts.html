@@ -960,9 +960,12 @@
         <div class="search-row">
           <div class="search-input-wrap">
             <span class="search-icon">🔍</span>
-            <input type="text" id="searchInput" placeholder="Search name, phone, company, ward, tag, notes..." />
+            <input type="text" id="searchInput" placeholder="Search name, phone, role (CDO, DSP, Ward), district, tag..." />
             <button class="clear-search" id="clearSearchBtn" title="Clear">✕</button>
           </div>
+          <select class="select-box" id="allTagsSelect" onchange="if(this.value)setTagFilter(this.value)">
+            <option value="ALL">🏷️ All Roles / Tags</option>
+          </select>
           <select class="select-box" id="sortSelect">
             <option value="name-asc">Sort: Name (A-Z)</option>
             <option value="name-desc">Sort: Name (Z-A)</option>
@@ -1729,7 +1732,8 @@
         { key: "FAV", label: `⭐ Favorites (${contacts.filter(c => c.favorite).length})` },
         { key: "FOLLOWUP", label: `⏰ Follow-up (${contacts.filter(c => c.followup).length})` }
       ];
-      Object.keys(tagCounts).sort().forEach((t) => {
+      const sortedTags = Object.keys(tagCounts).sort((a, b) => tagCounts[b] - tagCounts[a]);
+      sortedTags.slice(0, 24).forEach((t) => {
         chips.push({ key: "TAG:" + t, label: `${t} (${tagCounts[t]})` });
       });
 
@@ -1738,6 +1742,12 @@
           ${esc(ch.label)}
         </button>
       `).join("");
+
+      const sel = document.getElementById("allTagsSelect");
+      if (sel) {
+        sel.innerHTML = `<option value="ALL">🏷️ All Roles / Tags (${sortedTags.length})</option>` +
+          sortedTags.map((t) => `<option value="TAG:${esc(t)}" ${activeTagFilter === "TAG:" + t ? "selected" : ""}>${esc(t)} (${tagCounts[t]})</option>`).join("");
+      }
     }
 
     function setTagFilter(key) {
