@@ -275,7 +275,7 @@
 
     .search-input-wrap input {
       width: 100%;
-      padding: 10px 36px 10px 36px;
+      padding: 10px 64px 10px 36px;
       border-radius: 10px;
       border: 1px solid var(--border);
       background: var(--surface-2);
@@ -293,12 +293,46 @@
     }
     .clear-search {
       position: absolute;
-      right: 10px;
+      right: 36px;
       top: 50%;
       transform: translateY(-50%);
       color: var(--muted);
       font-size: 16px;
       display: none;
+    }
+    .voice-search-btn {
+      position: absolute;
+      right: 8px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 26px;
+      height: 26px;
+      border-radius: 8px;
+      display: grid;
+      place-items: center;
+      font-size: 14px;
+      color: var(--muted);
+      transition: 0.14s;
+    }
+    .voice-search-btn:hover { background: var(--border); color: var(--text); }
+    .voice-search-btn.listening {
+      background: var(--danger-soft);
+      color: var(--danger);
+    }
+    .search-helper-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .quick-search-chips {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-wrap: wrap;
     }
 
     .filter-toggle-btn {
@@ -1223,13 +1257,25 @@
         <div class="search-row">
           <div class="search-input-wrap">
             <span class="search-icon">🔍</span>
-            <input type="text" id="searchInput" placeholder="Search name, phone, district, CDO, SP, ward..." />
-            <button class="clear-search" id="clearSearchBtn" title="Clear">✕</button>
+            <input type="text" id="searchInput" placeholder='Search name, last 4 digits, or "cdo morang", "ward 32"...' />
+            <button type="button" class="clear-search" id="clearSearchBtn" title="Clear">✕</button>
+            <button type="button" class="voice-search-btn hidden" id="voiceSearchBtn" title="Voice Search" onclick="startVoiceSearch()">🎤</button>
           </div>
           <button type="button" class="filter-toggle-btn" id="filterDrawerBtn" onclick="toggleFilterDrawer()">
             🎛️ Filters <span class="filter-badge" id="filterCountBadge">0</span>
           </button>
           <button type="button" class="btn-secondary" id="toggleSelectModeBtn">☑️ Select</button>
+        </div>
+        <div class="search-helper-row" id="searchHelperRow">
+          <span id="searchResultInfo">Loading contacts...</span>
+          <div class="quick-search-chips" id="quickSearchChips">
+            <button type="button" class="chip" onclick="quickSearch('CDO')">CDO</button>
+            <button type="button" class="chip" onclick="quickSearch('SP')">SP</button>
+            <button type="button" class="chip" onclick="quickSearch('Ward')">Ward</button>
+            <button type="button" class="chip" onclick="quickSearch('Mayor')">Mayor</button>
+            <button type="button" class="chip" onclick="quickSearch('Doctor')">Doctor</button>
+          </div>
+          <button type="button" class="chip hidden" id="searchAllNepalBtn" onclick="searchAcrossAllNepal()">🌐 Search All Nepal</button>
         </div>
       </div>
 
@@ -1719,6 +1765,9 @@
     let selectedIds = new Set();
     let pendingCallLogId = null;
     let pendingPhotoBase64 = "";
+    const searchIndexCache = new WeakMap();
+    let searchDebounceTimer = null;
+    let activeVoiceRec = null;
 
     // CSV temp state
     let csvParsedRows = [];
@@ -1857,12 +1906,18 @@
 
       const searchInput = document.getElementById("searchInput");
       const clearSearchBtn = document.getElementById("clearSearchBtn");
+      const voiceBtn = document.getElementById("voiceSearchBtn");
+      if (voiceBtn && (window.SpeechRecognition || window.webkitSpeechRecognition)) {
+        voiceBtn.classList.remove("hidden");
+      }
       searchInput.addEventListener("input", () => {
         clearSearchBtn.style.display = searchInput.value ? "block" : "none";
         visibleLimit = 80;
-        renderContacts();
+        clearTimeout(searchDebounceTimer);
+        searchDebounceTimer = setTimeout(() => renderContacts(), 85);
       });
       clearSearchBtn.addEventListener("click", () => {
+        clearTimeout(searchDebounceTimer);
         searchInput.value = "";
         clearSearchBtn.style.display = "none";
         visibleLimit = 80;
@@ -2334,11 +2389,78 @@
       }).join("");
     }
 
+    function getSearchEntry(c) {
+      let entry = searchIndexCache.get(c);
+      if (entry) return entry;
+      const name = (c.name || "").toLowerCase();
+      const role = [c.role, c.section, c.district, c.city, c.province, c.company].filter(Boolean).join(" ").toLowerCase();
+      const phoneRaw = (c.phones || []).map((p) => p.number || "").join(" ");
+      const digits = phoneRaw.replace(/\D/g, "");
+      const text = [
+        name, role, c.ministry, c.department, c.subpart, c.email, c.address, c.notes,
+        (c.tags || []).join(" "), phoneRaw.toLowerCase()
+      ].filter(Boolean).join(" ");
+      entry = { name, role, text, digits };
+      searchIndexCache.set(c, entry);
+      return entry;
+    }
+
+    function quickSearch(term) {
+      const searchInput = document.getElementById("searchInput");
+      const clearSearchBtn = document.getElementById("clearSearchBtn");
+      if (!searchInput) return;
+      searchInput.value = term;
+      if (clearSearchBtn) clearSearchBtn.style.display = term ? "block" : "none";
+      visibleLimit = 80;
+      renderContacts();
+    }
+
+    function searchAcrossAllNepal() {
+      selProvince = "";
+      selDistrict = "";
+      selCity = "";
+      activeTagFilter = "ALL";
+      visibleLimit = 80;
+      renderGeoCards();
+      renderSectionsGrid();
+      renderTagFilters();
+      renderContacts();
+    }
+
+    function startVoiceSearch() {
+      const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!SR) return showToast("Voice search not supported on this browser");
+      const btn = document.getElementById("voiceSearchBtn");
+      if (activeVoiceRec) {
+        try { activeVoiceRec.stop(); } catch (_) {}
+        return;
+      }
+      const rec = new SR();
+      activeVoiceRec = rec;
+      rec.lang = "en-NP";
+      rec.interimResults = false;
+      rec.maxAlternatives = 1;
+      if (btn) btn.classList.add("listening");
+      rec.onresult = (e) => {
+        const transcript = (e.results && e.results[0] && e.results[0][0] && e.results[0][0].transcript) || "";
+        if (transcript) quickSearch(transcript.trim());
+      };
+      rec.onerror = () => showToast("Could not hear voice clearly");
+      rec.onend = () => {
+        activeVoiceRec = null;
+        if (btn) btn.classList.remove("listening");
+      };
+      rec.start();
+    }
+
     function getFilteredContacts() {
       const q = document.getElementById("searchInput").value.trim().toLowerCase();
       const sortBy = document.getElementById("sortSelect").value;
+      const terms = q ? q.split(/\s+/).filter(Boolean) : [];
+      const qDigits = q.replace(/\D/g, "");
 
       const secDef = SECTION_DEFS.find((s) => s.key === activeTagFilter);
+      const scores = q ? new Map() : null;
       let list = contacts.filter((c) => {
         if (selProvince && (c.province || "Personal / General") !== selProvince) return false;
         if (selDistrict && c.district !== selDistrict) return false;
@@ -2354,16 +2476,31 @@
             if (!(c.tags || []).includes(t)) return false;
           }
         }
-        if (!q) return true;
-        const haystack = [
-          c.name, c.role, c.section, c.province, c.district, c.city, c.ministry, c.department, c.subpart, c.company, c.email, c.address, c.notes,
-          (c.tags || []).join(" "),
-          (c.phones || []).map((p) => p.number).join(" ")
-        ].join(" ").toLowerCase();
-        return haystack.includes(q);
+        if (!terms.length) return true;
+        const idx = getSearchEntry(c);
+        for (let i = 0; i < terms.length; i++) {
+          const t = terms[i];
+          const tDigits = t.replace(/\D/g, "");
+          const hitText = idx.text.includes(t);
+          const hitDigits = tDigits.length >= 3 && idx.digits.includes(tDigits);
+          if (!hitText && !hitDigits) return false;
+        }
+        let sc = 0;
+        if (idx.name === q) sc += 100;
+        else if (idx.name.startsWith(q)) sc += 70;
+        else if (idx.name.includes(q)) sc += 45;
+        else if (terms.every((t) => idx.name.includes(t))) sc += 35;
+        if (qDigits.length >= 3 && idx.digits.includes(qDigits)) sc += 50;
+        if (idx.role.includes(q)) sc += 20;
+        scores.set(c, sc);
+        return true;
       });
 
       list.sort((a, b) => {
+        if (scores) {
+          const diff = (scores.get(b) || 0) - (scores.get(a) || 0);
+          if (diff !== 0) return diff;
+        }
         if (sortBy === "name-asc") return (a.name || "").localeCompare(b.name || "");
         if (sortBy === "name-desc") return (b.name || "").localeCompare(a.name || "");
         if (sortBy === "recent") return (b.createdAt || 0) - (a.createdAt || 0);
@@ -2383,6 +2520,20 @@
       updateFilterBadge();
       const grid = document.getElementById("contactsGrid");
       const list = getFilteredContacts();
+      const qRaw = (document.getElementById("searchInput").value || "").trim();
+      const hasAnyFilter = !!(selProvince || selDistrict || selCity || activeTagFilter !== "ALL");
+      const infoEl = document.getElementById("searchResultInfo");
+      const chipsEl = document.getElementById("quickSearchChips");
+      const allNepalBtn = document.getElementById("searchAllNepalBtn");
+      if (infoEl) {
+        if (qRaw) {
+          infoEl.innerHTML = `Found <strong>${list.length.toLocaleString()}</strong> ${list.length === 1 ? "contact" : "contacts"} for "${esc(qRaw)}"`;
+        } else {
+          infoEl.innerHTML = `Showing <strong>${list.length.toLocaleString()}</strong> of ${contacts.length.toLocaleString()} contacts`;
+        }
+      }
+      if (chipsEl) chipsEl.classList.toggle("hidden", !!qRaw);
+      if (allNepalBtn) allNepalBtn.classList.toggle("hidden", !(qRaw && hasAnyFilter));
 
       const banner = document.getElementById("activeSectionBanner");
       const secDef = SECTION_DEFS.find((s) => s.key === activeTagFilter);
@@ -2411,11 +2562,12 @@
               ${contacts.length ? "No matching contacts found" : "Your contact book is empty"}
             </div>
             <p style="font-size:13px;margin-bottom:14px;">
-              ${contacts.length ? "Try clearing search or filter." : "Add a contact manually or import all your contacts from a .CSV file."}
+              ${contacts.length ? "Try clearing search or searching across All Nepal." : "Add a contact manually or import all your contacts from a .CSV file."}
             </p>
             <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;">
-              <button class="btn-primary" onclick="openContactModal()">+ Add Contact</button>
-              <button class="btn-secondary" onclick="switchTab('csv')">📥 Import .CSV</button>
+              ${contacts.length && hasAnyFilter ? `<button class="btn-primary" onclick="searchAcrossAllNepal()">🌐 Search All Nepal</button>` : ""}
+              ${contacts.length && qRaw ? `<button class="btn-secondary" onclick="quickSearch('')">✕ Clear Search</button>` : ""}
+              ${!contacts.length ? `<button class="btn-primary" onclick="openContactModal()">+ Add Contact</button><button class="btn-secondary" onclick="switchTab('csv')">📥 Import .CSV</button>` : ""}
             </div>
           </div>
         `;
