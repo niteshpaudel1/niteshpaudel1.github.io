@@ -483,10 +483,11 @@
 
     /* Cascading Province -> Jila -> City Cards */
     .geo-box {
-      background: var(--surface-2);
+      background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 10px;
+      border-radius: var(--radius);
+      padding: 10px 12px;
+      margin-bottom: 10px;
       display: flex;
       flex-direction: column;
       gap: 8px;
@@ -1235,38 +1236,38 @@
       <!-- Single Clean Quick-Category Strip -->
       <div class="sections-grid" id="sectionsGrid"></div>
 
-      <!-- Collapsible Advanced Filters (Area, Tags, Sort) -->
+      <!-- Cascading Province -> District -> City (Always Visible) -->
+      <div class="geo-box" id="geoBox">
+        <div>
+          <div class="geo-level-hdr">
+            <span>📍 1. Province / Pradesh</span>
+            <button class="chip" onclick="selectProvince('')" style="padding:2px 9px;">All Nepal</button>
+          </div>
+          <div class="geo-cards" id="provCardsGrid"></div>
+        </div>
+        <div id="distCardsWrap" class="hidden" style="border-top:1px solid var(--border);padding-top:9px;">
+          <div class="geo-level-hdr">
+            <span id="distLevelLabel">🗺️ 2. District (Jila)</span>
+            <button class="chip" onclick="selectDistrict('')" style="padding:2px 9px;">All Districts</button>
+          </div>
+          <div class="geo-cards" id="distCardsGrid"></div>
+        </div>
+        <div id="cityCardsWrap" class="hidden" style="border-top:1px solid var(--border);padding-top:9px;">
+          <div class="geo-level-hdr">
+            <span id="cityLevelLabel">🏙️ 3. City / Palika / Office</span>
+            <button class="chip" onclick="selectCity('')" style="padding:2px 9px;">All Cities</button>
+          </div>
+          <div class="geo-cards" id="cityCardsGrid"></div>
+        </div>
+      </div>
+
+      <!-- Collapsible Advanced Filters (Tags, Sort & Tools) -->
       <div class="filter-drawer" id="filterDrawer">
         <div class="filter-drawer-head">
-          <span class="filter-drawer-title">📍 Filter by Area, Tags &amp; Sort</span>
+          <span class="filter-drawer-title">🏷️ Filter by Tags, Sort &amp; Tools</span>
           <div style="display:flex;gap:6px;">
             <button type="button" class="btn-secondary" style="padding:5px 10px;font-size:12px;" onclick="resetHierarchy()">↺ Reset All</button>
             <button type="button" class="btn-secondary" style="padding:5px 10px;font-size:12px;" onclick="toggleFilterDrawer(false)">Done</button>
-          </div>
-        </div>
-
-        <!-- Cascading Province -> District -> City -->
-        <div class="geo-box" id="geoBox">
-          <div>
-            <div class="geo-level-hdr">
-              <span>📍 1. Province / Pradesh</span>
-              <button class="chip" onclick="selectProvince('')" style="padding:2px 9px;">All Nepal</button>
-            </div>
-            <div class="geo-cards" id="provCardsGrid"></div>
-          </div>
-          <div id="distCardsWrap" class="hidden" style="border-top:1px solid var(--border);padding-top:9px;">
-            <div class="geo-level-hdr">
-              <span id="distLevelLabel">🗺️ 2. District (Jila)</span>
-              <button class="chip" onclick="selectDistrict('')" style="padding:2px 9px;">All Districts</button>
-            </div>
-            <div class="geo-cards" id="distCardsGrid"></div>
-          </div>
-          <div id="cityCardsWrap" class="hidden" style="border-top:1px solid var(--border);padding-top:9px;">
-            <div class="geo-level-hdr">
-              <span id="cityLevelLabel">🏙️ 3. City / Palika / Office</span>
-              <button class="chip" onclick="selectCity('')" style="padding:2px 9px;">All Cities</button>
-            </div>
-            <div class="geo-cards" id="cityCardsGrid"></div>
           </div>
         </div>
 
@@ -2212,9 +2213,6 @@
 
     function countActiveDrawerFilters() {
       let count = 0;
-      if (selProvince) count++;
-      if (selDistrict) count++;
-      if (selCity) count++;
       if (activeTagFilter && activeTagFilter.startsWith("TAG:")) count++;
       const sortEl = document.getElementById("sortSelect");
       if (sortEl && sortEl.value !== "name-asc") count++;
