@@ -3897,13 +3897,15 @@
           timeZone: 'Asia/Kathmandu',
           hour: '2-digit',
           minute: '2-digit',
+          second: '2-digit',
           hour12: false
         }).format(d);
         if (!includeDate) return `${timeStr} NPT`;
         const dateStr = new Intl.DateTimeFormat('en-GB', {
           timeZone: 'Asia/Kathmandu',
           day: '2-digit',
-          month: 'short'
+          month: 'short',
+          year: 'numeric'
         }).format(d);
         return `${dateStr}, ${timeStr} NPT`;
       } catch (_) {
@@ -3913,14 +3915,35 @@
 
     function formatRelativeTime(tsMs, isNe) {
       if (!tsMs) return isNe ? 'ताजा' : 'Recent';
-      const diffSec = Math.max(0, Math.floor((Date.now() - tsMs) / 1000));
-      const mins = Math.floor(diffSec / 60);
-      const hrs = Math.floor(diffSec / 3600);
-      const days = Math.floor(diffSec / 86400);
-      if (mins < 1) return isNe ? 'भर्खरै' : 'Just now';
-      if (mins < 60) return isNe ? `${mins} मिनेट अघि` : `${mins}m ago`;
-      if (hrs < 24) return isNe ? `${hrs} घण्टा अघि` : `${hrs}h ago`;
-      return isNe ? `${days} दिन अघि` : `${days}d ago`;
+      const totalSec = Math.max(0, Math.floor((Date.now() - tsMs) / 1000));
+      const days = Math.floor(totalSec / 86400);
+      const hrs = Math.floor((totalSec % 86400) / 3600);
+      const mins = Math.floor((totalSec % 3600) / 60);
+      const secs = totalSec % 60;
+      if (days > 0) {
+        return isNe
+          ? `${days} दिन ${hrs} घण्टा ${mins} मिनेट अघि`
+          : `${days}d ${hrs}h ${mins}m ago`;
+      }
+      if (hrs > 0) {
+        return isNe
+          ? `${hrs} घण्टा ${mins} मिनेट ${secs} सेकेन्ड अघि`
+          : `${hrs}h ${mins}m ${secs}s ago`;
+      }
+      if (mins > 0) {
+        return isNe
+          ? `${mins} मिनेट ${secs} सेकेन्ड अघि`
+          : `${mins}m ${secs}s ago`;
+      }
+      return isNe ? `${secs} सेकेन्ड अघि` : `${secs}s ago`;
+    }
+
+    function refreshLiveTimeLabels() {
+      const isNe = document.body.classList.contains('lang-ne');
+      document.querySelectorAll('.news-time-text[data-ts]').forEach(el => {
+        const ts = Number(el.dataset.ts || 0);
+        if (ts) el.textContent = formatPublishedLabel(ts, isNe);
+      });
     }
 
     function formatPublishedLabel(tsMs, isNe) {
@@ -4068,6 +4091,7 @@
 
           const tm = document.createElement('span');
           tm.className = 'news-time-text';
+          if (it.ts) tm.dataset.ts = String(it.ts);
           tm.textContent = formatPublishedLabel(it.ts, isNe);
           meta.appendChild(mLeft);
           meta.appendChild(tm);
@@ -4211,6 +4235,7 @@
 
           const timeSpan = document.createElement('span');
           timeSpan.className = 'news-time-text';
+          if (item.ts) timeSpan.dataset.ts = String(item.ts);
           timeSpan.textContent = formatPublishedLabel(item.ts, isNe);
 
           meta.appendChild(metaLeft);
@@ -4372,15 +4397,14 @@
     btnNe.addEventListener('click', () => setTimeout(renderNepalNews, 0));
     btnEn.addEventListener('click', () => setTimeout(renderNepalNews, 0));
 
-    // Real-time auto-refresh countdown (every 60 seconds) + live time tick
+    // Real-time auto-refresh countdown (every 60 seconds) + 1s live timestamp tick
     setInterval(() => {
       countdownSec--;
       if (countdownSec <= 0) {
         countdownSec = REFRESH_INTERVAL_SEC;
         loadNepal24hNews();
-      } else if (countdownSec % 30 === 0 && allNepalNews.length) {
-        renderNepalNews();
       }
+      if (allNepalNews.length) refreshLiveTimeLabels();
       const mm = String(Math.floor(countdownSec / 60)).padStart(2, '0');
       const ss = String(countdownSec % 60).padStart(2, '0');
       const isNe = document.body.classList.contains('lang-ne');
