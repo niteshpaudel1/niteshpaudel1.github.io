@@ -1106,6 +1106,8 @@
 
       <div class="grid-3" id="provincesGrid" style="margin-bottom:1.25rem;"></div>
 
+      <div class="card" id="provinceExplorerPanel" style="margin-bottom:1.25rem; border-left:5px solid var(--primary);"></div>
+
       <div class="card">
         <h3><span data-lang-block="ne">केन्द्रीय नेपाल सरकार र नागरिक सेवा वेबसाइटहरू (.gov.np)</span><span data-lang-block="en">Federal Ministries &amp; National Citizen Services (.gov.np)</span></h3>
         <div class="portal-chips">
@@ -3338,7 +3340,112 @@
       }
     });
 
-    // --- 2. Render 7 Provinces ---
+    // --- 2. Render 7 Provinces & Interactive Mahanagarpalika / Nagarpalika Explorer ---
+    let activeExplorerProvinceId = 'all';
+
+    function renderProvinceExplorer() {
+      const panel = document.getElementById('provinceExplorerPanel');
+      if (!panel) return;
+      panel.replaceChildren();
+
+      const head = document.createElement('div');
+      head.style.cssText = 'display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:0.65rem; margin-bottom:0.75rem;';
+      const h3 = document.createElement('h3');
+      h3.textContent = isNe()
+        ? '🏛️ ७ प्रदेश अन्तर्गत महानगरपालिका, उपमहानगरपालिका, नगरपालिका र गाउँपालिका विवरण'
+        : '🏛️ Mahanagarpalika, Upamahanagarpalika, Nagarpalika & Gaupalika by Province';
+      head.appendChild(h3);
+      panel.appendChild(head);
+
+      const tabBar = document.createElement('div');
+      tabBar.className = 'filter-bar';
+      tabBar.style.marginBottom = '0.85rem';
+      const allBtn = document.createElement('button');
+      allBtn.type = 'button';
+      allBtn.className = 'filter-btn' + (activeExplorerProvinceId === 'all' ? ' active' : '');
+      allBtn.textContent = isNe() ? 'सबै ७ प्रदेश (All 7)' : 'All 7 Provinces';
+      allBtn.addEventListener('click', () => { activeExplorerProvinceId = 'all'; renderProvinceExplorer(); });
+      tabBar.appendChild(allBtn);
+
+      GOV_DATA.provinces.forEach(p => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'filter-btn' + (activeExplorerProvinceId === String(p.id) ? ' active' : '');
+        b.textContent = isNe() ? p.name_ne : p.name_en;
+        b.addEventListener('click', () => { activeExplorerProvinceId = String(p.id); renderProvinceExplorer(); });
+        tabBar.appendChild(b);
+      });
+      panel.appendChild(tabBar);
+
+      const pDists = GOV_DATA.districts.filter(d => activeExplorerProvinceId === 'all' || String(d.pid) === activeExplorerProvinceId);
+      const distIds = new Set(pDists.map(d => d.id));
+      const muns = GOV_DATA.municipalities.filter(m => distIds.has(m.did));
+
+      const catGroups = [
+        { cid: 1, ne: 'महानगरपालिका (Metropolitan)', en: 'Metropolitan Cities', cls: 'crimson' },
+        { cid: 2, ne: 'उपमहानगरपालिका (Sub-Metropolitan)', en: 'Sub-Metropolitan Cities', cls: 'amber' },
+        { cid: 3, ne: 'नगरपालिका (Municipalities)', en: 'Municipalities', cls: '' },
+        { cid: 4, ne: 'गाउँपालिका (Rural Municipalities)', en: 'Rural Municipalities', cls: 'green' }
+      ];
+
+      const summaryRow = document.createElement('div');
+      summaryRow.className = 'emergency-strip';
+      summaryRow.style.marginBottom = '0.9rem';
+      const distBadge = document.createElement('span');
+      distBadge.className = 'badge province';
+      distBadge.textContent = isNe() ? `जिल्ला: ${pDists.length}` : `Districts: ${pDists.length}`;
+      summaryRow.appendChild(distBadge);
+      catGroups.forEach(cg => {
+        const cnt = muns.filter(m => m.cid === cg.cid).length;
+        const sp = document.createElement('span');
+        sp.className = 'badge local';
+        sp.textContent = `${isNe() ? cg.ne.split(' (')[0] : cg.en}: ${cnt}`;
+        summaryRow.appendChild(sp);
+      });
+      panel.appendChild(summaryRow);
+
+      catGroups.forEach(cg => {
+        const list = muns.filter(m => m.cid === cg.cid);
+        if (!list.length) return;
+        const secTitle = document.createElement('strong');
+        secTitle.style.cssText = 'display:block; color:var(--primary); font-size:0.88rem; margin:0.65rem 0 0.4rem;';
+        secTitle.textContent = `${isNe() ? cg.ne : cg.en} (${list.length})`;
+        panel.appendChild(secTitle);
+
+        const chips = document.createElement('div');
+        chips.className = 'portal-chips';
+        const showLimit = activeExplorerProvinceId === 'all' && cg.cid >= 3 ? 24 : list.length;
+        list.slice(0, showLimit).forEach(m => {
+          const d = distMap.get(m.did);
+          const chip = document.createElement('button');
+          chip.type = 'button';
+          chip.className = 'portal-chip';
+          chip.style.cursor = 'pointer';
+          chip.textContent = `${isNe() ? m.name_ne : m.name_en} (${d ? (isNe() ? d.name_ne : d.name_en) : ''} • ${m.wards} ${isNe() ? 'वडा' : 'Wards'}) →`;
+          chip.addEventListener('click', () => selectWardMunicipality(m.id, 1));
+          chips.appendChild(chip);
+        });
+        if (list.length > showLimit) {
+          const moreBtn = document.createElement('button');
+          moreBtn.type = 'button';
+          moreBtn.className = 'summary-btn primary';
+          moreBtn.textContent = isNe()
+            ? `+ बाँकी ${list.length - showLimit} हेर्नुहोस् (753 खण्डमा)`
+            : `+ View all ${list.length} in Directory`;
+          moreBtn.addEventListener('click', () => {
+            document.getElementById('filterProvince').value = activeExplorerProvinceId;
+            populateDistrictFilter();
+            document.getElementById('filterCategory').value = String(cg.cid);
+            localLimit = 60;
+            renderLocalLevels();
+            document.getElementById('local-levels').scrollIntoView({ behavior: 'smooth' });
+          });
+          chips.appendChild(moreBtn);
+        }
+        panel.appendChild(chips);
+      });
+    }
+
     function renderProvinces() {
       const grid = document.getElementById('provincesGrid');
       grid.replaceChildren();
@@ -3347,6 +3454,8 @@
         const distIds = new Set(pDists.map(d => d.id));
         const pMuns = GOV_DATA.municipalities.filter(m => distIds.has(m.did));
         const pWards = pMuns.reduce((sum, m) => sum + (m.wards || 0), 0);
+        const metroCnt = pMuns.filter(m => m.cid === 1).length;
+        const subMetroCnt = pMuns.filter(m => m.cid === 2).length;
 
         const card = document.createElement('article');
         card.className = 'card';
@@ -3366,8 +3475,8 @@
 
         const desc = document.createElement('p');
         desc.textContent = isNe()
-          ? `जिल्ला: ${pDists.length} | स्थानीय तह: ${pMuns.length} | वडा: ${pWards} | क्षेत्रफल: ${p.area} वर्ग कि.मि.`
-          : `Districts: ${pDists.length} | Local Levels: ${pMuns.length} | Wards: ${pWards} | Area: ${p.area} sq km`;
+          ? `जिल्ला: ${pDists.length} | महानगर: ${metroCnt}, उपमहानगर: ${subMetroCnt} | जम्मा स्थानीय तह: ${pMuns.length} | वडा: ${pWards}`
+          : `Districts: ${pDists.length} | Metro: ${metroCnt}, Sub-Metro: ${subMetroCnt} | Total: ${pMuns.length} | Wards: ${pWards}`;
 
         const foot = document.createElement('div');
         foot.className = 'card-foot';
@@ -3382,13 +3491,11 @@
         filterBtn.type = 'button';
         filterBtn.className = 'link-action';
         filterBtn.style.color = 'var(--primary)';
-        filterBtn.textContent = isNe() ? `${pMuns.length} स्थानीय तह हेर्नुहोस्` : `View ${pMuns.length} Local Levels`;
+        filterBtn.textContent = isNe() ? `यहीं ${pMuns.length} तह / महानगर हेर्नुहोस् ↓` : `Show ${pMuns.length} Local Levels ↓`;
         filterBtn.addEventListener('click', () => {
-          document.getElementById('filterProvince').value = String(p.id);
-          populateDistrictFilter();
-          localLimit = 36;
-          renderLocalLevels();
-          document.getElementById('local-levels').scrollIntoView({ behavior: 'smooth' });
+          activeExplorerProvinceId = String(p.id);
+          renderProvinceExplorer();
+          document.getElementById('provinceExplorerPanel').scrollIntoView({ behavior: 'smooth' });
         });
 
         foot.appendChild(siteA);
@@ -3399,6 +3506,7 @@
         card.appendChild(foot);
         grid.appendChild(card);
       });
+      renderProvinceExplorer();
     }
 
     // --- 3. 753 Local Levels Filter & Directory ---
@@ -3776,6 +3884,10 @@
     });
     document.getElementById('btnKtmWard32').addEventListener('click', () => {
       if (ktmMatch) selectWardMunicipality(ktmMatch.id, 32);
+    });
+    document.getElementById('statLinkProvinces').addEventListener('click', () => {
+      activeExplorerProvinceId = 'all';
+      renderProvinceExplorer();
     });
     document.getElementById('statLinkDistricts').addEventListener('click', () => {
       document.getElementById('filterProvince').value = 'all';
