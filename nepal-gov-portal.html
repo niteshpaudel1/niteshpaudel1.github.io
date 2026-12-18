@@ -432,6 +432,102 @@
     @media (max-width: 860px) {
       .grid-3, .grid-2, .controls-grid { grid-template-columns: 1fr; }
     }
+
+    /* Live News-Style Civic Ticker & Activity Tags */
+    .live-ticker-bar {
+      background: #0b1f3a;
+      color: #f8fafc;
+      border-bottom: 2px solid var(--crimson);
+      overflow: hidden;
+    }
+    .live-ticker-inner {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0.55rem 1.25rem;
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+    }
+    .ticker-label {
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      background: var(--crimson);
+      color: #fff;
+      font-size: 0.76rem;
+      font-weight: 800;
+      padding: 0.24rem 0.72rem;
+      border-radius: 999px;
+      letter-spacing: 0.03em;
+    }
+    .ticker-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #fef08a;
+      animation: pulseDot 1.4s infinite;
+    }
+    @keyframes pulseDot {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.4; transform: scale(0.8); }
+    }
+    .ticker-track-wrap {
+      flex: 1;
+      overflow: hidden;
+      white-space: nowrap;
+    }
+    .ticker-track {
+      display: inline-flex;
+      gap: 2.2rem;
+      animation: tickerScroll 48s linear infinite;
+    }
+    .ticker-track:hover { animation-play-state: paused; }
+    @keyframes tickerScroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+    .ticker-item {
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: #e2e8f0;
+    }
+    .ticker-item strong { color: #fbbf24; margin-right: 0.35rem; }
+    .ticker-item:hover { color: #ffffff; text-decoration: underline; }
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+      margin-bottom: 0.35rem;
+    }
+    .badge-loc {
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 0.16rem 0.56rem;
+      border-radius: 999px;
+      background: #eff6ff;
+      color: #1d4ed8;
+      border: 1px solid #bfdbfe;
+    }
+    .badge-act {
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 0.16rem 0.56rem;
+      border-radius: 999px;
+      background: #fffbeb;
+      color: #b45309;
+      border: 1px solid #fde68a;
+    }
+    .auto-timer-pill {
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 0.36rem 0.72rem;
+      border-radius: 999px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      color: var(--primary);
+      white-space: nowrap;
+    }
   </style>
 </head>
 <body class="lang-ne">
@@ -489,33 +585,60 @@
     </div>
   </section>
 
+  <div class="live-ticker-bar">
+    <div class="live-ticker-inner">
+      <span class="ticker-label">
+        <span class="ticker-dot"></span>
+        <span data-lang-block="ne">२४ घण्टे नगरपालिका / सरकारी लाइभ</span>
+        <span data-lang-block="en">24H CIVIC LIVE</span>
+      </span>
+      <div class="ticker-track-wrap">
+        <div class="ticker-track" id="civicTickerTrack"></div>
+      </div>
+    </div>
+  </div>
+
   <main>
     <!-- 1. Live Notification & Updates Aggregator -->
     <section id="live-notices">
       <div class="section-head">
         <div>
-          <span class="section-tag"><span data-lang-block="ne">१. लाइभ सूचना तथा गतिविधि</span><span data-lang-block="en">1. Live Notices &amp; Updates</span></span>
-          <h2 data-lang-block="ne">सरकारी, प्रदेश, नगरपालिका, वडा र निर्वाचन आयोगका ताजा सूचनाहरू</h2>
-          <h2 data-lang-block="en">Latest Notices from Federal Gov, Provinces, Municipalities, Wards &amp; ECN</h2>
+          <span class="section-tag"><span data-lang-block="ne">१. २४ घण्टे लाइभ गतिविधि तथा सूचना फिड (समाचार जस्तो स्वचालित अपडेट)</span><span data-lang-block="en">1. 24H Live Activity &amp; Notice Feed (Auto-Updating News Style)</span></span>
+          <h2 data-lang-block="ne">कुन नगरपालिकाले के काम गर्यो, के निर्णय गर्यो र के को सूचना दियो?</h2>
+          <h2 data-lang-block="en">What Each Nagarpalika, Ward, Province, Gov &amp; ECN Is Doing Right Now</h2>
         </div>
         <p class="section-sub" id="noticeSyncStatus">Loading notices...</p>
       </div>
 
-      <div class="toolbar">
-        <div class="filter-bar" id="noticeCatFilters">
-          <button type="button" class="filter-btn ncat active" data-ncat="all"><span data-lang-block="ne">सबै सूचना</span><span data-lang-block="en">All Notices</span></button>
-          <button type="button" class="filter-btn ncat" data-ncat="ecn"><span data-lang-block="ne">निर्वाचन आयोग</span><span data-lang-block="en">Election Comm.</span></button>
-          <button type="button" class="filter-btn ncat" data-ncat="local"><span data-lang-block="ne">नगरपालिका / वडा</span><span data-lang-block="en">Nagarpalika / Ward</span></button>
-          <button type="button" class="filter-btn ncat" data-ncat="province"><span data-lang-block="ne">७ प्रदेश</span><span data-lang-block="en">7 Provinces</span></button>
-          <button type="button" class="filter-btn ncat" data-ncat="gov"><span data-lang-block="ne">संघीय सरकार</span><span data-lang-block="en">Federal Gov</span></button>
+      <div class="toolbar" style="flex-direction:column; align-items:stretch; gap:0.75rem;">
+        <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:0.75rem;">
+          <div class="filter-bar" id="noticeCatFilters">
+            <button type="button" class="filter-btn ncat active" data-ncat="all"><span data-lang-block="ne">सबै तह</span><span data-lang-block="en">All Levels</span></button>
+            <button type="button" class="filter-btn ncat" data-ncat="local"><span data-lang-block="ne">७५३ नगरपालिका / वडा</span><span data-lang-block="en">Nagarpalika / Ward</span></button>
+            <button type="button" class="filter-btn ncat" data-ncat="ecn"><span data-lang-block="ne">निर्वाचन आयोग</span><span data-lang-block="en">Election Comm.</span></button>
+            <button type="button" class="filter-btn ncat" data-ncat="province"><span data-lang-block="ne">७ प्रदेश</span><span data-lang-block="en">7 Provinces</span></button>
+            <button type="button" class="filter-btn ncat" data-ncat="gov"><span data-lang-block="ne">संघीय / सुरक्षा</span><span data-lang-block="en">Federal / Security</span></button>
+          </div>
+          <div style="display:flex; gap:0.55rem; align-items:center; flex-wrap:wrap;">
+            <span class="auto-timer-pill" id="autoRefreshCountdown">Auto: 05:00</span>
+            <input type="search" id="noticeSearchInput" placeholder="नगरपालिका, वडा वा काम खोज्नुहोस्..." style="width:230px;" />
+            <button type="button" class="btn-primary" id="refreshNoticesBtn"><span data-lang-block="ne">अहिले लाइभ अपडेट</span><span data-lang-block="en">Refresh Live</span></button>
+          </div>
         </div>
-        <div style="display:flex; gap:0.55rem; align-items:center; flex-wrap:wrap;">
-          <input type="search" id="noticeSearchInput" placeholder="सूचना खोज्नुहोस् / Search notices..." style="width:240px;" />
-          <button type="button" class="btn-primary" id="refreshNoticesBtn"><span data-lang-block="ne">लाइभ रिफ्रेस</span><span data-lang-block="en">Refresh Live</span></button>
+        <div class="filter-bar" id="noticeActFilters">
+          <button type="button" class="filter-btn nact active" data-nact="all"><span data-lang-block="ne">सबै काम/सूचना</span><span data-lang-block="en">All Activities</span></button>
+          <button type="button" class="filter-btn nact" data-nact="work"><span data-lang-block="ne">विकास / निर्माण काम</span><span data-lang-block="en">Works / Projects</span></button>
+          <button type="button" class="filter-btn nact" data-nact="notice"><span data-lang-block="ne">सूचना / बोलपत्र / विज्ञापन</span><span data-lang-block="en">Notices / Tenders</span></button>
+          <button type="button" class="filter-btn nact" data-nact="budget"><span data-lang-block="ne">बजेट / निर्णय / नीति</span><span data-lang-block="en">Budget / Decisions</span></button>
+          <button type="button" class="filter-btn nact" data-nact="ward"><span data-lang-block="ne">वडा गतिविधि / सेवा</span><span data-lang-block="en">Ward Services</span></button>
+          <button type="button" class="filter-btn nact" data-nact="security"><span data-lang-block="ne">सुरक्षा / अनुगमन</span><span data-lang-block="en">Security / Action</span></button>
         </div>
       </div>
 
       <div class="grid-3" id="noticesGrid"></div>
+      <div style="text-align:center; margin-top:1.15rem;">
+        <button type="button" class="btn-primary" id="loadMoreNoticesBtn"><span data-lang-block="ne">थप अपडेट हेर्नुहोस्</span><span data-lang-block="en">Load More Updates</span></button>
+      </div>
     </section>
 
     <!-- 2. Detailed Election Commission Nepal Hub -->
@@ -751,12 +874,65 @@
     let activeLang = 'ne';
     let allNotices = Array.isArray(INITIAL_NOTICES.items) ? [...INITIAL_NOTICES.items] : [];
     let activeNoticeCat = 'all';
+    let activeNoticeAct = 'all';
+    let noticesLimit = 36;
+    let countdownSec = 300;
     let localLimit = 36;
     let selectedWardMunId = 263; // Default Kathmandu Metropolitan City if found
     let selectedWardNo = 32;
 
     const provMap = new Map(GOV_DATA.provinces.map(p => [p.id, p]));
     const distMap = new Map(GOV_DATA.districts.map(d => [d.id, d]));
+
+    // Prebuild municipality matcher from all 753 local levels for live client-side tagging
+    const MUN_MATCHERS = GOV_DATA.municipalities.map(m => {
+      const ne = (m.name_ne || '').trim();
+      const shortNe = ne.replace(/\s*(महानगरपालिका|उपमहानगरपालिका|नगरपालिका|गाउँपालिका)$/, '').trim();
+      const en = (m.name_en || '').trim().toLowerCase();
+      return { ne, shortNe, en };
+    }).sort((a, b) => b.ne.length - a.ne.length);
+
+    function enrichNoticeItem(item) {
+      if (item.act_code && item.act_ne) return item;
+      const txt = `${item.title || ''} ${item.detail || ''} ${item.source_ne || ''}`;
+      const low = txt.toLowerCase();
+      let locNe = item.loc_ne || '';
+      let locEn = item.loc_en || '';
+      if (!locNe) {
+        for (const m of MUN_MATCHERS) {
+          if ((m.ne.length >= 5 && txt.includes(m.ne)) || (m.shortNe.length >= 3 && txt.includes(m.shortNe)) || (m.en.length >= 5 && low.includes(m.en))) {
+            locNe = m.ne;
+            locEn = m.en;
+            break;
+          }
+        }
+      }
+      if (!locNe) {
+        for (const p of GOV_DATA.provinces) {
+          if (txt.includes(p.name_ne) || low.includes(p.name_en.split(' ')[0].toLowerCase())) {
+            locNe = p.name_ne;
+            locEn = p.name_en;
+            break;
+          }
+        }
+      }
+      let actCode = 'notice', actNe = 'आधिकारिक अपडेट', actEn = 'Official Update';
+      if (item.cat === 'ecn' || /निर्वाचन|मतदाता|election|voter/i.test(txt)) {
+        actCode = 'ecn'; actNe = 'निर्वाचन आयोग गतिविधि'; actEn = 'Election Commission';
+      } else if (/निर्माण|सडक|पुल|आयोजना|योजना|उद्घाटन|शिलान्यास|खानेपानी|स्वास्थ्य|विद्यालय|सरसफाइ|अभियान|construction|road|project/i.test(txt)) {
+        actCode = 'work'; actNe = 'विकास / काम'; actEn = 'Development / Works';
+      } else if (/सूचना|बोलपत्र|टेन्डर|दरभाउपत्र|विज्ञापन|परीक्षा|नतिजा|बिदा|आवेदन|notice|tender|vacancy/i.test(txt)) {
+        actCode = 'notice'; actNe = 'सूचना / बोलपत्र / विज्ञापन'; actEn = 'Notice / Tender / Job';
+      } else if (/बजेट|नीति|कार्यक्रम|निर्णय|बैठक|कार्यपालिका|नगर सभा|गाउँ सभा|कर|राजस्व|अनुदान|विनियोजन|budget|decision|policy/i.test(txt)) {
+        actCode = 'budget'; actNe = 'बजेट / निर्णय / नीति'; actEn = 'Budget / Decision';
+      } else if (/प्रहरी|पक्राउ|साइबर|कारबाही|अनुगमन|सेबोन|सुरक्षा|police|cyber|inspection|sebon/i.test(txt)) {
+        actCode = 'security'; actNe = 'सुरक्षा / अनुगमन / नियम'; actEn = 'Security / Regulation';
+      } else if (/वडा|वडाध्यक्ष|सिफारिस|नागरिकता|भत्ता|राहत|दर्ता|ward|service/i.test(txt)) {
+        actCode = 'ward'; actNe = 'वडा गतिविधि / सेवा'; actEn = 'Ward Activity / Service';
+      }
+      return { ...item, loc_ne: locNe, loc_en: locEn, act_code: actCode, act_ne: actNe, act_en: actEn };
+    }
+    allNotices = allNotices.map(enrichNoticeItem);
 
     // Locate Kathmandu Metropolitan City ID cleanly
     const ktmMatch = GOV_DATA.municipalities.find(m => m.name_en.toLowerCase() === 'kathmandu' && m.cid === 1);
@@ -789,28 +965,64 @@
       return text || '';
     }
 
-    // --- 1. Render Notices ---
+    // --- 1. Render Notices & Live Ticker ---
+    function renderTicker() {
+      const track = document.getElementById('civicTickerTrack');
+      if (!track) return;
+      const top = allNotices.slice(0, 14);
+      track.replaceChildren();
+      [...top, ...top].forEach(it => {
+        const a = document.createElement('a');
+        a.className = 'ticker-item';
+        a.href = safeUrl(it.url);
+        a.target = '_blank';
+        a.rel = 'noopener noreferrer';
+        const loc = (isNe() ? it.loc_ne : it.loc_en) || (isNe() ? it.source_ne : it.source_en);
+        const strong = document.createElement('strong');
+        strong.textContent = `[${loc}]`;
+        a.appendChild(strong);
+        a.appendChild(document.createTextNode(it.title));
+        track.appendChild(a);
+      });
+    }
+
     function renderNotices() {
       const grid = document.getElementById('noticesGrid');
       const ecnGrid = document.getElementById('ecnLatestGrid');
+      const moreBtn = document.getElementById('loadMoreNoticesBtn');
       const q = (document.getElementById('noticeSearchInput').value || '').trim().toLowerCase();
       document.getElementById('statNotices').textContent = allNotices.length;
 
       const filtered = allNotices.filter(it => {
         if (activeNoticeCat !== 'all' && it.cat !== activeNoticeCat) return false;
-        if (q && !(it.title + ' ' + it.source_en + ' ' + it.source_ne).toLowerCase().includes(q)) return false;
+        if (activeNoticeAct !== 'all' && it.act_code !== activeNoticeAct) return false;
+        if (q) {
+          const hay = `${it.title} ${it.source_en} ${it.source_ne} ${it.loc_ne || ''} ${it.loc_en || ''} ${it.act_ne || ''} ${it.detail || ''}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
         return true;
       });
 
       grid.replaceChildren();
-      filtered.slice(0, 24).forEach(item => grid.appendChild(buildNoticeCard(item)));
+      filtered.slice(0, noticesLimit).forEach(item => grid.appendChild(buildNoticeCard(item)));
       if (!filtered.length) {
         const empty = document.createElement('div');
         empty.className = 'card';
         const p = document.createElement('p');
-        p.textContent = isNe() ? 'कुनै सूचना फेला परेन।' : 'No matching notices found.';
+        p.textContent = isNe() ? 'कुनै सूचना वा गतिविधि फेला परेन।' : 'No matching notices or activities found.';
         empty.appendChild(p);
         grid.appendChild(empty);
+      }
+
+      if (moreBtn) {
+        if (filtered.length > noticesLimit) {
+          moreBtn.style.display = 'inline-block';
+          moreBtn.textContent = isNe()
+            ? `थप अपडेट हेर्नुहोस् (${filtered.length - noticesLimit} बाँकी)`
+            : `Load More Updates (${filtered.length - noticesLimit} remaining)`;
+        } else {
+          moreBtn.style.display = 'none';
+        }
       }
 
       const ecnItems = allNotices.filter(it => it.cat === 'ecn').slice(0, 9);
@@ -819,8 +1031,9 @@
 
       const statusEl = document.getElementById('noticeSyncStatus');
       statusEl.textContent = isNe()
-        ? `अन्तिम सिङ्क: ${INITIAL_NOTICES.updated_at || 'Live'} | जम्मा: ${allNotices.length} सूचना`
-        : `Last synced: ${INITIAL_NOTICES.updated_at || 'Live'} | Total: ${allNotices.length} notices`;
+        ? `अन्तिम सिङ्क: ${INITIAL_NOTICES.updated_at || 'Live'} | जम्मा: ${allNotices.length} अपडेट (${filtered.length} देखाइएको)`
+        : `Last synced: ${INITIAL_NOTICES.updated_at || 'Live'} | Total: ${allNotices.length} updates (${filtered.length} matching)`;
+      renderTicker();
     }
 
     function buildNoticeCard(item) {
@@ -838,6 +1051,23 @@
       top.appendChild(badge);
       top.appendChild(dt);
 
+      const tagRow = document.createElement('div');
+      tagRow.className = 'badge-row';
+      const locTxt = isNe() ? item.loc_ne : item.loc_en;
+      if (locTxt) {
+        const locB = document.createElement('span');
+        locB.className = 'badge-loc';
+        locB.textContent = locTxt;
+        tagRow.appendChild(locB);
+      }
+      const actTxt = isNe() ? item.act_ne : item.act_en;
+      if (actTxt) {
+        const actB = document.createElement('span');
+        actB.className = 'badge-act';
+        actB.textContent = actTxt;
+        tagRow.appendChild(actB);
+      }
+
       const h3 = document.createElement('h3');
       const a = document.createElement('a');
       a.href = safeUrl(item.url);
@@ -848,6 +1078,7 @@
 
       const wrap = document.createElement('div');
       wrap.appendChild(top);
+      if (tagRow.childElementCount) wrap.appendChild(tagRow);
       wrap.appendChild(h3);
       if (item.detail) {
         const p = document.createElement('p');
@@ -862,7 +1093,7 @@
       rlink.href = safeUrl(item.url);
       rlink.target = '_blank';
       rlink.rel = 'noopener noreferrer';
-      rlink.textContent = isNe() ? 'सूचना / PDF खोल्नुहोस् →' : 'Open Notice / PDF →';
+      rlink.textContent = isNe() ? 'सूचना / समाचार खोल्नुहोस् →' : 'Open Notice / News →';
       foot.appendChild(rlink);
 
       card.appendChild(wrap);
@@ -872,6 +1103,7 @@
 
     window.filterNotices = function(cat) {
       activeNoticeCat = cat;
+      noticesLimit = 36;
       document.querySelectorAll('.ncat').forEach(b => b.classList.toggle('active', b.dataset.ncat === cat));
       renderNotices();
       document.getElementById('live-notices').scrollIntoView({ behavior: 'smooth' });
@@ -880,56 +1112,152 @@
     document.querySelectorAll('.ncat').forEach(btn => {
       btn.addEventListener('click', () => {
         activeNoticeCat = btn.dataset.ncat;
+        noticesLimit = 36;
         document.querySelectorAll('.ncat').forEach(b => b.classList.remove('active'));
         btn.classList.add('active');
         renderNotices();
       });
     });
-    document.getElementById('noticeSearchInput').addEventListener('input', renderNotices);
+    document.querySelectorAll('.nact').forEach(btn => {
+      btn.addEventListener('click', () => {
+        activeNoticeAct = btn.dataset.nact;
+        noticesLimit = 36;
+        document.querySelectorAll('.nact').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        renderNotices();
+      });
+    });
+    document.getElementById('noticeSearchInput').addEventListener('input', () => {
+      noticesLimit = 36;
+      renderNotices();
+    });
+    document.getElementById('loadMoreNoticesBtn').addEventListener('click', () => {
+      noticesLimit += 36;
+      renderNotices();
+    });
+
+    async function fetchFeedItemsClient(feed) {
+      // Try rss2json first, then fallback to AllOrigins XML proxy
+      try {
+        const res = await fetch(`https://api.rss2json.com/v1/api.json?rss_url=${encodeURIComponent(feed.rss)}`);
+        const data = await res.json();
+        if (data.status === 'ok' && Array.isArray(data.items) && data.items.length) {
+          return data.items.map(it => ({
+            title: (it.title || '').trim(),
+            link: it.link || '',
+            pubDate: it.pubDate || '',
+            detail: (it.description || '').replace(/<[^>]+>/g, ' ').trim().slice(0, 180)
+          }));
+        }
+      } catch (_) {}
+      try {
+        const rawRes = await fetch(`https://api.allorigins.win/raw?url=${encodeURIComponent(feed.rss)}`);
+        if (rawRes.ok) {
+          const xmlText = await rawRes.text();
+          const doc = new DOMParser().parseFromString(xmlText, 'text/xml');
+          const nodes = Array.from(doc.querySelectorAll('item')).slice(0, 20);
+          return nodes.map(n => ({
+            title: (n.querySelector('title')?.textContent || '').trim(),
+            link: (n.querySelector('link')?.textContent || '').trim(),
+            pubDate: (n.querySelector('pubDate')?.textContent || '').trim(),
+            detail: (n.querySelector('description')?.textContent || '').replace(/<[^>]+>/g, ' ').trim().slice(0, 180)
+          }));
+        }
+      } catch (_) {}
+      return [];
+    }
 
     async function refreshLiveCivicFeeds() {
       const btn = document.getElementById('refreshNoticesBtn');
-      btn.disabled = true;
+      if (btn) btn.disabled = true;
+      countdownSec = 300;
       const feeds = [
-        { name_en: 'Onlinekhabar Civic', name_ne: 'अनलाइनखबर (सरकारी/स्थानीय)', rss: 'https://www.onlinekhabar.com/feed' },
-        { name_en: 'Gorkhapatra Civic', name_ne: 'गोरखापत्र (सरकारी/स्थानीय)', rss: 'https://gorkhapatraonline.com/rss' },
-        { name_en: 'Setopati Civic', name_ne: 'सेतोपाटी (सरकारी/स्थानीय)', rss: 'https://www.setopati.com/feed' }
+        { name_en: 'Nagarpalika Live', name_ne: 'नगरपालिका/गाउँपालिका लाइभ', rss: 'https://news.google.com/rss/search?q=%E0%A4%A8%E0%A4%97%E0%A4%B0%E0%A4%AA%E0%A4%BE%E0%A4%B2%E0%A4%BF%E0%A4%95%E0%A4%BE+OR+%E0%A4%97%E0%A4%BE%E0%A4%89%E0%A4%81%E0%A4%AA%E0%A4%BE%E0%A4%B2%E0%A4%BF%E0%A4%95%E0%A4%BE+Nepal&hl=ne&gl=NP&ceid=NP:ne', force: true, cat: 'local' },
+        { name_en: 'Ward & Works Live', name_ne: 'वडा र विकास काम', rss: 'https://news.google.com/rss/search?q=%E0%A4%B5%E0%A4%A1%E0%A4%BE+%E0%A4%B8%E0%A5%8D%E0%A4%A5%E0%A4%BE%E0%A4%A8%E0%A5%80%E0%A4%AF+%E0%A4%A4%E0%A4%B9+OR+%E0%A4%AC%E0%A5%8B%E0%A4%B2%E0%A4%AA%E0%A4%A4%E0%A5%8D%E0%A4%B0+Nepal&hl=ne&gl=NP&ceid=NP:ne', force: true, cat: 'local' },
+        { name_en: 'Province & ECN Live', name_ne: 'प्रदेश र निर्वाचन लाइभ', rss: 'https://news.google.com/rss/search?q=%E0%A4%AA%E0%A5%8D%E0%A4%B0%E0%A4%A6%E0%A5%87%E0%A4%B6+%E0%A4%B8%E0%A4%B0%E0%A4%95%E0%A4%BE%E0%A4%B0+OR+%E0%A4%A8%E0%A4%BF%E0%A4%B0%E0%A5%8D%E0%A4%B5%E0%A4%BE%E0%A4%9A%E0%A4%A8+%E0%A4%86%E0%A4%AF%E0%A5%8B%E0%A4%97&hl=ne&gl=NP&ceid=NP:ne', force: true, cat: '' },
+        { name_en: 'Onlinekhabar Civic', name_ne: 'अनलाइनखबर (स्थानीय/सरकारी)', rss: 'https://www.onlinekhabar.com/feed', force: false, cat: '' },
+        { name_en: 'Gorkhapatra Civic', name_ne: 'गोरखापत्र (सरकारी/स्थानीय)', rss: 'https://gorkhapatraonline.com/rss', force: false, cat: '' },
+        { name_en: 'Setopati Civic', name_ne: 'सेतोपाटी (सरकारी/स्थानीय)', rss: 'https://www.setopati.com/feed', force: false, cat: '' },
+        { name_en: 'Ratopati Civic', name_ne: 'रातोपाटी (सरकारी/स्थानीय)', rss: 'https://www.ratopati.com/feed', force: false, cat: '' },
+        { name_en: 'Khabarhub Civic', name_ne: 'खबरहब (सरकारी/स्थानीय)', rss: 'https://www.khabarhub.com/feed', force: false, cat: '' }
       ];
-      const civicRe = /नगरपालिका|गाउँपालिका|महानगर|वडा|प्रदेश|निर्वाचन|सरकार|मन्त्रिपरिषद्|स्थानीय|आयोग|municipality|ward|province|election/i;
+      const civicRe = /नगरपालिका|गाउँपालिका|महानगर|उपमहानगर|वडा|प्रदेश|निर्वाचन|सरकार|मन्त्रिपरिषद्|स्थानीय|आयोग|बोलपत्र|सूचना|बजेट|प्रहरी|municipality|ward|province|election/i;
       const fresh = [];
-      for (const f of feeds) {
-        try {
-          const res = await fetch(`https://api.rss2json.com/v1/api.json?rss_url=${encodeURIComponent(f.rss)}`);
-          const data = await res.json();
-          if (data.status === 'ok' && Array.isArray(data.items)) {
-            data.items.forEach(it => {
-              const title = (it.title || '').trim();
-              if (civicRe.test(title)) {
-                const cat = /निर्वाचन|election/i.test(title) ? 'ecn'
-                  : /नगरपालिका|गाउँपालिका|महानगर|वडा|स्थानीय|ward|municipality/i.test(title) ? 'local'
-                  : /प्रदेश|province/i.test(title) ? 'province' : 'gov';
-                fresh.push({
-                  cat,
-                  source_en: f.name_en,
-                  source_ne: f.name_ne,
-                  title,
-                  url: it.link,
-                  date: it.pubDate || '',
-                  detail: ''
-                });
-              }
-            });
+
+      // Fetch all feeds concurrently
+      const results = await Promise.allSettled(feeds.map(async f => ({ f, items: await fetchFeedItemsClient(f) })));
+      results.forEach(r => {
+        if (r.status !== 'fulfilled') return;
+        const { f, items } = r.value;
+        items.forEach(it => {
+          let title = (it.title || '').trim();
+          if (!title) return;
+          if (!f.force && !civicRe.test(title) && !civicRe.test(it.detail || '')) return;
+          let srcEn = f.name_en;
+          let srcNe = f.name_ne;
+          if (f.force && title.includes(' - ')) {
+            const idx = title.lastIndexOf(' - ');
+            const media = title.slice(idx + 3).trim();
+            if (media && media.length <= 36) {
+              title = title.slice(0, idx).trim();
+              srcEn = `${media} (${f.name_en})`;
+              srcNe = `${media} (${f.name_ne})`;
+            }
           }
-        } catch (_) {}
-      }
+          const cat = f.cat || (/निर्वाचन|election/i.test(title) ? 'ecn'
+            : /नगरपालिका|गाउँपालिका|महानगर|उपमहानगर|वडा|स्थानीय|ward|municipality/i.test(title) ? 'local'
+            : /प्रदेश|मुख्यमन्त्री|province/i.test(title) ? 'province' : 'gov');
+          fresh.push(enrichNoticeItem({
+            cat,
+            source_en: srcEn,
+            source_ne: srcNe,
+            title,
+            url: it.link,
+            date: it.pubDate || '',
+            detail: it.detail || ''
+          }));
+        });
+      });
+
+      // Also poll Election Commission Nepal API directly via AllOrigins fallback
+      try {
+        const ecnRes = await fetch(`https://api.allorigins.win/raw?url=${encodeURIComponent('https://election.gov.np/admin/public/api/resources/notice')}`);
+        if (ecnRes.ok) {
+          const ecnJson = await ecnRes.json();
+          (ecnJson.data || []).slice(0, 10).forEach(it => {
+            const title = it.name || it.title || it.key;
+            if (title) {
+              fresh.push(enrichNoticeItem({
+                cat: 'ecn',
+                source_en: 'Election Commission (Notice)',
+                source_ne: 'निर्वाचन आयोग (सूचना)',
+                title,
+                url: it.value || 'https://election.gov.np/np/notice',
+                date: (it.created_at || '').slice(0, 16),
+                loc_ne: 'निर्वाचन आयोग नेपाल',
+                loc_en: 'Election Commission Nepal',
+                detail: ''
+              }));
+            }
+          });
+        }
+      } catch (_) {}
+
       if (fresh.length) {
-        const seen = new Set(allNotices.map(x => x.title));
-        const merged = [...fresh.filter(x => !seen.has(x.title)), ...allNotices];
-        allNotices = merged;
+        const seen = new Set(allNotices.map(x => x.title.toLowerCase().trim()));
+        const uniqueNew = fresh.filter(x => {
+          const k = x.title.toLowerCase().trim();
+          if (seen.has(k)) return false;
+          seen.add(k);
+          return true;
+        });
+        if (uniqueNew.length) {
+          allNotices = [...uniqueNew, ...allNotices];
+        }
         INITIAL_NOTICES.updated_at = new Date().toLocaleTimeString();
       }
       renderNotices();
-      btn.disabled = false;
+      if (btn) btn.disabled = false;
     }
     document.getElementById('refreshNoticesBtn').addEventListener('click', refreshLiveCivicFeeds);
 
@@ -1296,7 +1624,18 @@
 
     renderAll();
     refreshLiveCivicFeeds();
-    setInterval(refreshLiveCivicFeeds, 300000);
+    setInterval(() => {
+      countdownSec--;
+      if (countdownSec <= 0) {
+        refreshLiveCivicFeeds();
+      }
+      const el = document.getElementById('autoRefreshCountdown');
+      if (el) {
+        const mm = String(Math.floor(countdownSec / 60)).padStart(2, '0');
+        const ss = String(countdownSec % 60).padStart(2, '0');
+        el.textContent = isNe() ? `स्वतः अपडेट: ${mm}:${ss}` : `Auto: ${mm}:${ss}`;
+      }
+    }, 1000);
   </script>
 </body>
 </html>
