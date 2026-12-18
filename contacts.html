@@ -408,6 +408,25 @@
     .sec-badge.sp { background: #fee2e2; color: #b91c1c; }
     .sec-badge.ward { background: #dcfce7; color: #15803d; }
 
+    /* 3-Level Hierarchy Explorer (Ministry -> Department -> Sub-Part) */
+    .hier-panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px;
+      margin-bottom: 12px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr) auto;
+      gap: 8px;
+      align-items: end;
+    }
+    .hier-col { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+    .hier-col label { font-size: 11px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.4px; }
+    .hier-col select { width: 100%; }
+    @media (max-width: 720px) {
+      .hier-panel { grid-template-columns: 1fr; }
+    }
+
     /* Favorites Horizontal Strip */
     .fav-strip {
       display: flex;
@@ -1019,6 +1038,24 @@
     <section id="tab-contacts">
       <!-- Dedicated Contact Sections (CDO, SP, Ward Karyalaya, etc.) -->
       <div class="sections-grid" id="sectionsGrid"></div>
+
+      <!-- 3-Level Ministry -> Department -> Sub-Part Explorer -->
+      <div class="hier-panel" id="hierarchyPanel">
+        <div class="hier-col">
+          <label>1. Ministry / Wing</label>
+          <select class="select-box" id="hierMinistry" onchange="onHierChange(1)"></select>
+        </div>
+        <div class="hier-col">
+          <label>2. Department / District / Office</label>
+          <select class="select-box" id="hierDept" onchange="onHierChange(2)"></select>
+        </div>
+        <div class="hier-col">
+          <label>3. Sub-Part / Branch / Ward</label>
+          <select class="select-box" id="hierSubpart" onchange="onHierChange(3)"></select>
+        </div>
+        <button class="btn-secondary" onclick="resetHierarchy()">↺ Reset</button>
+      </div>
+
       <div class="section-banner" id="activeSectionBanner">
         <div>
           <strong id="activeSectionTitle">All Contacts</strong>
@@ -1441,6 +1478,9 @@
     let isSyncing = false;
     let activeTab = "contacts";
     let activeTagFilter = "ALL";
+    let selMinistry = "";
+    let selDept = "";
+    let selSubpart = "";
     let visibleLimit = 80;
     let selectMode = false;
     let selectedIds = new Set();
@@ -1779,10 +1819,86 @@
       saveData(triggerCloud);
       renderStats();
       renderSectionsGrid();
+      renderHierarchyControls();
       renderTagFilters();
       renderFavStrip();
       renderContacts();
       renderLogs();
+    }
+
+    function getContactHierarchy(c) {
+      const m = c.ministry || (c.section === "CDO / DAO" ? "Ministry of Home Affairs (MoHA) & DAO"
+        : c.section === "SP / Police" ? "Nepal Police, APF & Security"
+        : c.section === "Ward Karyalaya" ? "Local Gov & Ward Karyalaya"
+        : c.section === "Nepal Gov / Ministry" ? "Central Ministries & Commissions"
+        : "Personal & General Contacts");
+      const d = c.department || c.company || c.section || "General";
+      const s = c.subpart || c.role || "General";
+      return { m, d, s };
+    }
+
+    function renderHierarchyControls() {
+      const minCounts = {};
+      contacts.forEach((c) => {
+        const { m } = getContactHierarchy(c);
+        minCounts[m] = (minCounts[m] || 0) + 1;
+      });
+      const mins = Object.keys(minCounts).sort((a, b) => minCounts[b] - minCounts[a]);
+      document.getElementById("hierMinistry").innerHTML =
+        `<option value="">All Ministries &amp; Wings (${contacts.length})</option>` +
+        mins.map((m) => `<option value="${esc(m)}" ${selMinistry === m ? "selected" : ""}>${esc(m)} (${minCounts[m]})</option>`).join("");
+
+      const deptCounts = {};
+      contacts.forEach((c) => {
+        const { m, d } = getContactHierarchy(c);
+        if (!selMinistry || m === selMinistry) {
+          deptCounts[d] = (deptCounts[d] || 0) + 1;
+        }
+      });
+      const depts = Object.keys(deptCounts).sort((a, b) => deptCounts[b] - deptCounts[a]);
+      document.getElementById("hierDept").innerHTML =
+        `<option value="">All Departments / Districts (${depts.length})</option>` +
+        depts.map((d) => `<option value="${esc(d)}" ${selDept === d ? "selected" : ""}>${esc(d)} (${deptCounts[d]})</option>`).join("");
+
+      const subCounts = {};
+      contacts.forEach((c) => {
+        const { m, d, s } = getContactHierarchy(c);
+        if ((!selMinistry || m === selMinistry) && (!selDept || d === selDept)) {
+          subCounts[s] = (subCounts[s] || 0) + 1;
+        }
+      });
+      const subs = Object.keys(subCounts).sort((a, b) => subCounts[b] - subCounts[a]);
+      document.getElementById("hierSubpart").innerHTML =
+        `<option value="">All Sub-Parts / Branches (${subs.length})</option>` +
+        subs.map((s) => `<option value="${esc(s)}" ${selSubpart === s ? "selected" : ""}>${esc(s)} (${subCounts[s]})</option>`).join("");
+    }
+
+    function onHierChange(level) {
+      if (level === 1) {
+        selMinistry = document.getElementById("hierMinistry").value;
+        selDept = "";
+        selSubpart = "";
+      } else if (level === 2) {
+        selDept = document.getElementById("hierDept").value;
+        selSubpart = "";
+      } else {
+        selSubpart = document.getElementById("hierSubpart").value;
+      }
+      visibleLimit = 80;
+      renderHierarchyControls();
+      renderContacts();
+    }
+
+    function resetHierarchy() {
+      selMinistry = "";
+      selDept = "";
+      selSubpart = "";
+      activeTagFilter = "ALL";
+      visibleLimit = 80;
+      renderSectionsGrid();
+      renderHierarchyControls();
+      renderTagFilters();
+      renderContacts();
     }
 
     const SECTION_DEFS = [
@@ -1858,8 +1974,15 @@
 
     function setTagFilter(key) {
       activeTagFilter = key;
+      if (key === "ALL") { selMinistry = ""; selDept = ""; selSubpart = ""; }
+      else if (key === "SEC:CDO") { selMinistry = "Ministry of Home Affairs (MoHA) & DAO"; selDept = ""; selSubpart = ""; }
+      else if (key === "SEC:SP") { selMinistry = "Nepal Police, APF & Security"; selDept = ""; selSubpart = ""; }
+      else if (key === "SEC:WARD") { selMinistry = "Local Gov & Ward Karyalaya"; selDept = ""; selSubpart = ""; }
+      else if (key === "SEC:GOV") { selMinistry = "Central Ministries & Commissions"; selDept = ""; selSubpart = ""; }
+      else if (key === "SEC:PARTY") { selMinistry = "Political & Party Leadership"; selDept = ""; selSubpart = ""; }
       visibleLimit = 80;
       renderSectionsGrid();
+      renderHierarchyControls();
       renderTagFilters();
       renderContacts();
     }
@@ -1902,6 +2025,12 @@
 
       const secDef = SECTION_DEFS.find((s) => s.key === activeTagFilter);
       let list = contacts.filter((c) => {
+        if (selMinistry || selDept || selSubpart) {
+          const { m, d, s } = getContactHierarchy(c);
+          if (selMinistry && m !== selMinistry) return false;
+          if (selDept && d !== selDept) return false;
+          if (selSubpart && s !== selSubpart) return false;
+        }
         if (secDef && activeTagFilter !== "ALL") {
           if (!secDef.match(c)) return false;
         } else {
@@ -1915,7 +2044,7 @@
         }
         if (!q) return true;
         const haystack = [
-          c.name, c.role, c.section, c.company, c.email, c.address, c.notes,
+          c.name, c.role, c.section, c.ministry, c.department, c.subpart, c.company, c.email, c.address, c.notes,
           (c.tags || []).join(" "),
           (c.phones || []).map((p) => p.number).join(" ")
         ].join(" ").toLowerCase();
@@ -1945,10 +2074,15 @@
       const banner = document.getElementById("activeSectionBanner");
       const secDef = SECTION_DEFS.find((s) => s.key === activeTagFilter);
       if (banner) {
-        const showBanner = activeTagFilter !== "ALL";
+        const hasHier = !!(selMinistry || selDept || selSubpart);
+        const showBanner = activeTagFilter !== "ALL" || hasHier;
         banner.classList.toggle("show", showBanner);
         if (showBanner) {
-          document.getElementById("activeSectionTitle").textContent = secDef ? `${secDef.icon} ${secDef.title} Section` : activeTagFilter.replace("TAG:", "🏷️ ");
+          const pathParts = [selMinistry, selDept, selSubpart].filter(Boolean);
+          const titleTxt = pathParts.length
+            ? pathParts.join(" › ")
+            : (secDef ? `${secDef.icon} ${secDef.title} Section` : activeTagFilter.replace("TAG:", "🏷️ "));
+          document.getElementById("activeSectionTitle").textContent = titleTxt;
           document.getElementById("activeSectionCount").textContent = `(${list.length} contacts)`;
         }
       }
@@ -1989,6 +2123,7 @@
         const avatarClass = c.photo ? "avatar hero-has-photo" : "avatar hero-initials";
         const secLabel = c.section && c.section !== "Personal / General" ? c.section : "";
         const secCls = secLabel === "CDO / DAO" ? "cdo" : (secLabel === "SP / Police" ? "sp" : (secLabel === "Ward Karyalaya" ? "ward" : ""));
+        const hierSub = [c.department, c.subpart].filter(Boolean).join(" › ");
 
         return `
           <div class="contact-card ${isSel ? "selected" : ""}">
@@ -2004,6 +2139,7 @@
               <div class="card-info">
                 <div class="card-name">${esc(c.name)}</div>
                 ${subtitle ? `<div class="card-role">${esc(subtitle)}</div>` : ""}
+                ${hierSub ? `<div class="card-role" style="font-size:11.5px;opacity:0.85;">${esc(hierSub)}</div>` : ""}
                 ${secLabel ? `<div><span class="sec-badge ${secCls}">${esc(secLabel)}</span></div>` : ""}
                 <div class="card-phone">
                   <span>${primaryPhone ? esc(primaryPhone) : "No number"}</span>
