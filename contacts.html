@@ -372,7 +372,7 @@
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 14px;
+      padding: 16px 14px 14px;
       display: flex;
       flex-direction: column;
       gap: 10px;
@@ -387,10 +387,13 @@
       box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.25);
     }
 
-    .card-top {
+    .card-photo-hero {
       display: flex;
-      align-items: flex-start;
-      gap: 12px;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 8px;
+      padding-top: 4px;
     }
 
     .avatar {
@@ -405,18 +408,34 @@
       flex-shrink: 0;
       overflow: hidden;
     }
+    .avatar.hero-has-photo {
+      width: 112px;
+      height: 112px;
+      border-radius: 20px;
+      border: 3px solid var(--border);
+      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.14);
+      font-size: 32px;
+    }
+    .avatar.hero-initials {
+      width: 72px;
+      height: 72px;
+      border-radius: 20px;
+      font-size: 24px;
+    }
     .avatar img {
       width: 100%;
       height: 100%;
       object-fit: cover;
+      display: block;
     }
 
-    .card-info { flex: 1; min-width: 0; }
+    .card-info { width: 100%; min-width: 0; text-align: center; }
     .card-name {
       font-weight: 700;
-      font-size: 15.5px;
+      font-size: 16px;
       display: flex;
       align-items: center;
+      justify-content: center;
       gap: 6px;
       word-break: break-word;
     }
@@ -426,22 +445,27 @@
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
+      margin-top: 2px;
     }
     .card-phone {
       font-size: 13.5px;
       font-weight: 600;
       color: var(--primary-2);
-      margin-top: 3px;
+      margin-top: 5px;
       display: flex;
       align-items: center;
+      justify-content: center;
       gap: 6px;
       flex-wrap: wrap;
     }
 
     .card-top-right {
+      position: absolute;
+      top: 10px;
+      right: 10px;
       display: flex;
       align-items: center;
-      gap: 4px;
+      gap: 6px;
     }
 
     .star-btn {
@@ -1119,10 +1143,22 @@
       <form id="contactForm" onsubmit="saveContactForm(event)">
         <div class="modal-body">
           <input type="hidden" id="editContactId" />
+          <div style="display:flex;flex-direction:column;align-items:center;gap:8px;padding-bottom:6px;border-bottom:1px solid var(--border);">
+            <div class="avatar hero-has-photo" id="fPhotoPreview" style="width:104px;height:104px;background:#0f294a;">👤</div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center;">
+              <label class="btn-secondary" style="cursor:pointer;">
+                📷 Upload Photo
+                <input type="file" id="fPhotoInput" accept="image/*" class="hidden" />
+              </label>
+              <button type="button" class="btn-secondary" onclick="clearFormPhoto()">🗑️ Remove Photo</button>
+            </div>
+            <input type="url" id="fPhotoUrl" placeholder="Or paste Photo URL (https://...)" oninput="onFormPhotoUrlInput()"
+                   style="width:100%;max-width:360px;padding:7px 10px;border-radius:9px;border:1px solid var(--border);background:var(--surface-2);font-size:12.5px;" />
+          </div>
           <div class="form-grid">
             <div class="form-group">
               <label>Full Name *</label>
-              <input type="text" id="fName" required placeholder="e.g. Ram Bahadur Thapa" />
+              <input type="text" id="fName" required placeholder="e.g. Ram Bahadur Thapa" oninput="updateFormPhotoPreview()" />
             </div>
             <div class="form-group">
               <label>Nickname / Designation</label>
@@ -1162,10 +1198,6 @@
             <div class="form-group">
               <label>Facebook / Website URL</label>
               <input type="text" id="fSocial" placeholder="https://facebook.com/..." />
-            </div>
-            <div class="form-group">
-              <label>Photo (Optional)</label>
-              <input type="file" id="fPhotoInput" accept="image/*" />
             </div>
             <div class="form-group full">
               <label>Notes</label>
@@ -1350,6 +1382,7 @@
       { key: "tags", label: "Tags / Group" },
       { key: "birthday", label: "Birthday" },
       { key: "social", label: "Facebook / Website" },
+      { key: "photo", label: "Photo URL" },
       { key: "notes", label: "Notes" }
     ];
 
@@ -1543,7 +1576,11 @@
       document.getElementById("fPhotoInput").addEventListener("change", (e) => {
         const file = e.target.files[0];
         if (!file) return;
-        compressImage(file, 160, (b64) => { pendingPhotoBase64 = b64; });
+        compressImage(file, 240, (b64) => {
+          pendingPhotoBase64 = b64;
+          document.getElementById("fPhotoUrl").value = "";
+          updateFormPhotoPreview();
+        });
       });
 
       document.addEventListener("visibilitychange", () => {
@@ -1688,6 +1725,7 @@
 
       const chips = [
         { key: "ALL", label: `All (${contacts.length})` },
+        { key: "PHOTO", label: `📷 Photos (${contacts.filter(c => c.photo).length})` },
         { key: "FAV", label: `⭐ Favorites (${contacts.filter(c => c.favorite).length})` },
         { key: "FOLLOWUP", label: `⏰ Follow-up (${contacts.filter(c => c.followup).length})` }
       ];
@@ -1746,6 +1784,7 @@
       const sortBy = document.getElementById("sortSelect").value;
 
       let list = contacts.filter((c) => {
+        if (activeTagFilter === "PHOTO" && !c.photo) return false;
         if (activeTagFilter === "FAV" && !c.favorite) return false;
         if (activeTagFilter === "FOLLOWUP" && !c.followup) return false;
         if (activeTagFilter.startsWith("TAG:")) {
@@ -1807,35 +1846,41 @@
       const shown = list.slice(0, visibleLimit);
       let cardsHtml = shown.map((c) => {
         const primaryPhone = (c.phones && c.phones[0]) ? c.phones[0].number : "";
-        const extraCount = (c.phones || []).length > 1 ? ` +${c.phones.length - 1}` : "";
+        const secondPhone = (c.phones && c.phones[1]) ? c.phones[1].number : "";
+        const extraCount = (c.phones || []).length > 2 ? ` +${c.phones.length - 2} more` : "";
         const waNum = formatWhatsAppNumber(primaryPhone);
         const isSel = selectedIds.has(c.id);
         const subtitle = [c.role, c.company, c.address].filter(Boolean).join(" • ");
+        const initials = esc(getInitials(c.name));
+        const bg = colorFor(c.name);
+        const avatarClass = c.photo ? "avatar hero-has-photo" : "avatar hero-initials";
 
         return `
           <div class="contact-card ${isSel ? "selected" : ""}">
-            <div class="card-top">
-              <div class="avatar" style="background:${colorFor(c.name)};cursor:pointer;" onclick="openDetail('${c.id}')">
-                ${c.photo ? `<img src="${c.photo}" alt=""/>` : esc(getInitials(c.name))}
+            <div class="card-top-right">
+              <button class="star-btn ${c.favorite ? "fav" : ""}" onclick="toggleFav('${escJs(c.id)}')" title="Favorite">★</button>
+              ${selectMode ? `<input type="checkbox" class="select-check" ${isSel ? "checked" : ""} onchange="toggleSelect('${escJs(c.id)}')" />` : ""}
+            </div>
+
+            <div class="card-photo-hero" style="cursor:pointer;" onclick="openDetail('${escJs(c.id)}')">
+              <div class="${avatarClass}" style="background:${bg};">
+                ${c.photo ? `<img src="${esc(c.photo)}" alt="${esc(c.name)}" referrerpolicy="no-referrer" loading="lazy" onerror="this.parentElement.className='avatar hero-initials';this.parentElement.textContent='${initials}'" />` : initials}
               </div>
-              <div class="card-info" style="cursor:pointer;" onclick="openDetail('${c.id}')">
+              <div class="card-info">
                 <div class="card-name">${esc(c.name)}</div>
                 ${subtitle ? `<div class="card-role">${esc(subtitle)}</div>` : ""}
                 <div class="card-phone">
                   <span>${primaryPhone ? esc(primaryPhone) : "No number"}</span>
+                  ${secondPhone ? `<span class="tag-badge">${esc(secondPhone)}</span>` : ""}
                   ${extraCount ? `<span class="tag-badge">${extraCount}</span>` : ""}
                 </div>
-              </div>
-              <div class="card-top-right">
-                <button class="star-btn ${c.favorite ? "fav" : ""}" onclick="toggleFav('${c.id}')" title="Favorite">★</button>
-                ${selectMode ? `<input type="checkbox" class="select-check" ${isSel ? "checked" : ""} onchange="toggleSelect('${c.id}')" />` : ""}
               </div>
             </div>
 
             ${(c.tags && c.tags.length) || c.followup ? `
-              <div class="card-tags">
+              <div class="card-tags" style="justify-content:center;">
                 ${c.followup ? `<span class="tag-badge followup">⏰ ${esc(c.followup)}</span>` : ""}
-                ${(c.tags || []).map((t) => `<span class="tag-badge">${esc(t)}</span>`).join("")}
+                ${(c.tags || []).slice(0, 4).map((t) => `<span class="tag-badge">${esc(t)}</span>`).join("")}
               </div>
             ` : ""}
 
@@ -1849,7 +1894,7 @@
               ` : `
                 <button class="act-btn act-sms" style="grid-column:span 3;" onclick="openContactModal('${escJs(c.id)}')">+ Add Number</button>
               `}
-              <button class="act-btn act-more" onclick="openDetail('${c.id}')">View</button>
+              <button class="act-btn act-more" onclick="openDetail('${escJs(c.id)}')">View</button>
             </div>
           </div>
         `;
@@ -1885,6 +1930,31 @@
       wrap.appendChild(div);
     }
 
+    function updateFormPhotoPreview() {
+      const box = document.getElementById("fPhotoPreview");
+      const nameVal = document.getElementById("fName").value.trim();
+      const urlVal = document.getElementById("fPhotoUrl").value.trim();
+      const src = pendingPhotoBase64 || urlVal;
+      box.style.background = colorFor(nameVal || "NP");
+      if (src) {
+        box.innerHTML = `<img src="${esc(src)}" alt="" referrerpolicy="no-referrer" onerror="this.parentElement.textContent='${escJs(getInitials(nameVal || 'NP'))}'" />`;
+      } else {
+        box.textContent = nameVal ? getInitials(nameVal) : "👤";
+      }
+    }
+
+    function onFormPhotoUrlInput() {
+      pendingPhotoBase64 = "";
+      updateFormPhotoPreview();
+    }
+
+    function clearFormPhoto() {
+      pendingPhotoBase64 = "";
+      document.getElementById("fPhotoUrl").value = "";
+      document.getElementById("fPhotoInput").value = "";
+      updateFormPhotoPreview();
+    }
+
     function openContactModal(id = null, prefillPhone = "") {
       const form = document.getElementById("contactForm");
       form.reset();
@@ -1907,7 +1977,11 @@
         document.getElementById("fSocial").value = c.social || "";
         document.getElementById("fNotes").value = c.notes || "";
         document.getElementById("fFavorite").checked = !!c.favorite;
-        pendingPhotoBase64 = c.photo || "";
+        if (c.photo && c.photo.startsWith("http")) {
+          document.getElementById("fPhotoUrl").value = c.photo;
+        } else {
+          pendingPhotoBase64 = c.photo || "";
+        }
         (c.phones && c.phones.length ? c.phones : [{ label: "Mobile", number: "" }])
           .forEach((p) => addPhoneInputRow(p.label, p.number));
       } else {
@@ -1915,6 +1989,7 @@
         document.getElementById("editContactId").value = "";
         addPhoneInputRow("Mobile", prefillPhone);
       }
+      updateFormPhotoPreview();
       openModal("contactModal");
     }
 
@@ -1939,6 +2014,8 @@
         .filter(Boolean);
 
       const existing = id ? contacts.find((c) => c.id === id) : null;
+      const photoUrlVal = document.getElementById("fPhotoUrl").value.trim();
+      const finalPhoto = pendingPhotoBase64 || photoUrlVal || "";
       const obj = {
         id: id || uid(),
         name: document.getElementById("fName").value.trim(),
@@ -1953,7 +2030,7 @@
         social: document.getElementById("fSocial").value.trim(),
         notes: document.getElementById("fNotes").value.trim(),
         favorite: document.getElementById("fFavorite").checked,
-        photo: pendingPhotoBase64 || (existing ? existing.photo : ""),
+        photo: finalPhoto,
         createdAt: existing ? existing.createdAt : Date.now(),
         updatedAt: Date.now(),
         lastCalledAt: existing ? existing.lastCalledAt : 0
@@ -2015,13 +2092,15 @@
 
       const cLogs = callLogs.filter((l) => l.contactId === c.id).slice(0, 5);
 
+      const initials = esc(getInitials(c.name));
       document.getElementById("detailBody").innerHTML = `
-        <div style="display:flex;align-items:center;gap:14px;">
-          <div class="avatar" style="width:60px;height:60px;font-size:22px;background:${colorFor(c.name)}">
-            ${c.photo ? `<img src="${c.photo}" alt=""/>` : esc(getInitials(c.name))}
+        <div style="display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px;padding-bottom:6px;border-bottom:1px solid var(--border);">
+          <div class="avatar hero-has-photo" style="width:136px;height:136px;font-size:40px;background:${colorFor(c.name)};${c.photo ? "cursor:pointer;" : ""}"
+               ${c.photo ? `onclick="window.open('${escJs(c.photo)}','_blank','noopener')"` : ""}>
+            ${c.photo ? `<img src="${esc(c.photo)}" alt="${esc(c.name)}" referrerpolicy="no-referrer" onerror="this.parentElement.textContent='${initials}'" />` : initials}
           </div>
           <div>
-            <div style="font-size:19px;font-weight:800;">${esc(c.name)} ${c.favorite ? "⭐" : ""}</div>
+            <div style="font-size:21px;font-weight:800;">${esc(c.name)} ${c.favorite ? "⭐" : ""}</div>
             <div style="font-size:13.5px;color:var(--muted);">${esc([c.role, c.company].filter(Boolean).join(" • ") || "Contact")}</div>
           </div>
         </div>
@@ -2368,9 +2447,10 @@
         company: ["company", "organization", "organization 1 - name", "org", "office"],
         role: ["role", "title", "designation", "job title", "position", "organization 1 - title"],
         address: ["address", "city", "ward", "location", "address 1 - formatted"],
-        tags: ["tags", "tag", "group", "groups", "group membership", "category", "label"],
+        tags: ["tags", "tag", "group", "groups", "group membership", "category", "label", "labels"],
         birthday: ["birthday", "dob", "birth date"],
         social: ["facebook", "website", "url", "social", "link"],
+        photo: ["photo", "photo url", "image", "avatar", "pic", "picture"],
         notes: ["notes", "note", "remarks", "comment", "description"]
       };
       const list = aliases[fieldKey] || [];
@@ -2428,6 +2508,14 @@
       document.getElementById("csvMappingArea").classList.add("hidden");
     }
 
+    function splitPhoneTokens(raw) {
+      if (!raw) return [];
+      return String(raw)
+        .split(/:::|[,;\r\n]+|\s+\/\s+|(?<=\d)\/(?=[+\d])/)
+        .map((s) => s.trim())
+        .filter((s) => s.replace(/\D/g, "").length >= 5);
+    }
+
     function executeCSVImport() {
       const getIdx = (k) => parseInt(document.getElementById("map_" + k).value, 10);
       const idx = {};
@@ -2437,6 +2525,15 @@
         alert("Please map at least the Primary Phone column!");
         return;
       }
+
+      // Also detect extra Phone N - Value columns (Phone 3 .. Phone 25)
+      const extraPhoneCols = [];
+      csvHeaders.forEach((h, i) => {
+        if (i !== idx.phone && i !== idx.phone2 && /^phone\s*\d+\s*-\s*value$/i.test(h.trim())) {
+          const lblCol = csvHeaders.findIndex((x) => x.trim().toLowerCase() === h.trim().toLowerCase().replace(" - value", " - label"));
+          extraPhoneCols.push({ valIdx: i, lblIdx: lblCol });
+        }
+      });
 
       const dupMode = document.getElementById("csvDupMode").value;
       const existingByPhone = new Map();
@@ -2451,17 +2548,31 @@
 
       csvParsedRows.forEach((row) => {
         const val = (k) => (idx[k] >= 0 ? (row[idx[k]] || "").trim() : "");
-        const rawPhone = val("phone");
-        const rawPhone2 = val("phone2");
-        if (!rawPhone && !rawPhone2) { skipped++; return; }
+        const phones = [];
+        const seenNums = new Set();
+        const pushNumbers = (raw, label) => {
+          splitPhoneTokens(raw).forEach((num) => {
+            const k = phoneKey(num);
+            if (k && !seenNums.has(k)) {
+              seenNums.add(k);
+              phones.push({ label: label || "Mobile", number: num });
+            }
+          });
+        };
+
+        pushNumbers(val("phone"), "Mobile");
+        pushNumbers(val("phone2"), "Other");
+        extraPhoneCols.forEach((ep) => {
+          const raw = (row[ep.valIdx] || "").trim();
+          const lbl = (ep.lblIdx >= 0 ? (row[ep.lblIdx] || "") : "").replace(/^\*\s*/, "").trim() || "Other";
+          if (raw) pushNumbers(raw, lbl);
+        });
+
+        if (!phones.length) { skipped++; return; }
 
         let fullName = val("name");
         if (!fullName) fullName = [val("firstName"), val("lastName")].filter(Boolean).join(" ");
-        if (!fullName) fullName = rawPhone || rawPhone2;
-
-        const phones = [];
-        if (rawPhone) phones.push({ label: "Mobile", number: rawPhone });
-        if (rawPhone2) phones.push({ label: "Other", number: rawPhone2 });
+        if (!fullName) fullName = phones[0].number;
 
         const tags = val("tags")
           .replace(/:::/g, ",")
@@ -2475,10 +2586,16 @@
         if (match) {
           if (dupMode === "skip") { skipped++; return; }
           if (dupMode === "merge") {
+            const matchKeys = new Set((match.phones || []).map((p) => phoneKey(p.number)));
+            phones.forEach((p) => {
+              const pk = phoneKey(p.number);
+              if (pk && !matchKeys.has(pk)) { matchKeys.add(pk); match.phones.push(p); }
+            });
             match.email = match.email || val("email");
             match.company = match.company || val("company");
             match.role = match.role || val("role");
             match.address = match.address || val("address");
+            match.photo = match.photo || val("photo");
             match.notes = [match.notes, val("notes")].filter(Boolean).join(" | ");
             match.tags = Array.from(new Set([...(match.tags || []), ...tags]));
             match.updatedAt = Date.now();
@@ -2501,7 +2618,7 @@
           social: val("social"),
           notes: val("notes"),
           favorite: false,
-          photo: "",
+          photo: val("photo"),
           createdAt: Date.now(),
           updatedAt: Date.now(),
           lastCalledAt: 0
