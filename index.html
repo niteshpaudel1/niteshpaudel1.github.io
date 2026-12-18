@@ -3820,8 +3820,8 @@
       { name: 'Rising Nepal', group: 'English', rss: 'https://risingnepaldaily.com/rss' }
     ];
 
-    const NEWS_CACHE_KEY = 'np_nepal_updates_cache_v3';
-    const REFRESH_INTERVAL_SEC = 300;
+    const NEWS_CACHE_KEY = 'np_nepal_updates_cache_v4';
+    const REFRESH_INTERVAL_SEC = 60;
     const IRRELEVANT_NEWS_RE = /राशिफल|पञ्चाङ्ग|ज्योतिष|फिल्म|चलचित्र|अभिनेत्री|अभिनेता|बलिउड|हलिउड|गीत|म्युजिक|ट्रेलर|आदिपुरुष|बिग बोस|क्रिकेट|फुटबल|आइपिएल|\bipl\b|प्रिमियर लिग|बार्सिलोना|रियल मड्रिड|म्यानचेस्टर|चेल्सी|मेस्सी|रोन्डाल्डो|कोहली|घाना|बेलायत|लन्डन|युक्रेन|इजरायल|गाजा|रूस|पुटिन|ट्रम्प|horoscope|astrology|bollywood|hollywood|cricket|football|celebrity|viral video/i;
     const AARTHIK_RE = /अर्थ|आर्थिक|बजेट|नेप्से|सेयर|शेयर|आईपीओ|आइपिओ|बैंक|राष्ट्र बैंक|ब्याज|कर्जा|राजस्व|कर|रेमिट्यान्स|व्यापार|उद्योग|जलविद्युत|ऊर्जा|सुन|चाँदी|मूल्य|डलर|लगानी|पुँजी|सेबोन|वित्तीय|मुद्रास्फीति|महँगी|मन्दी|अर्थमन्त्री|nepse|ipo|bank|nrb|budget|tax|remittance|economy|economic|business|share market|finance|sebon|hydropower|inflation|trade/i;
     const nepalNewsGrid = document.getElementById('nepalNewsGrid');
@@ -3877,10 +3877,38 @@
 
     function parseDateMs(rawDate) {
       if (!rawDate) return 0;
-      const normalized = String(rawDate).trim().replace(' ', 'T');
-      let t = Date.parse(rawDate);
-      if (Number.isNaN(t)) t = Date.parse(normalized + 'Z');
-      return Number.isNaN(t) ? 0 : t;
+      const s = String(rawDate).trim();
+      // rss2json returns "YYYY-MM-DD HH:MM:SS" in UTC without timezone offset
+      if (/^\d{4}-\d{2}-\d{2}\s+\d{2}:\d{2}(:\d{2})?$/.test(s)) {
+        const utcMs = Date.parse(s.replace(/\s+/, 'T') + 'Z');
+        if (!Number.isNaN(utcMs)) return utcMs;
+      }
+      const t = Date.parse(s);
+      if (!Number.isNaN(t)) return t;
+      const fallback = Date.parse(s.replace(/\s+/, 'T') + 'Z');
+      return Number.isNaN(fallback) ? 0 : fallback;
+    }
+
+    function formatExactNPT(tsMs, includeDate = true) {
+      if (!tsMs) return '';
+      try {
+        const d = new Date(tsMs);
+        const timeStr = new Intl.DateTimeFormat('en-GB', {
+          timeZone: 'Asia/Kathmandu',
+          hour: '2-digit',
+          minute: '2-digit',
+          hour12: false
+        }).format(d);
+        if (!includeDate) return `${timeStr} NPT`;
+        const dateStr = new Intl.DateTimeFormat('en-GB', {
+          timeZone: 'Asia/Kathmandu',
+          day: '2-digit',
+          month: 'short'
+        }).format(d);
+        return `${dateStr}, ${timeStr} NPT`;
+      } catch (_) {
+        return '';
+      }
     }
 
     function formatRelativeTime(tsMs, isNe) {
@@ -3893,6 +3921,12 @@
       if (mins < 60) return isNe ? `${mins} मिनेट अघि` : `${mins}m ago`;
       if (hrs < 24) return isNe ? `${hrs} घण्टा अघि` : `${hrs}h ago`;
       return isNe ? `${days} दिन अघि` : `${days}d ago`;
+    }
+
+    function formatPublishedLabel(tsMs, isNe) {
+      const rel = formatRelativeTime(tsMs, isNe);
+      const exact = formatExactNPT(tsMs, true);
+      return exact ? `${exact} • ${rel}` : rel;
     }
 
     async function fetchFeedViaRss2Json(feed) {
@@ -4034,7 +4068,7 @@
 
           const tm = document.createElement('span');
           tm.className = 'news-time-text';
-          tm.textContent = formatRelativeTime(it.ts, isNe);
+          tm.textContent = formatPublishedLabel(it.ts, isNe);
           meta.appendChild(mLeft);
           meta.appendChild(tm);
 
@@ -4102,7 +4136,8 @@
 
           const src = document.createElement('span');
           src.className = 'ticker-src';
-          src.textContent = item.source;
+          const exactTm = formatExactNPT(item.ts, false);
+          src.textContent = exactTm ? `${item.source} (${exactTm})` : item.source;
 
           const txt = document.createElement('span');
           txt.textContent = item.title;
@@ -4176,7 +4211,7 @@
 
           const timeSpan = document.createElement('span');
           timeSpan.className = 'news-time-text';
-          timeSpan.textContent = formatRelativeTime(item.ts, isNe);
+          timeSpan.textContent = formatPublishedLabel(item.ts, isNe);
 
           meta.appendChild(metaLeft);
           meta.appendChild(timeSpan);
@@ -4337,18 +4372,26 @@
     btnNe.addEventListener('click', () => setTimeout(renderNepalNews, 0));
     btnEn.addEventListener('click', () => setTimeout(renderNepalNews, 0));
 
-    // 24-hour auto-refresh countdown (every 5 minutes)
+    // Real-time auto-refresh countdown (every 60 seconds) + live time tick
     setInterval(() => {
       countdownSec--;
       if (countdownSec <= 0) {
         countdownSec = REFRESH_INTERVAL_SEC;
         loadNepal24hNews();
+      } else if (countdownSec % 30 === 0 && allNepalNews.length) {
+        renderNepalNews();
       }
       const mm = String(Math.floor(countdownSec / 60)).padStart(2, '0');
       const ss = String(countdownSec % 60).padStart(2, '0');
       const isNe = document.body.classList.contains('lang-ne');
       nepalNewsCountdown.textContent = isNe ? `• अर्को अटो-अपडेट: ${mm}:${ss}` : `• Next auto-update: ${mm}:${ss}`;
     }, 1000);
+
+    document.addEventListener('visibilitychange', () => {
+      if (!document.hidden && (!lastNewsUpdatedAt || (Date.now() - lastNewsUpdatedAt.getTime()) > 30000)) {
+        loadNepal24hNews();
+      }
+    });
 
     loadNepal24hNews();
   </script>
