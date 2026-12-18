@@ -1327,6 +1327,7 @@
     let isSyncing = false;
     let activeTab = "contacts";
     let activeTagFilter = "ALL";
+    let visibleLimit = 80;
     let selectMode = false;
     let selectedIds = new Set();
     let pendingCallLogId = null;
@@ -1351,14 +1352,57 @@
       { key: "notes", label: "Notes" }
     ];
 
-    // ---------- INIT ----------
-    function init() {
+    // ---------- INDEXEDDB STORAGE (FOR LARGE CONTACT LISTS) ----------
+    function openIDB() {
+      return new Promise((resolve, reject) => {
+        if (!window.indexedDB) return reject(new Error("No IndexedDB"));
+        const req = indexedDB.open("np_smart_contacts_db", 1);
+        req.onupgradeneeded = () => {
+          const db = req.result;
+          if (!db.objectStoreNames.contains("kv")) db.createObjectStore("kv");
+        };
+        req.onsuccess = () => resolve(req.result);
+        req.onerror = () => reject(req.error);
+      });
+    }
+
+    async function idbGet(key) {
       try {
-        contacts = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
-        callLogs = JSON.parse(localStorage.getItem(LOGS_KEY) || "[]");
+        const db = await openIDB();
+        return await new Promise((resolve, reject) => {
+          const tx = db.transaction("kv", "readonly");
+          const req = tx.objectStore("kv").get(key);
+          req.onsuccess = () => resolve(req.result);
+          req.onerror = () => reject(req.error);
+        });
+      } catch (e) {
+        return undefined;
+      }
+    }
+
+    async function idbSet(key, val) {
+      try {
+        const db = await openIDB();
+        await new Promise((resolve, reject) => {
+          const tx = db.transaction("kv", "readwrite");
+          tx.objectStore("kv").put(val, key);
+          tx.oncomplete = () => resolve();
+          tx.onerror = () => reject(tx.error);
+        });
+      } catch (e) {}
+    }
+
+    // ---------- INIT ----------
+    async function init() {
+      try {
         deletedIds = JSON.parse(localStorage.getItem(DELETED_KEY) || "{}");
         settings = Object.assign(settings, JSON.parse(localStorage.getItem(SETTINGS_KEY) || "{}"));
         cloudConfig = Object.assign(cloudConfig, JSON.parse(localStorage.getItem(CLOUD_KEY) || "{}"));
+
+        const idbContacts = await idbGet(STORAGE_KEY);
+        const idbLogs = await idbGet(LOGS_KEY);
+        contacts = Array.isArray(idbContacts) ? idbContacts : JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+        callLogs = Array.isArray(idbLogs) ? idbLogs : JSON.parse(localStorage.getItem(LOGS_KEY) || "[]");
       } catch (e) {
         contacts = [];
         callLogs = [];
@@ -1385,8 +1429,16 @@
     }
 
     function saveData(triggerCloud = true) {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(contacts));
-      localStorage.setItem(LOGS_KEY, JSON.stringify(callLogs));
+      idbSet(STORAGE_KEY, contacts);
+      idbSet(LOGS_KEY, callLogs);
+      try {
+        const cStr = JSON.stringify(contacts);
+        if (cStr.length < 2500000) localStorage.setItem(STORAGE_KEY, cStr);
+        else localStorage.removeItem(STORAGE_KEY);
+        localStorage.setItem(LOGS_KEY, JSON.stringify(callLogs.slice(0, 200)));
+      } catch (e) {
+        try { localStorage.removeItem(STORAGE_KEY); } catch (_) {}
+      }
       localStorage.setItem(DELETED_KEY, JSON.stringify(deletedIds));
       localStorage.setItem(SETTINGS_KEY, JSON.stringify(settings));
       localStorage.setItem(CLOUD_KEY, JSON.stringify(cloudConfig));
@@ -1419,15 +1471,20 @@
       const clearSearchBtn = document.getElementById("clearSearchBtn");
       searchInput.addEventListener("input", () => {
         clearSearchBtn.style.display = searchInput.value ? "block" : "none";
+        visibleLimit = 80;
         renderContacts();
       });
       clearSearchBtn.addEventListener("click", () => {
         searchInput.value = "";
         clearSearchBtn.style.display = "none";
+        visibleLimit = 80;
         renderContacts();
       });
 
-      document.getElementById("sortSelect").addEventListener("change", renderContacts);
+      document.getElementById("sortSelect").addEventListener("change", () => {
+        visibleLimit = 80;
+        renderContacts();
+      });
       document.getElementById("logFilterSelect").addEventListener("change", renderLogs);
 
       document.getElementById("toggleSelectModeBtn").addEventListener("click", () => {
@@ -1646,7 +1703,13 @@
 
     function setTagFilter(key) {
       activeTagFilter = key;
+      visibleLimit = 80;
       renderTagFilters();
+      renderContacts();
+    }
+
+    function loadMoreContacts() {
+      visibleLimit += 80;
       renderContacts();
     }
 
@@ -1740,7 +1803,8 @@
         return;
       }
 
-      grid.innerHTML = list.map((c) => {
+      const shown = list.slice(0, visibleLimit);
+      let cardsHtml = shown.map((c) => {
         const primaryPhone = (c.phones && c.phones[0]) ? c.phones[0].number : "";
         const extraCount = (c.phones || []).length > 1 ? ` +${c.phones.length - 1}` : "";
         const waNum = formatWhatsAppNumber(primaryPhone);
@@ -1789,6 +1853,16 @@
           </div>
         `;
       }).join("");
+
+      if (list.length > visibleLimit) {
+        const remaining = list.length - visibleLimit;
+        cardsHtml += `
+          <div style="grid-column:1/-1;text-align:center;padding:10px;">
+            <button class="btn-primary" onclick="loadMoreContacts()">⬇️ Load More Contacts (${remaining} more)</button>
+          </div>
+        `;
+      }
+      grid.innerHTML = cardsHtml;
     }
 
     // ---------- CONTACT CRUD ----------
@@ -2637,6 +2711,8 @@
           showToast("Private Cloud Sync created & uploaded!");
         } else {
           cloudConfig = { token, gistId, lastSyncAt: 0 };
+          localStorage.setItem(CLOUD_KEY, JSON.stringify(cloudConfig));
+          isSyncing = false;
           await syncNow(false);
         }
       } catch (err) {
@@ -2672,8 +2748,9 @@
     }
 
     function mergeCloudState(remote) {
-      if (!remote || typeof remote !== "object") return false;
-      let changed = false;
+      if (!remote || typeof remote !== "object") return { changedLocal: false, needsPush: true };
+      let changedLocal = false;
+      let needsPush = false;
 
       const rDel = remote.deletedIds || {};
       Object.keys(rDel).forEach((id) => {
@@ -2681,24 +2758,31 @@
           deletedIds[id] = rDel[id];
         }
       });
+      Object.keys(deletedIds).forEach((id) => {
+        if (!rDel[id] || deletedIds[id] > rDel[id]) needsPush = true;
+      });
 
       const byId = new Map();
       contacts.forEach((c) => byId.set(c.id, c));
+      const rMap = new Map();
+      (remote.contacts || []).forEach((rc) => rMap.set(rc.id, rc));
 
       (remote.contacts || []).forEach((rc) => {
         const delAt = deletedIds[rc.id] || 0;
         const rUpd = rc.updatedAt || rc.createdAt || 0;
-        if (delAt > rUpd) return;
+        if (delAt > rUpd) { needsPush = true; return; }
 
         const lc = byId.get(rc.id);
         if (!lc) {
           byId.set(rc.id, rc);
-          changed = true;
+          changedLocal = true;
         } else {
           const lUpd = lc.updatedAt || lc.createdAt || 0;
           if (rUpd > lUpd) {
             byId.set(rc.id, rc);
-            changed = true;
+            changedLocal = true;
+          } else if (lUpd > rUpd) {
+            needsPush = true;
           }
         }
       });
@@ -2708,26 +2792,32 @@
         const delAt = deletedIds[id] || 0;
         const cUpd = c.updatedAt || c.createdAt || 0;
         if (delAt > cUpd) {
-          changed = true;
+          changedLocal = true;
+          needsPush = true;
         } else {
+          if (!rMap.has(id)) needsPush = true;
           mergedContacts.push(c);
         }
       });
       contacts = mergedContacts;
 
       const logMap = new Map();
-      callLogs.forEach((l) => logMap.set(l.id, l));
+      const rLogIds = new Set((remote.callLogs || []).map((l) => l.id));
+      callLogs.forEach((l) => {
+        logMap.set(l.id, l);
+        if (!rLogIds.has(l.id)) needsPush = true;
+      });
       (remote.callLogs || []).forEach((rl) => {
         if (!logMap.has(rl.id)) {
           logMap.set(rl.id, rl);
-          changed = true;
+          changedLocal = true;
         }
       });
       callLogs = Array.from(logMap.values())
         .sort((a, b) => (b.time || 0) - (a.time || 0))
         .slice(0, 500);
 
-      return changed;
+      return { changedLocal, needsPush };
     }
 
     async function syncNow(silent = false) {
@@ -2747,19 +2837,24 @@
         const gist = await res.json();
         const fileObj = gist.files && gist.files[GIST_FILENAME];
         let remote = null;
-        if (fileObj && fileObj.content) {
-          remote = JSON.parse(fileObj.content);
+        if (fileObj) {
+          if (fileObj.truncated && fileObj.raw_url) {
+            const rawRes = await fetch(fileObj.raw_url, { cache: "no-store" });
+            if (!rawRes.ok) throw new Error(`Full sync download failed (${rawRes.status})`);
+            remote = await rawRes.json();
+          } else if (fileObj.content) {
+            remote = JSON.parse(fileObj.content);
+          }
         }
 
-        const localHad = contacts.length + callLogs.length;
-        mergeCloudState(remote);
+        const { needsPush } = mergeCloudState(remote);
         cloudConfig.lastSyncAt = Date.now();
         renderAll(false);
 
-        if (localHad > 0 || !remote) {
+        if (needsPush) {
           await pushCloudState(true);
         }
-        if (!silent) showToast("Synced live with cloud!");
+        if (!silent) showToast(`Synced ${contacts.length} contacts live!`);
       } catch (err) {
         updateSyncUI("⚠️ Sync Err");
         if (!silent) alert("Sync Error: " + err.message);
