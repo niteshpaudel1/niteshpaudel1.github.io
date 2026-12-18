@@ -614,6 +614,159 @@
       border-radius: 10px;
       background: #f8fafc;
     }
+
+    /* Powerful News Summary Dashboard, Ward Summary & Add/Share Tools */
+    .summary-digest-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0.95rem;
+      margin-bottom: 1.15rem;
+    }
+    .summary-digest-card {
+      background: linear-gradient(155deg, #ffffff, #f8fafc);
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--primary);
+      border-radius: 14px;
+      padding: 0.95rem 1rem;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 0.55rem;
+    }
+    .summary-digest-card.top-crimson { border-top-color: var(--crimson); }
+    .summary-digest-card.top-amber { border-top-color: var(--accent); }
+    .summary-digest-card.top-green { border-top-color: #15803d; }
+    .summary-digest-card h3 {
+      font-size: 0.92rem;
+      color: var(--primary);
+      line-height: 1.38;
+    }
+    .summary-digest-card p {
+      font-size: 0.82rem;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+    .summary-tools-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      align-items: center;
+    }
+    .summary-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      padding: 0.34rem 0.7rem;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--primary);
+      font-family: inherit;
+      font-size: 0.76rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      transition: all 0.15s ease;
+    }
+    .summary-btn:hover {
+      border-color: var(--primary);
+      background: #e2e8f0;
+    }
+    .summary-btn.primary {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+    .summary-btn.primary:hover {
+      background: var(--primary-light);
+    }
+    .summary-btn.wa {
+      background: #ecfdf5;
+      color: #065f46;
+      border-color: #a7f3d0;
+    }
+    .summary-btn.fb {
+      background: #eff6ff;
+      color: #1d4ed8;
+      border-color: #bfdbfe;
+    }
+    .custom-summary-box {
+      margin-top: 0.55rem;
+      padding: 0.65rem 0.8rem;
+      border-radius: 10px;
+      background: #ecfdf5;
+      border: 1px solid #a7f3d0;
+      border-left: 4px solid #15803d;
+      font-size: 0.84rem;
+      color: #064e3b;
+      line-height: 1.55;
+    }
+    .custom-summary-label {
+      display: inline-block;
+      font-size: 0.71rem;
+      font-weight: 800;
+      color: #065f46;
+      margin-bottom: 0.25rem;
+    }
+    .ward-summary-panel {
+      margin-top: 1.15rem;
+      padding: 1.1rem 1.15rem;
+      border-radius: 14px;
+      background: linear-gradient(145deg, #f8fafc, #eef2ff);
+      border: 1px solid #cbd5e1;
+      border-left: 5px solid var(--crimson);
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+    .ward-summary-bullets {
+      margin: 0;
+      padding-left: 1.2rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.42rem;
+      font-size: 0.87rem;
+      color: var(--text);
+      line-height: 1.55;
+    }
+    .summary-editor-box {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 0.95rem 1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+    }
+    .summary-editor-box textarea,
+    .summary-editor-box input,
+    .summary-editor-box select {
+      width: 100%;
+      padding: 0.65rem 0.8rem;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      font-family: inherit;
+      font-size: 0.88rem;
+      background: #ffffff;
+      color: var(--text);
+    }
+    .summary-status-msg {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: #065f46;
+      display: none;
+    }
+    @media (max-width: 1080px) {
+      .summary-digest-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+    @media (max-width: 640px) {
+      .summary-digest-grid {
+        grid-template-columns: 1fr;
+      }
+    }
   </style>
 </head>
 <body class="lang-ne">
@@ -697,6 +850,8 @@
         <p class="section-sub" id="noticeSyncStatus">Loading notices...</p>
       </div>
 
+      <div class="summary-digest-grid" id="portalSummaryGrid"></div>
+
       <div class="toolbar" style="flex-direction:column; align-items:stretch; gap:0.75rem;">
         <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:0.75rem;">
           <div class="filter-bar" id="noticeCatFilters">
@@ -711,6 +866,7 @@
           <div style="display:flex; gap:0.55rem; align-items:center; flex-wrap:wrap;">
             <span class="auto-timer-pill" id="autoRefreshCountdown">Auto: 05:00</span>
             <input type="search" id="noticeSearchInput" placeholder="नगरपालिका, वडा वा काम खोज्नुहोस्..." style="width:230px;" />
+            <button type="button" class="btn-primary" style="background:var(--crimson);" id="btnOpenAddNewsSummary"><span data-lang-block="ne">+ समाचार सारांश थप्नुहोस्</span><span data-lang-block="en">+ Add News Summary</span></button>
             <button type="button" class="btn-primary" id="refreshNoticesBtn"><span data-lang-block="ne">अहिले लाइभ अपडेट</span><span data-lang-block="en">Refresh Live</span></button>
           </div>
         </div>
@@ -1012,6 +1168,81 @@
     </div>
   </div>
 
+  <!-- Add New News & Custom Summary Modal -->
+  <div class="reader-modal-backdrop" id="addCustomNewsModal" role="dialog" aria-modal="true" aria-labelledby="addCustomNewsTitle">
+    <div class="reader-modal" style="max-width:640px;">
+      <div class="reader-modal-head">
+        <div>
+          <h3 id="addCustomNewsTitle" data-lang-block="ne">📝 नयाँ समाचार तथा सारांश थप्नुहोस्</h3>
+          <h3 data-lang-block="en">📝 Add News &amp; Custom Summary</h3>
+        </div>
+        <button type="button" class="reader-close-btn" id="addCustomNewsCloseBtn">&times;</button>
+      </div>
+      <div class="reader-modal-body">
+        <form id="addCustomNewsForm" class="summary-editor-box" style="background:#ffffff; border:none; padding:0;">
+          <div>
+            <label style="font-size:0.82rem; font-weight:700; color:var(--primary); display:block; margin-bottom:0.25rem;">
+              <span data-lang-block="ne">समाचार / सूचना शीर्षक *</span>
+              <span data-lang-block="en">News / Notice Headline *</span>
+            </label>
+            <input type="text" id="customNewsTitleInput" required placeholder="उदाहरण: काठमाडौँ–३२ कोटेश्वर सडक स्तरोन्नति र बजेट अपडेट..." />
+          </div>
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:0.65rem;">
+            <div>
+              <label style="font-size:0.82rem; font-weight:700; color:var(--primary); display:block; margin-bottom:0.25rem;">
+                <span data-lang-block="ne">श्रेणी (Category)</span>
+                <span data-lang-block="en">Category</span>
+              </label>
+              <select id="customNewsCatSelect">
+                <option value="local">नगरपालिका / वडा (Local / Ward)</option>
+                <option value="aarthik">आर्थिक / बजार (Aarthik)</option>
+                <option value="ecn">निर्वाचन आयोग (ECN)</option>
+                <option value="party">राजनीतिक दल (Political Party)</option>
+                <option value="province">प्रदेश सरकार (Province)</option>
+                <option value="gov">संघीय सरकार (Federal Gov)</option>
+              </select>
+            </div>
+            <div>
+              <label style="font-size:0.82rem; font-weight:700; color:var(--primary); display:block; margin-bottom:0.25rem;">
+                <span data-lang-block="ne">नगरपालिका / वडा नं. (ऐच्छिक)</span>
+                <span data-lang-block="en">Municipality / Ward No. (Optional)</span>
+              </label>
+              <input type="text" id="customNewsLocInput" placeholder="उदाहरण: काठमाडौँ महानगरपालिका वडा नं. ३२" />
+            </div>
+          </div>
+          <div>
+            <label style="font-size:0.82rem; font-weight:700; color:var(--primary); display:block; margin-bottom:0.25rem;">
+              <span data-lang-block="ne">समाचारको मुख्य सारांश (Summary) *</span>
+              <span data-lang-block="en">Key News Summary *</span>
+            </label>
+            <textarea id="customNewsSummaryInput" rows="4" required placeholder="यस समाचार/सूचनाको मुख्य बुँदा र सारांश लेख्नुहोस्..."></textarea>
+          </div>
+          <div>
+            <label style="font-size:0.82rem; font-weight:700; color:var(--primary); display:block; margin-bottom:0.25rem;">
+              <span data-lang-block="ne">समाचार लिंक (ऐच्छिक)</span>
+              <span data-lang-block="en">Source Link (Optional)</span>
+            </label>
+            <input type="url" id="customNewsUrlInput" placeholder="https://..." />
+          </div>
+          <div class="summary-tools-bar">
+            <button type="submit" class="btn-primary">
+              <span data-lang-block="ne">सारांश सेभ गर्नुहोस्</span>
+              <span data-lang-block="en">Save Summary</span>
+            </button>
+            <button type="button" class="summary-btn" id="btnCopyNewCustomSummary">
+              <span data-lang-block="ne">📋 कपी</span>
+              <span data-lang-block="en">📋 Copy</span>
+            </button>
+            <button type="button" class="summary-btn wa" id="btnWaNewCustomSummary">
+              <span>💬 WhatsApp</span>
+            </button>
+          </div>
+          <div class="summary-status-msg" id="addCustomNewsStatus"></div>
+        </form>
+      </div>
+    </div>
+  </div>
+
   <script src="./nepal-gov-data.js"></script>
   <script src="./nepal-gov-notices.js"></script>
   <script>
@@ -1125,6 +1356,106 @@
     }
     allNotices = allNotices.map(enrichNoticeItem);
 
+    // Custom Summaries & Custom News Storage (for Add Summary + Easy Share)
+    const CUSTOM_SUMMARIES_KEY = 'np_portal_custom_summaries_v1';
+    const CUSTOM_NEWS_KEY = 'np_portal_custom_news_v1';
+
+    function readJsonStore(key, fallback) {
+      try {
+        const raw = localStorage.getItem(key);
+        return raw ? JSON.parse(raw) : fallback;
+      } catch (_) {
+        return fallback;
+      }
+    }
+
+    function writeJsonStore(key, val) {
+      try { localStorage.setItem(key, JSON.stringify(val)); } catch (_) {}
+    }
+
+    function getNoticeSummaryKey(item) {
+      return ((item.url && item.url !== '#') ? item.url : (item.title || '')).trim().toLowerCase().slice(0, 180);
+    }
+
+    function getCustomSummary(item) {
+      const map = readJsonStore(CUSTOM_SUMMARIES_KEY, {});
+      return map[getNoticeSummaryKey(item)] || '';
+    }
+
+    function setCustomSummary(item, text) {
+      const map = readJsonStore(CUSTOM_SUMMARIES_KEY, {});
+      const k = getNoticeSummaryKey(item);
+      if (text && text.trim()) {
+        map[k] = text.trim();
+      } else {
+        delete map[k];
+      }
+      writeJsonStore(CUSTOM_SUMMARIES_KEY, map);
+    }
+
+    function prependStoredCustomNews() {
+      const customList = readJsonStore(CUSTOM_NEWS_KEY, []);
+      if (!Array.isArray(customList) || !customList.length) return;
+      const seen = new Set(allNotices.map(getNoticeSummaryKey));
+      const toAdd = customList.map(enrichNoticeItem).filter(it => !seen.has(getNoticeSummaryKey(it)));
+      if (toAdd.length) {
+        allNotices = [...toAdd, ...allNotices];
+      }
+    }
+    prependStoredCustomNews();
+
+    function extractKeySentences(rawText, maxSentences = 3) {
+      const clean = String(rawText || '').replace(/\s+/g, ' ').trim();
+      if (!clean) return [];
+      const parts = clean.split(/(?<=[।.!?])\s+/).map(s => s.trim()).filter(s => s.length >= 24);
+      if (!parts.length) return [clean.slice(0, 260)];
+      return parts.slice(0, maxSentences);
+    }
+
+    function getEffectiveSummaryText(item) {
+      const custom = getCustomSummary(item);
+      if (custom) return custom;
+      const bullets = extractKeySentences(item.full_detail || item.detail || '', 3);
+      return bullets.length ? bullets.join(' ') : (item.title || '');
+    }
+
+    function buildSharePayload(item) {
+      const loc = (isNe() ? item.loc_ne : item.loc_en) || (isNe() ? item.source_ne : item.source_en);
+      const ward = isNe() ? item.ward_ne : item.ward_en;
+      const sum = getEffectiveSummaryText(item);
+      const link = safeUrl(item.url && item.url !== '#' ? item.url : 'https://niteshpaudel1.github.io/nepal-gov-portal.html#ward-hub');
+      const header = ward ? `[${loc} • ${ward}]` : `[${loc}]`;
+      return {
+        text: `${header} ${item.title}\n\nसारांश: ${sum}\n\nथप विवरण: ${link}`,
+        url: link
+      };
+    }
+
+    async function copyTextWithFeedback(btn, text) {
+      try {
+        await navigator.clipboard.writeText(text);
+        const orig = btn.textContent;
+        btn.textContent = isNe() ? '✓ कपी भयो!' : '✓ Copied!';
+        setTimeout(() => { btn.textContent = orig; }, 1800);
+      } catch (_) {}
+    }
+
+    function openWaShare(text) {
+      window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, '_blank', 'noopener,noreferrer');
+    }
+
+    function openFbShare(url, quote) {
+      window.open(`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(url)}&quote=${encodeURIComponent(quote)}`, '_blank', 'noopener,noreferrer');
+    }
+
+    function openAddCustomNewsModal(prefillLoc = '', prefillCat = 'local') {
+      const modal = document.getElementById('addCustomNewsModal');
+      document.getElementById('customNewsLocInput').value = prefillLoc || '';
+      document.getElementById('customNewsCatSelect').value = prefillCat || 'local';
+      document.getElementById('addCustomNewsStatus').style.display = 'none';
+      modal.classList.add('open');
+    }
+
     // Locate Kathmandu Metropolitan City ID cleanly
     const ktmMatch = GOV_DATA.municipalities.find(m => m.name_en.toLowerCase() === 'kathmandu' && m.cid === 1);
     if (ktmMatch) selectedWardMunId = ktmMatch.id;
@@ -1198,6 +1529,7 @@
         return true;
       });
 
+      renderPortalSummaryGrid();
       grid.replaceChildren();
       filtered.slice(0, noticesLimit).forEach(item => grid.appendChild(buildNoticeCard(item)));
       if (!filtered.length) {
@@ -1231,6 +1563,80 @@
         ? `अन्तिम सिङ्क: ${INITIAL_NOTICES.updated_at || 'Live'} | जम्मा: ${allNotices.length} अपडेट (${filtered.length} देखाइएको)`
         : `Last synced: ${INITIAL_NOTICES.updated_at || 'Live'} | Total: ${allNotices.length} updates (${filtered.length} matching)`;
       renderTicker();
+    }
+
+    function renderPortalSummaryGrid() {
+      const grid = document.getElementById('portalSummaryGrid');
+      if (!grid) return;
+      const groups = [
+        { cat: 'local', cls: 'top-crimson', ne: '७५३ नगरपालिका / वडा सारांश', en: 'Nagarpalika & Ward Summary' },
+        { cat: 'ecn', cls: 'top-amber', ne: 'निर्वाचन आयोग सारांश', en: 'Election Commission Summary' },
+        { cat: 'aarthik', cls: 'top-green', ne: 'आर्थिक / बजेट / बजार सारांश', en: 'Aarthik & Budget Summary' },
+        { cat: 'party', cls: '', ne: 'राजनीतिक दल र सरकार सारांश', en: 'Parties & Gov Summary' }
+      ];
+      grid.replaceChildren();
+      groups.forEach(g => {
+        const list = allNotices.filter(it => g.cat === 'party' ? (it.cat === 'party' || it.cat === 'gov' || it.cat === 'province') : it.cat === g.cat);
+        const top = list[0];
+        const card = document.createElement('article');
+        card.className = `summary-digest-card ${g.cls}`.trim();
+
+        const topRow = document.createElement('div');
+        topRow.className = 'card-top';
+        const b = document.createElement('span');
+        b.className = `badge ${g.cat}`;
+        b.textContent = isNe() ? g.ne : g.en;
+        const cnt = document.createElement('span');
+        cnt.className = 'date-txt';
+        cnt.textContent = isNe() ? `${list.length} अपडेट` : `${list.length} items`;
+        topRow.appendChild(b);
+        topRow.appendChild(cnt);
+
+        const h3 = document.createElement('h3');
+        h3.textContent = top ? top.title : (isNe() ? 'ताजा अपडेट सिङ्क हुँदैछ...' : 'Syncing latest updates...');
+
+        const p = document.createElement('p');
+        if (top) {
+          const sumTxt = getEffectiveSummaryText(top);
+          p.textContent = sumTxt.length > 155 ? (sumTxt.slice(0, 155).trim() + '...') : sumTxt;
+        } else {
+          p.textContent = isNe() ? 'अहिले लाइभ अपडेट थिचेर ताजा सारांश तान्नुहोस्।' : 'Click Refresh Live to fetch the latest digest.';
+        }
+
+        const tools = document.createElement('div');
+        tools.className = 'summary-tools-bar';
+        if (top) {
+          const readBtn = document.createElement('button');
+          readBtn.type = 'button';
+          readBtn.className = 'summary-btn primary';
+          readBtn.textContent = isNe() ? '📝 सारांश / + थप्नुहोस्' : '📝 Summary / + Add';
+          readBtn.addEventListener('click', () => openNoticeReader(top));
+
+          const copyBtn = document.createElement('button');
+          copyBtn.type = 'button';
+          copyBtn.className = 'summary-btn';
+          copyBtn.textContent = isNe() ? '📋 कपी' : '📋 Copy';
+          copyBtn.addEventListener('click', () => copyTextWithFeedback(copyBtn, buildSharePayload(top).text));
+
+          const waBtn = document.createElement('button');
+          waBtn.type = 'button';
+          waBtn.className = 'summary-btn wa';
+          waBtn.textContent = '💬 WA';
+          waBtn.addEventListener('click', () => openWaShare(buildSharePayload(top).text));
+
+          tools.appendChild(readBtn);
+          tools.appendChild(copyBtn);
+          tools.appendChild(waBtn);
+        }
+
+        const bodyWrap = document.createElement('div');
+        bodyWrap.appendChild(topRow);
+        bodyWrap.appendChild(h3);
+        bodyWrap.appendChild(p);
+        card.appendChild(bodyWrap);
+        card.appendChild(tools);
+        grid.appendChild(card);
+      });
     }
 
     function renderPoliticalParties() {
@@ -1334,8 +1740,22 @@
       if (bodyPreview) {
         const p = document.createElement('p');
         p.className = 'card-detail-text';
-        p.textContent = bodyPreview.length > 420 ? (bodyPreview.slice(0, 420).trim() + '...') : bodyPreview;
+        p.textContent = bodyPreview.length > 340 ? (bodyPreview.slice(0, 340).trim() + '...') : bodyPreview;
         wrap.appendChild(p);
+      }
+
+      const customSum = getCustomSummary(item);
+      if (customSum) {
+        const sumBox = document.createElement('div');
+        sumBox.className = 'custom-summary-box';
+        const lbl = document.createElement('span');
+        lbl.className = 'custom-summary-label';
+        lbl.textContent = isNe() ? '📌 थपिएको मुख्य सारांश (Summary):' : '📌 Added News Summary:';
+        const sumP = document.createElement('div');
+        sumP.textContent = customSum;
+        sumBox.appendChild(lbl);
+        sumBox.appendChild(sumP);
+        wrap.appendChild(sumBox);
       }
 
       const foot = document.createElement('div');
@@ -1344,10 +1764,33 @@
       readHereBtn.type = 'button';
       readHereBtn.className = 'link-action';
       readHereBtn.textContent = (item.pdf_url || (item.url || '').toLowerCase().endsWith('.pdf'))
-        ? (isNe() ? '📄 PDF र पूरा विवरण यहीं हेर्नुहोस्' : '📄 Read PDF & Details Here')
-        : (isNe() ? '📖 पूरा समाचार / विवरण यहीं पढ्नुहोस्' : '📖 Read Full Details Here');
+        ? (isNe() ? '📄 PDF र विवरण' : '📄 PDF & Details')
+        : (isNe() ? '📖 पूरा पढ्नुहोस्' : '📖 Read Full');
       readHereBtn.addEventListener('click', () => openNoticeReader(item));
       foot.appendChild(readHereBtn);
+
+      const addSumBtn = document.createElement('button');
+      addSumBtn.type = 'button';
+      addSumBtn.className = 'summary-btn primary';
+      addSumBtn.textContent = customSum
+        ? (isNe() ? '✏️ सारांश सम्पादन' : '✏️ Edit Summary')
+        : (isNe() ? '📝 सारांश / + थप्नुहोस्' : '📝 Summary / + Add');
+      addSumBtn.addEventListener('click', () => openNoticeReader(item, true));
+      foot.appendChild(addSumBtn);
+
+      const copyBtn = document.createElement('button');
+      copyBtn.type = 'button';
+      copyBtn.className = 'summary-btn';
+      copyBtn.textContent = isNe() ? '📋 कपी' : '📋 Copy';
+      copyBtn.addEventListener('click', () => copyTextWithFeedback(copyBtn, buildSharePayload(item).text));
+      foot.appendChild(copyBtn);
+
+      const waBtn = document.createElement('button');
+      waBtn.type = 'button';
+      waBtn.className = 'summary-btn wa';
+      waBtn.textContent = '💬 WA';
+      waBtn.addEventListener('click', () => openWaShare(buildSharePayload(item).text));
+      foot.appendChild(waBtn);
 
       const extLink = document.createElement('a');
       extLink.className = 'date-txt';
@@ -1362,7 +1805,7 @@
       return card;
     }
 
-    function openNoticeReader(item) {
+    function openNoticeReader(item, focusSummary = false) {
       const modal = document.getElementById('noticeReaderModal');
       const badges = document.getElementById('readerModalBadges');
       const titleEl = document.getElementById('readerModalTitle');
@@ -1381,6 +1824,121 @@
 
       titleEl.textContent = item.title || '';
       bodyEl.replaceChildren();
+
+      // 1. Powerful Auto-Summary Box
+      const autoBox = document.createElement('div');
+      autoBox.className = 'ward-summary-panel';
+      autoBox.style.marginTop = '0';
+      const autoTitle = document.createElement('strong');
+      autoTitle.style.color = 'var(--primary)';
+      autoTitle.textContent = isNe() ? '⚡ मुख्य समाचार सारांश (Auto-Summary Key Points):' : '⚡ Key News Summary (Auto-Extracted):';
+      autoBox.appendChild(autoTitle);
+
+      const bulletsUl = document.createElement('ul');
+      bulletsUl.className = 'ward-summary-bullets';
+      const bullets = extractKeySentences(item.full_detail || item.detail || item.title || '', 4);
+      bullets.forEach(bTxt => {
+        const li = document.createElement('li');
+        li.textContent = bTxt;
+        bulletsUl.appendChild(li);
+      });
+      autoBox.appendChild(bulletsUl);
+
+      // Easy Share Bar
+      const shareBar = document.createElement('div');
+      shareBar.className = 'summary-tools-bar';
+      const cpBtn = document.createElement('button');
+      cpBtn.type = 'button';
+      cpBtn.className = 'summary-btn';
+      cpBtn.textContent = isNe() ? '📋 सारांश कपी गर्नुहोस्' : '📋 Copy Summary';
+      cpBtn.addEventListener('click', () => copyTextWithFeedback(cpBtn, buildSharePayload(item).text));
+
+      const waBtn = document.createElement('button');
+      waBtn.type = 'button';
+      waBtn.className = 'summary-btn wa';
+      waBtn.textContent = isNe() ? '💬 WhatsApp मा सेयर' : '💬 Share on WhatsApp';
+      waBtn.addEventListener('click', () => openWaShare(buildSharePayload(item).text));
+
+      const fbBtn = document.createElement('button');
+      fbBtn.type = 'button';
+      fbBtn.className = 'summary-btn fb';
+      fbBtn.textContent = isNe() ? '📘 Facebook मा सेयर' : '📘 Share on Facebook';
+      fbBtn.addEventListener('click', () => {
+        const pl = buildSharePayload(item);
+        openFbShare(pl.url, pl.text);
+      });
+
+      shareBar.appendChild(cpBtn);
+      shareBar.appendChild(waBtn);
+      shareBar.appendChild(fbBtn);
+      autoBox.appendChild(shareBar);
+      bodyEl.appendChild(autoBox);
+
+      // 2. Add / Edit Summary of This News
+      const edBox = document.createElement('div');
+      edBox.className = 'summary-editor-box';
+      const edTitle = document.createElement('strong');
+      edTitle.style.color = 'var(--primary)';
+      edTitle.style.fontSize = '0.9rem';
+      edTitle.textContent = isNe()
+        ? '✍️ यस समाचारको आफ्नो सारांश थप्नुहोस् / सम्पादन गर्नुहोस् (Add Summary of This News):'
+        : '✍️ Add / Edit Custom Summary for This News:';
+      edBox.appendChild(edTitle);
+
+      const ta = document.createElement('textarea');
+      ta.rows = 3;
+      ta.placeholder = isNe()
+        ? 'यस समाचारको मुख्य सारांश वा टिप्पणी यहाँ लेख्नुहोस्...'
+        : 'Write your summary or key takeaway for this news here...';
+      ta.value = getCustomSummary(item);
+      edBox.appendChild(ta);
+
+      const edBtns = document.createElement('div');
+      edBtns.className = 'summary-tools-bar';
+      const saveBtn = document.createElement('button');
+      saveBtn.type = 'button';
+      saveBtn.className = 'summary-btn primary';
+      saveBtn.textContent = isNe() ? '💾 सारांश सेभ गर्नुहोस्' : '💾 Save Summary';
+
+      const autoFillBtn = document.createElement('button');
+      autoFillBtn.type = 'button';
+      autoFillBtn.className = 'summary-btn';
+      autoFillBtn.textContent = isNe() ? '✨ अटो सारांश भर्नुहोस्' : '✨ Auto-Fill Summary';
+      autoFillBtn.addEventListener('click', () => {
+        ta.value = bullets.join(' ');
+      });
+
+      const clearBtn = document.createElement('button');
+      clearBtn.type = 'button';
+      clearBtn.className = 'summary-btn';
+      clearBtn.textContent = isNe() ? '🗑️ हटाउनुहोस्' : '🗑️ Clear';
+
+      const statusSpan = document.createElement('span');
+      statusSpan.className = 'summary-status-msg';
+
+      saveBtn.addEventListener('click', () => {
+        setCustomSummary(item, ta.value);
+        statusSpan.textContent = isNe() ? '✓ सारांश सेभ भयो र कार्डमा देखाइयो!' : '✓ Summary saved and added to the news card!';
+        statusSpan.style.display = 'inline';
+        renderNotices();
+        renderWardCard();
+      });
+
+      clearBtn.addEventListener('click', () => {
+        ta.value = '';
+        setCustomSummary(item, '');
+        statusSpan.textContent = isNe() ? '✓ सेभ गरिएको सारांश हटाइयो।' : '✓ Saved summary cleared.';
+        statusSpan.style.display = 'inline';
+        renderNotices();
+        renderWardCard();
+      });
+
+      edBtns.appendChild(saveBtn);
+      edBtns.appendChild(autoFillBtn);
+      edBtns.appendChild(clearBtn);
+      edBtns.appendChild(statusSpan);
+      edBox.appendChild(edBtns);
+      bodyEl.appendChild(edBox);
 
       const fullTxt = item.full_detail || item.detail || '';
       if (fullTxt) {
@@ -1420,6 +1978,7 @@
       bodyEl.appendChild(footLink);
 
       modal.classList.add('open');
+      if (focusSummary) setTimeout(() => ta.focus(), 80);
     }
 
     document.getElementById('readerCloseBtn').addEventListener('click', () => {
@@ -1429,6 +1988,67 @@
       if (e.target.id === 'noticeReaderModal') {
         document.getElementById('noticeReaderModal').classList.remove('open');
       }
+    });
+
+    document.getElementById('btnOpenAddNewsSummary').addEventListener('click', () => openAddCustomNewsModal('', 'local'));
+    document.getElementById('addCustomNewsCloseBtn').addEventListener('click', () => {
+      document.getElementById('addCustomNewsModal').classList.remove('open');
+    });
+    document.getElementById('addCustomNewsModal').addEventListener('click', (e) => {
+      if (e.target.id === 'addCustomNewsModal') {
+        document.getElementById('addCustomNewsModal').classList.remove('open');
+      }
+    });
+
+    function getNewCustomDraftPayload() {
+      const title = (document.getElementById('customNewsTitleInput').value || '').trim();
+      const loc = (document.getElementById('customNewsLocInput').value || '').trim();
+      const sum = (document.getElementById('customNewsSummaryInput').value || '').trim();
+      const url = (document.getElementById('customNewsUrlInput').value || '').trim() || 'https://niteshpaudel1.github.io/nepal-gov-portal.html#ward-hub';
+      return `${loc ? '[' + loc + '] ' : ''}${title}\n\nसारांश: ${sum}\n\n${url}`;
+    }
+
+    document.getElementById('btnCopyNewCustomSummary').addEventListener('click', (e) => {
+      copyTextWithFeedback(e.currentTarget, getNewCustomDraftPayload());
+    });
+    document.getElementById('btnWaNewCustomSummary').addEventListener('click', () => {
+      openWaShare(getNewCustomDraftPayload());
+    });
+
+    document.getElementById('addCustomNewsForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const title = (document.getElementById('customNewsTitleInput').value || '').trim();
+      const cat = document.getElementById('customNewsCatSelect').value || 'local';
+      const loc = (document.getElementById('customNewsLocInput').value || '').trim();
+      const sum = (document.getElementById('customNewsSummaryInput').value || '').trim();
+      const url = (document.getElementById('customNewsUrlInput').value || '').trim() || 'https://niteshpaudel1.github.io/nepal-gov-portal.html#ward-hub';
+      if (!title || !sum) return;
+
+      const nowStr = new Date().toISOString().slice(0, 16).replace('T', ' ');
+      const newItem = enrichNoticeItem({
+        cat,
+        source_ne: 'थपिएको समाचार सारांश',
+        source_en: 'Added News Summary',
+        title,
+        url,
+        date: nowStr,
+        detail: sum,
+        full_detail: sum,
+        loc_ne: loc,
+        loc_en: loc
+      });
+
+      const stored = readJsonStore(CUSTOM_NEWS_KEY, []);
+      stored.unshift(newItem);
+      writeJsonStore(CUSTOM_NEWS_KEY, stored.slice(0, 40));
+      setCustomSummary(newItem, sum);
+      allNotices.unshift(newItem);
+
+      document.getElementById('addCustomNewsForm').reset();
+      const st = document.getElementById('addCustomNewsStatus');
+      st.textContent = isNe() ? '✓ नयाँ समाचार र सारांश सेभ भई पोर्टलमा थपियो!' : '✓ News & summary saved and added to the portal!';
+      st.style.display = 'block';
+      renderAll();
     });
 
     window.filterNotices = function(cat) {
@@ -1594,9 +2214,16 @@
         INITIAL_NOTICES.updated_at = new Date().toLocaleTimeString();
       }
       renderNotices();
+      renderWardCard();
       if (btn) btn.disabled = false;
     }
     document.getElementById('refreshNoticesBtn').addEventListener('click', refreshLiveCivicFeeds);
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        document.getElementById('noticeReaderModal').classList.remove('open');
+        document.getElementById('addCustomNewsModal').classList.remove('open');
+      }
+    });
 
     // --- 2. Render 7 Provinces ---
     function renderProvinces() {
@@ -1892,14 +2519,110 @@
         pills.appendChild(wp);
       }
 
-      // Matching notices in feed for this municipality/district
-      const kw = [m.name_en.toLowerCase(), m.name_ne, d ? d.name_en.toLowerCase() : '', d ? d.name_ne : ''].filter(Boolean);
-      const related = allNotices.filter(n => kw.some(k => (n.title + ' ' + n.source_en + ' ' + n.source_ne).toLowerCase().includes(k))).slice(0, 4);
+      // Smart matching across Ward, Municipality, District, and Province for powerful Ward News Summary
+      const munKeys = [m.name_en.toLowerCase(), m.name_ne].filter(Boolean);
+      const distKeys = [d ? d.name_en.toLowerCase() : '', d ? d.name_ne : ''].filter(Boolean);
+      const provKeys = [p ? p.name_en.toLowerCase() : '', p ? p.name_ne : ''].filter(Boolean);
+      const toNepaliNum = (num) => String(num).replace(/\d/g, ch => '०१२३४५६७८९'[ch]);
+      const wardNoNe = toNepaliNum(selectedWardNo);
+      const wardRx = new RegExp(`(?:वडा\\s*(?:नं\\.?|नम्बर)?\\s*(?:${selectedWardNo}|${wardNoNe})|ward\\s*(?:no\\.?|#)?\\s*${selectedWardNo})\\b`, 'i');
+
+      const hayOf = (n) => `${n.title || ''} ${n.loc_ne || ''} ${n.loc_en || ''} ${n.ward_ne || ''} ${n.ward_en || ''} ${n.full_detail || ''} ${n.detail || ''} ${n.source_en || ''} ${n.source_ne || ''}`.toLowerCase();
+      const munMatched = allNotices.filter(n => munKeys.some(k => hayOf(n).includes(k)));
+      const wardMatched = munMatched.filter(n => wardRx.test(hayOf(n)));
+      const distMatched = munMatched.length ? munMatched : allNotices.filter(n => distKeys.some(k => hayOf(n).includes(k)));
+      const provMatched = distMatched.length ? distMatched : allNotices.filter(n => provKeys.some(k => hayOf(n).includes(k)));
+      const related = (wardMatched.length ? [...wardMatched, ...munMatched.filter(x => !wardMatched.includes(x))] : provMatched).slice(0, 6);
 
       card.appendChild(h3);
       card.appendChild(sub);
       card.appendChild(chips);
       card.appendChild(pills);
+
+      // Powerful Ward & Municipality News Summary Panel
+      const sumPanel = document.createElement('div');
+      sumPanel.className = 'ward-summary-panel';
+
+      const sumTop = document.createElement('div');
+      sumTop.className = 'card-top';
+      const sumBadge = document.createElement('span');
+      sumBadge.className = 'badge local';
+      sumBadge.textContent = isNe()
+        ? `⚡ ${m.name_ne} वडा नं. ${selectedWardNo} — समाचार सारांश (News Summary)`
+        : `⚡ ${m.name_en} Ward ${selectedWardNo} — News Summary`;
+      const sumStat = document.createElement('span');
+      sumStat.className = 'date-txt';
+      sumStat.textContent = isNe()
+        ? `वडा विशेष: ${wardMatched.length} | नगर/जिल्ला: ${distMatched.length} | प्रदेश: ${provMatched.length}`
+        : `Ward-specific: ${wardMatched.length} | Mun/District: ${distMatched.length} | Province: ${provMatched.length}`;
+      sumTop.appendChild(sumBadge);
+      sumTop.appendChild(sumStat);
+      sumPanel.appendChild(sumTop);
+
+      const bulletList = document.createElement('ul');
+      bulletList.className = 'ward-summary-bullets';
+      const summaryLines = [];
+      if (related.length) {
+        related.slice(0, 4).forEach(rn => {
+          const eff = getEffectiveSummaryText(rn);
+          const shortEff = eff.length > 170 ? (eff.slice(0, 170).trim() + '...') : eff;
+          const lineTxt = `${rn.title} — ${shortEff}`;
+          summaryLines.push(`• ${lineTxt}`);
+          const li = document.createElement('li');
+          const b = document.createElement('strong');
+          b.textContent = `[${isNe() ? (rn.ward_ne || rn.loc_ne || rn.source_ne) : (rn.ward_en || rn.loc_en || rn.source_en)}] `;
+          li.appendChild(b);
+          li.appendChild(document.createTextNode(lineTxt));
+          bulletList.appendChild(li);
+        });
+      } else {
+        const li = document.createElement('li');
+        li.textContent = isNe()
+          ? `${m.name_ne} वडा नं. ${selectedWardNo} का ताजा सूचना फिडमा सिङ्क हुँदैछन् — तल "+ यस वडाको समाचार सारांश थप्नुहोस्" थिचेर आफै सारांश थप्न र सेयर गर्न सक्नुहुन्छ।`
+          : `No live feed items matched ${m.name_en} Ward ${selectedWardNo} yet — click "+ Add Ward News Summary" below to add & share a summary.`;
+        bulletList.appendChild(li);
+      }
+      sumPanel.appendChild(bulletList);
+
+      const wardShareText = `${m.name_ne} (${m.name_en}) — वडा नं. ${selectedWardNo} समाचार सारांश:\n\n${summaryLines.length ? summaryLines.join('\n') : (m.website || '')}\n\nपोर्टल: https://niteshpaudel1.github.io/nepal-gov-portal.html#ward-hub`;
+
+      const wardTools = document.createElement('div');
+      wardTools.className = 'summary-tools-bar';
+
+      const btnAddWardSum = document.createElement('button');
+      btnAddWardSum.type = 'button';
+      btnAddWardSum.className = 'summary-btn primary';
+      btnAddWardSum.textContent = isNe()
+        ? `+ वडा नं. ${selectedWardNo} को समाचार सारांश थप्नुहोस्`
+        : `+ Add Ward ${selectedWardNo} News Summary`;
+      btnAddWardSum.addEventListener('click', () => {
+        openAddCustomNewsModal(`${m.name_ne} वडा नं. ${selectedWardNo}`, 'local');
+      });
+
+      const btnCopyWard = document.createElement('button');
+      btnCopyWard.type = 'button';
+      btnCopyWard.className = 'summary-btn';
+      btnCopyWard.textContent = isNe() ? '📋 वडा सारांश कपी' : '📋 Copy Summary';
+      btnCopyWard.addEventListener('click', () => copyTextWithFeedback(btnCopyWard, wardShareText));
+
+      const btnWaWard = document.createElement('button');
+      btnWaWard.type = 'button';
+      btnWaWard.className = 'summary-btn wa';
+      btnWaWard.textContent = isNe() ? '💬 WhatsApp सेयर' : '💬 Share WhatsApp';
+      btnWaWard.addEventListener('click', () => openWaShare(wardShareText));
+
+      const btnFbWard = document.createElement('button');
+      btnFbWard.type = 'button';
+      btnFbWard.className = 'summary-btn fb';
+      btnFbWard.textContent = isNe() ? '📘 Facebook सेयर' : '📘 Share Facebook';
+      btnFbWard.addEventListener('click', () => openFbShare('https://niteshpaudel1.github.io/nepal-gov-portal.html#ward-hub', wardShareText));
+
+      wardTools.appendChild(btnAddWardSum);
+      wardTools.appendChild(btnCopyWard);
+      wardTools.appendChild(btnWaWard);
+      wardTools.appendChild(btnFbWard);
+      sumPanel.appendChild(wardTools);
+      card.appendChild(sumPanel);
 
       const relWrap = document.createElement('div');
       relWrap.style.marginTop = '1rem';
@@ -1907,32 +2630,24 @@
       relWrap.style.borderTop = '1px solid var(--border)';
       const relTitle = document.createElement('strong');
       relTitle.style.display = 'block';
-      relTitle.style.fontSize = '0.86rem';
+      relTitle.style.fontSize = '0.88rem';
       relTitle.style.color = 'var(--primary)';
-      relTitle.style.marginBottom = '0.45rem';
+      relTitle.style.marginBottom = '0.65rem';
       relTitle.textContent = isNe()
-        ? `${m.name_ne} / ${d ? d.name_ne : ''} सम्बन्धी लाइभ अपडेटहरू:`
-        : `Related Live Updates for ${m.name_en} / ${d ? d.name_en : ''}:`;
+        ? `${m.name_ne} / ${d ? d.name_ne : ''} / ${p ? p.name_ne : ''} सम्बन्धी समाचार र सारांश कार्डहरू:`
+        : `Matched News & Summary Cards for ${m.name_en} / ${d ? d.name_en : ''}:`;
       relWrap.appendChild(relTitle);
 
       if (related.length) {
-        related.forEach(rn => {
-          const itemA = document.createElement('a');
-          itemA.href = safeUrl(rn.url);
-          itemA.target = '_blank';
-          itemA.rel = 'noopener noreferrer';
-          itemA.style.display = 'block';
-          itemA.style.fontSize = '0.86rem';
-          itemA.style.color = 'var(--crimson)';
-          itemA.style.marginBottom = '0.3rem';
-          itemA.textContent = `• [${isNe() ? rn.source_ne : rn.source_en}] ${rn.title}`;
-          relWrap.appendChild(itemA);
-        });
+        const relGrid = document.createElement('div');
+        relGrid.className = 'grid-2';
+        related.forEach(rn => relGrid.appendChild(buildNoticeCard(rn)));
+        relWrap.appendChild(relGrid);
       } else {
         const emptyP = document.createElement('p');
         emptyP.textContent = isNe()
-          ? 'हाल यस स्थानीय तहको छुट्टै सूचना फिडमा छैन — माथिको आधिकारिक वेबसाइट वा सूचना पाटी लिंकबाट सिधै हेर्नुहोस्।'
-          : 'No recent feed items matched this specific municipality yet — use the official website or notices link above.';
+          ? 'हाल यस स्थानीय तहको छुट्टै सूचना फिडमा छैन — माथिको "+ समाचार सारांश थप्नुहोस्" वा आधिकारिक पोर्टल लिंक प्रयोग गर्नुहोस्।'
+          : 'No recent feed items matched this specific municipality yet — use "+ Add News Summary" or the official links above.';
         relWrap.appendChild(emptyP);
       }
       card.appendChild(relWrap);
