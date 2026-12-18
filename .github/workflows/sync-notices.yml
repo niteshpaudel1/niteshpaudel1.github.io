@@ -2,7 +2,7 @@ name: Sync Nepal Gov & 753 Nagarpalika Notices
 
 on:
   schedule:
-    - cron: '15 */2 * * *'
+    - cron: '15 * * * *'
   workflow_dispatch:
 
 permissions:
