@@ -339,6 +339,7 @@
     .badge.local { background: #dcfce7; color: #166534; }
     .badge.province { background: #dbeafe; color: #1e40af; }
     .badge.gov { background: var(--crimson-soft); color: var(--crimson); }
+    .badge.party { background: #f3e8ff; color: #6b21a8; }
     .date-txt { font-size: 0.76rem; font-weight: 600; color: var(--muted); }
     .card h3 { font-size: 1rem; color: var(--primary); line-height: 1.42; }
     .card h3 a:hover { color: var(--crimson); text-decoration: underline; }
@@ -542,6 +543,7 @@
         <nav id="navMenu">
           <a href="#live-notices"><span data-lang-block="ne">सूचना फिड</span><span data-lang-block="en">Live Notices</span></a>
           <a href="#election-commission"><span data-lang-block="ne">निर्वाचन आयोग</span><span data-lang-block="en">Election Comm.</span></a>
+          <a href="#political-parties"><span data-lang-block="ne">राजनीतिक दल</span><span data-lang-block="en">Political Parties</span></a>
           <a href="#provinces"><span data-lang-block="ne">७ प्रदेश र संघ</span><span data-lang-block="en">7 Provinces &amp; Gov</span></a>
           <a href="#local-levels"><span data-lang-block="ne">७५३ नगरपालिका</span><span data-lang-block="en">753 Local Levels</span></a>
           <a href="#ward-hub"><span data-lang-block="ne">वडा अपडेट्स</span><span data-lang-block="en">Ward Hub</span></a>
@@ -617,6 +619,7 @@
             <button type="button" class="filter-btn ncat" data-ncat="local"><span data-lang-block="ne">७५३ नगरपालिका / वडा</span><span data-lang-block="en">Nagarpalika / Ward</span></button>
             <button type="button" class="filter-btn ncat" data-ncat="ecn"><span data-lang-block="ne">निर्वाचन आयोग</span><span data-lang-block="en">Election Comm.</span></button>
             <button type="button" class="filter-btn ncat" data-ncat="province"><span data-lang-block="ne">७ प्रदेश</span><span data-lang-block="en">7 Provinces</span></button>
+            <button type="button" class="filter-btn ncat" data-ncat="party"><span data-lang-block="ne">राजनीतिक दलहरू</span><span data-lang-block="en">Political Parties</span></button>
             <button type="button" class="filter-btn ncat" data-ncat="gov"><span data-lang-block="ne">संघीय / सुरक्षा</span><span data-lang-block="en">Federal / Security</span></button>
           </div>
           <div style="display:flex; gap:0.55rem; align-items:center; flex-wrap:wrap;">
@@ -631,6 +634,7 @@
           <button type="button" class="filter-btn nact" data-nact="notice"><span data-lang-block="ne">सूचना / बोलपत्र / विज्ञापन</span><span data-lang-block="en">Notices / Tenders</span></button>
           <button type="button" class="filter-btn nact" data-nact="budget"><span data-lang-block="ne">बजेट / निर्णय / नीति</span><span data-lang-block="en">Budget / Decisions</span></button>
           <button type="button" class="filter-btn nact" data-nact="ward"><span data-lang-block="ne">वडा गतिविधि / सेवा</span><span data-lang-block="en">Ward Services</span></button>
+          <button type="button" class="filter-btn nact" data-nact="party"><span data-lang-block="ne">राजनीतिक दल गतिविधि</span><span data-lang-block="en">Party Activities</span></button>
           <button type="button" class="filter-btn nact" data-nact="security"><span data-lang-block="ne">सुरक्षा / अनुगमन</span><span data-lang-block="en">Security / Action</span></button>
         </div>
       </div>
@@ -687,6 +691,53 @@
       </div>
 
       <div class="grid-3" id="ecnLatestGrid"></div>
+    </section>
+
+    <!-- 2B. All Political Parties Live Updates & Directory -->
+    <section id="political-parties">
+      <div class="section-head">
+        <div>
+          <span class="section-tag"><span data-lang-block="ne">२क. सबै राजनीतिक दल लाइभ अपडेट तथा निर्देशिका</span><span data-lang-block="en">2A. All Political Parties — Live Updates &amp; Directory</span></span>
+          <h2 data-lang-block="ne">नेपालका सबै राजनीतिक दलका ताजा गतिविधि, निर्णय र आधिकारिक पोर्टल</h2>
+          <h2 data-lang-block="en">Latest Activities, Statements &amp; Official Portals of All Political Parties in Nepal</h2>
+        </div>
+        <p class="section-sub" data-lang-block="ne">
+          निर्वाचन आयोगमा दर्ता भएका तथा संघीय/प्रदेश संसद्मा रहेका सबै राजनीतिक दलका ताजा समाचार, बैठक निर्णय, विज्ञप्ति र आधिकारिक लिंकहरू निष्पक्ष रूपमा एकै ठाउँमा।
+        </p>
+        <p class="section-sub" data-lang-block="en">
+          Neutral live aggregator tracking news, central committee decisions, and official links across Nepal's parliamentary and Election Commission-registered political parties.
+        </p>
+      </div>
+
+      <div class="toolbar">
+        <div class="filter-bar" id="partyFilterBar"></div>
+      </div>
+
+      <div class="grid-3" id="partyUpdatesGrid" style="margin-bottom:1.15rem;"></div>
+
+      <div class="card">
+        <h3><span data-lang-block="ne">निर्वाचन आयोगमा दर्ता भएका सबै राजनीतिक दल तथा आधिकारिक वेबसाइटहरू</span><span data-lang-block="en">ECN Registered Political Parties List &amp; Official Websites</span></h3>
+        <p data-lang-block="ne">
+          स्रोत: निर्वाचन आयोग नेपाल (ECN) तथा संघीय संसद् सचिवालय। तलका लिंकहरूबाट सबै १००+ दर्ता दल र प्रमुख संसदीय दलका आधिकारिक पोर्टल हेर्न सकिन्छ।
+        </p>
+        <p data-lang-block="en">
+          Sources: Election Commission Nepal (ECN) &amp; Federal Parliament Secretariat. Access the full official registry of 100+ ECN-registered parties alongside major parliamentary party portals.
+        </p>
+        <div class="portal-chips">
+          <a class="portal-chip" href="https://election.gov.np/np/political-party" target="_blank" rel="noopener noreferrer">All 100+ Parties (ECN Registry) &rarr;</a>
+          <a class="portal-chip" href="https://hr.parliament.gov.np" target="_blank" rel="noopener noreferrer">Federal Parliament (HoR) &rarr;</a>
+          <a class="portal-chip" href="https://www.nepalicongress.org" target="_blank" rel="noopener noreferrer">Nepali Congress &rarr;</a>
+          <a class="portal-chip" href="https://cpnuml.org" target="_blank" rel="noopener noreferrer">CPN (UML) &rarr;</a>
+          <a class="portal-chip" href="https://cpnmc.org" target="_blank" rel="noopener noreferrer">CPN (Maoist Centre) &rarr;</a>
+          <a class="portal-chip" href="https://rspnepal.org" target="_blank" rel="noopener noreferrer">Rastriya Swatantra Party (RSP) &rarr;</a>
+          <a class="portal-chip" href="https://rppnepal.org.np" target="_blank" rel="noopener noreferrer">Rastriya Prajatantra Party (RPP) &rarr;</a>
+          <a class="portal-chip" href="https://jspnepal.org" target="_blank" rel="noopener noreferrer">JSP Nepal &rarr;</a>
+          <a class="portal-chip" href="https://cpnus.org.np" target="_blank" rel="noopener noreferrer">CPN (Unified Socialist) &rarr;</a>
+          <a class="portal-chip" href="https://janamatparty.org.np" target="_blank" rel="noopener noreferrer">Janamat Party &rarr;</a>
+          <a class="portal-chip" href="https://lspnepal.org" target="_blank" rel="noopener noreferrer">LSP Nepal &rarr;</a>
+          <a class="portal-chip" href="https://nagarikunmuktiparty.org" target="_blank" rel="noopener noreferrer">Nagarik Unmukti Party &rarr;</a>
+        </div>
+      </div>
     </section>
 
     <!-- 3. 7 Provinces & Federal Gov Portals -->
@@ -875,6 +926,7 @@
     let allNotices = Array.isArray(INITIAL_NOTICES.items) ? [...INITIAL_NOTICES.items] : [];
     let activeNoticeCat = 'all';
     let activeNoticeAct = 'all';
+    let activePartyKey = 'all';
     let noticesLimit = 36;
     let countdownSec = 300;
     let localLimit = 36;
@@ -892,10 +944,32 @@
       return { ne, shortNe, en };
     }).sort((a, b) => b.ne.length - a.ne.length);
 
+    const PARTY_MATCHERS = [
+      { key: 'nc', ne: 'नेपाली कांग्रेस', en: 'Nepali Congress', rx: /नेपाली कांग्रेस|कांग्रेस|nepali congress/i },
+      { key: 'uml', ne: 'नेकपा (एमाले)', en: 'CPN (UML)', rx: /एमाले|cpn-?uml|\buml\b/i },
+      { key: 'maoist', ne: 'नेकपा (माओवादी केन्द्र)', en: 'CPN (Maoist Centre)', rx: /माओवादी केन्द्र|माओवादी|maoist/i },
+      { key: 'rsp', ne: 'राष्ट्रिय स्वतन्त्र पार्टी (रास्वपा)', en: 'Rastriya Swatantra Party (RSP)', rx: /राष्ट्रिय स्वतन्त्र पार्टी|रास्वपा|\brsp\b|rastriya swatantra/i },
+      { key: 'rpp', ne: 'राष्ट्रिय प्रजातन्त्र पार्टी (राप्रपा)', en: 'Rastriya Prajatantra Party (RPP)', rx: /राष्ट्रिय प्रजातन्त्र पार्टी|राप्रपा|\brpp\b|prajatantra party/i },
+      { key: 'jsp', ne: 'जनता समाजवादी पार्टी (जसपा)', en: 'Janata Samajwadi Party (JSP)', rx: /जनता समाजवादी|जसपा|\bjsp\b/i },
+      { key: 'us', ne: 'नेकपा (एकीकृत समाजवादी)', en: 'CPN (Unified Socialist)', rx: /एकीकृत समाजवादी|unified socialist/i },
+      { key: 'janamat', ne: 'जनमत पार्टी', en: 'Janamat Party', rx: /जनमत पार्टी|janamat party/i },
+      { key: 'lsp', ne: 'लोकतान्त्रिक समाजवादी पार्टी (लोसपा)', en: 'Loktantrik Samajwadi Party (LSP)', rx: /लोकतान्त्रिक समाजवादी|लोसपा|\blsp\b/i },
+      { key: 'nup', ne: 'नागरिक उन्मुक्ति पार्टी', en: 'Nagarik Unmukti Party (NUP)', rx: /नागरिक उन्मुक्ति|\bnup\b|unmukti party/i },
+      { key: 'nmkp', ne: 'नेपाल मजदुर किसान पार्टी (नेमकिपा)', en: 'NWPP (Nemakipa)', rx: /नेपाल मजदुर किसान|नेमकिपा|\bnwpp\b/i },
+      { key: 'janamorcha', ne: 'राष्ट्रिय जनमोर्चा', en: 'Rastriya Janamorcha', rx: /राष्ट्रिय जनमोर्चा|जनमोर्चा|janamorcha/i }
+    ];
+
     function enrichNoticeItem(item) {
-      if (item.act_code && item.act_ne) return item;
+      if (item.act_code && item.act_ne && item.party_ne !== undefined) return item;
       const txt = `${item.title || ''} ${item.detail || ''} ${item.source_ne || ''}`;
       const low = txt.toLowerCase();
+      let partyNe = item.party_ne || '';
+      let partyEn = item.party_en || '';
+      if (!partyNe) {
+        for (const p of PARTY_MATCHERS) {
+          if (p.rx.test(txt)) { partyNe = p.ne; partyEn = p.en; break; }
+        }
+      }
       let locNe = item.loc_ne || '';
       let locEn = item.loc_en || '';
       if (!locNe) {
@@ -907,6 +981,7 @@
           }
         }
       }
+      if (!locNe && partyNe) { locNe = partyNe; locEn = partyEn; }
       if (!locNe) {
         for (const p of GOV_DATA.provinces) {
           if (txt.includes(p.name_ne) || low.includes(p.name_en.split(' ')[0].toLowerCase())) {
@@ -916,21 +991,25 @@
           }
         }
       }
-      let actCode = 'notice', actNe = 'आधिकारिक अपडेट', actEn = 'Official Update';
-      if (item.cat === 'ecn' || /निर्वाचन|मतदाता|election|voter/i.test(txt)) {
-        actCode = 'ecn'; actNe = 'निर्वाचन आयोग गतिविधि'; actEn = 'Election Commission';
-      } else if (/निर्माण|सडक|पुल|आयोजना|योजना|उद्घाटन|शिलान्यास|खानेपानी|स्वास्थ्य|विद्यालय|सरसफाइ|अभियान|construction|road|project/i.test(txt)) {
-        actCode = 'work'; actNe = 'विकास / काम'; actEn = 'Development / Works';
-      } else if (/सूचना|बोलपत्र|टेन्डर|दरभाउपत्र|विज्ञापन|परीक्षा|नतिजा|बिदा|आवेदन|notice|tender|vacancy/i.test(txt)) {
-        actCode = 'notice'; actNe = 'सूचना / बोलपत्र / विज्ञापन'; actEn = 'Notice / Tender / Job';
-      } else if (/बजेट|नीति|कार्यक्रम|निर्णय|बैठक|कार्यपालिका|नगर सभा|गाउँ सभा|कर|राजस्व|अनुदान|विनियोजन|budget|decision|policy/i.test(txt)) {
-        actCode = 'budget'; actNe = 'बजेट / निर्णय / नीति'; actEn = 'Budget / Decision';
-      } else if (/प्रहरी|पक्राउ|साइबर|कारबाही|अनुगमन|सेबोन|सुरक्षा|police|cyber|inspection|sebon/i.test(txt)) {
-        actCode = 'security'; actNe = 'सुरक्षा / अनुगमन / नियम'; actEn = 'Security / Regulation';
-      } else if (/वडा|वडाध्यक्ष|सिफारिस|नागरिकता|भत्ता|राहत|दर्ता|ward|service/i.test(txt)) {
-        actCode = 'ward'; actNe = 'वडा गतिविधि / सेवा'; actEn = 'Ward Activity / Service';
+      let actCode = item.act_code || 'notice', actNe = item.act_ne || 'आधिकारिक अपडेट', actEn = item.act_en || 'Official Update';
+      if (!item.act_code) {
+        if (item.cat === 'ecn' || /निर्वाचन आयोग|मतदाता|election commission/i.test(txt)) {
+          actCode = 'ecn'; actNe = 'निर्वाचन आयोग गतिविधि'; actEn = 'Election Commission';
+        } else if (item.cat === 'party' || partyNe || /पार्टी|महाधिवेशन|केन्द्रीय समिति|संसदीय दल/i.test(txt)) {
+          actCode = 'party'; actNe = 'राजनीतिक दल गतिविधि'; actEn = 'Political Party Update';
+        } else if (/निर्माण|सडक|पुल|आयोजना|योजना|उद्घाटन|शिलान्यास|खानेपानी|स्वास्थ्य|विद्यालय|सरसफाइ|अभियान|construction|road|project/i.test(txt)) {
+          actCode = 'work'; actNe = 'विकास / काम'; actEn = 'Development / Works';
+        } else if (/सूचना|बोलपत्र|टेन्डर|दरभाउपत्र|विज्ञापन|परीक्षा|नतिजा|बिदा|आवेदन|notice|tender|vacancy/i.test(txt)) {
+          actCode = 'notice'; actNe = 'सूचना / बोलपत्र / विज्ञापन'; actEn = 'Notice / Tender / Job';
+        } else if (/बजेट|नीति|कार्यक्रम|निर्णय|बैठक|कार्यपालिका|नगर सभा|गाउँ सभा|कर|राजस्व|अनुदान|विनियोजन|budget|decision|policy/i.test(txt)) {
+          actCode = 'budget'; actNe = 'बजेट / निर्णय / नीति'; actEn = 'Budget / Decision';
+        } else if (/प्रहरी|पक्राउ|साइबर|कारबाही|अनुगमन|सेबोन|सुरक्षा|police|cyber|inspection|sebon/i.test(txt)) {
+          actCode = 'security'; actNe = 'सुरक्षा / अनुगमन / नियम'; actEn = 'Security / Regulation';
+        } else if (/वडा|वडाध्यक्ष|सिफारिस|नागरिकता|भत्ता|राहत|दर्ता|ward|service/i.test(txt)) {
+          actCode = 'ward'; actNe = 'वडा गतिविधि / सेवा'; actEn = 'Ward Activity / Service';
+        }
       }
-      return { ...item, loc_ne: locNe, loc_en: locEn, act_code: actCode, act_ne: actNe, act_en: actEn };
+      return { ...item, loc_ne: locNe, loc_en: locEn, party_ne: partyNe, party_en: partyEn, act_code: actCode, act_ne: actNe, act_en: actEn };
     }
     allNotices = allNotices.map(enrichNoticeItem);
 
@@ -1029,11 +1108,59 @@
       ecnGrid.replaceChildren();
       ecnItems.forEach(item => ecnGrid.appendChild(buildNoticeCard(item)));
 
+      renderPoliticalParties();
+
       const statusEl = document.getElementById('noticeSyncStatus');
       statusEl.textContent = isNe()
         ? `अन्तिम सिङ्क: ${INITIAL_NOTICES.updated_at || 'Live'} | जम्मा: ${allNotices.length} अपडेट (${filtered.length} देखाइएको)`
         : `Last synced: ${INITIAL_NOTICES.updated_at || 'Live'} | Total: ${allNotices.length} updates (${filtered.length} matching)`;
       renderTicker();
+    }
+
+    function renderPoliticalParties() {
+      const bar = document.getElementById('partyFilterBar');
+      const grid = document.getElementById('partyUpdatesGrid');
+      if (!bar || !grid) return;
+
+      bar.replaceChildren();
+      const allBtn = document.createElement('button');
+      allBtn.type = 'button';
+      allBtn.className = 'filter-btn' + (activePartyKey === 'all' ? ' active' : '');
+      allBtn.textContent = isNe() ? 'सबै दल (All Parties)' : 'All Political Parties';
+      allBtn.addEventListener('click', () => { activePartyKey = 'all'; renderPoliticalParties(); });
+      bar.appendChild(allBtn);
+
+      PARTY_MATCHERS.forEach(p => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'filter-btn' + (activePartyKey === p.key ? ' active' : '');
+        b.textContent = isNe() ? p.ne : p.en;
+        b.addEventListener('click', () => { activePartyKey = p.key; renderPoliticalParties(); });
+        bar.appendChild(b);
+      });
+
+      const partyItems = allNotices.filter(it => {
+        const isParty = it.cat === 'party' || it.act_code === 'party' || Boolean(it.party_ne);
+        if (!isParty) return false;
+        if (activePartyKey === 'all') return true;
+        const pm = PARTY_MATCHERS.find(p => p.key === activePartyKey);
+        if (!pm) return true;
+        const txt = `${it.title || ''} ${it.party_ne || ''} ${it.detail || ''}`;
+        return pm.rx.test(txt);
+      });
+
+      grid.replaceChildren();
+      partyItems.slice(0, 18).forEach(item => grid.appendChild(buildNoticeCard(item)));
+      if (!partyItems.length) {
+        const empty = document.createElement('div');
+        empty.className = 'card';
+        const p = document.createElement('p');
+        p.textContent = isNe()
+          ? 'यस दलका ताजा समाचार/निर्णय हाल सिङ्क हुँदैछन् — माथिको "अहिले लाइभ अपडेट" थिच्नुहोस् वा आधिकारिक पोर्टल हेर्नुहोस्।'
+          : 'No items matched this party in the current snapshot — click "Refresh Live" above or check the official registry links below.';
+        empty.appendChild(p);
+        grid.appendChild(empty);
+      }
     }
 
     function buildNoticeCard(item) {
@@ -1175,13 +1302,15 @@
         { name_en: 'Nagarpalika Live', name_ne: 'नगरपालिका/गाउँपालिका लाइभ', rss: 'https://news.google.com/rss/search?q=%E0%A4%A8%E0%A4%97%E0%A4%B0%E0%A4%AA%E0%A4%BE%E0%A4%B2%E0%A4%BF%E0%A4%95%E0%A4%BE+OR+%E0%A4%97%E0%A4%BE%E0%A4%89%E0%A4%81%E0%A4%AA%E0%A4%BE%E0%A4%B2%E0%A4%BF%E0%A4%95%E0%A4%BE+Nepal&hl=ne&gl=NP&ceid=NP:ne', force: true, cat: 'local' },
         { name_en: 'Ward & Works Live', name_ne: 'वडा र विकास काम', rss: 'https://news.google.com/rss/search?q=%E0%A4%B5%E0%A4%A1%E0%A4%BE+%E0%A4%B8%E0%A5%8D%E0%A4%A5%E0%A4%BE%E0%A4%A8%E0%A5%80%E0%A4%AF+%E0%A4%A4%E0%A4%B9+OR+%E0%A4%AC%E0%A5%8B%E0%A4%B2%E0%A4%AA%E0%A4%A4%E0%A5%8D%E0%A4%B0+Nepal&hl=ne&gl=NP&ceid=NP:ne', force: true, cat: 'local' },
         { name_en: 'Province & ECN Live', name_ne: 'प्रदेश र निर्वाचन लाइभ', rss: 'https://news.google.com/rss/search?q=%E0%A4%AA%E0%A5%8D%E0%A4%B0%E0%A4%A6%E0%A5%87%E0%A4%B6+%E0%A4%B8%E0%A4%B0%E0%A4%95%E0%A4%BE%E0%A4%B0+OR+%E0%A4%A8%E0%A4%BF%E0%A4%B0%E0%A5%8D%E0%A4%B5%E0%A4%BE%E0%A4%9A%E0%A4%A8+%E0%A4%86%E0%A4%AF%E0%A5%8B%E0%A4%97&hl=ne&gl=NP&ceid=NP:ne', force: true, cat: '' },
+        { name_en: 'Political Parties Live', name_ne: 'राजनीतिक दल लाइभ', rss: 'https://news.google.com/rss/search?q=%E0%A4%A8%E0%A5%87%E0%A4%AA%E0%A4%BE%E0%A4%B2%E0%A5%80+%E0%A4%95%E0%A4%BE%E0%A4%82%E0%A4%97%E0%A5%8D%E0%A4%B0%E0%A5%87%E0%A4%B8+OR+%E0%A4%8F%E0%A4%AE%E0%A4%BE%E0%A4%B2%E0%A5%87+OR+%E0%A4%AE%E0%A4%BE%E0%A4%93%E0%A4%B5%E0%A4%BE%E0%A4%A6%E0%A5%80+OR+%E0%A4%B0%E0%A4%BE%E0%A4%B8%E0%A5%8D%E0%A4%B5%E0%A4%AA%E0%A4%BE+OR+%E0%A4%B0%E0%A4%BE%E0%A4%AA%E0%A5%8D%E0%A4%B0%E0%A4%AA%E0%A4%BE&hl=ne&gl=NP&ceid=NP:ne', force: true, cat: 'party' },
+        { name_en: 'Other Parties Live', name_ne: 'जसपा/जनमत/लोसपा/समाजवादी', rss: 'https://news.google.com/rss/search?q=%E0%A4%9C%E0%A4%B8%E0%A4%AA%E0%A4%BE+OR+%E0%A4%9C%E0%A4%A8%E0%A4%AE%E0%A4%A4+%E0%A4%AA%E0%A4%BE%E0%A4%B0%E0%A5%8D%E0%A4%9F%E0%A5%80+OR+%E0%A4%B2%E0%A5%8B%E0%A4%B8%E0%A4%AA%E0%A4%BE+OR+%E0%A4%8F%E0%A4%95%E0%A5%80%E0%A4%95%E0%A5%83%E0%A4%A4+%E0%A4%B8%E0%A4%AE%E0%A4%BE%E0%A4%9C%E0%A4%B5%E0%A4%BE%E0%A4%A6%E0%A5%80+OR+%E0%A4%A8%E0%A4%BE%E0%A4%97%E0%A4%B0%E0%A4%BF%E0%A4%95+%E0%A4%89%E0%A4%A8%E0%A5%8D%E0%A4%AE%E0%A5%81%E0%A4%95%E0%A5%8D%E0%A4%A4%E0%A4%BF&hl=ne&gl=NP&ceid=NP:ne', force: true, cat: 'party' },
         { name_en: 'Onlinekhabar Civic', name_ne: 'अनलाइनखबर (स्थानीय/सरकारी)', rss: 'https://www.onlinekhabar.com/feed', force: false, cat: '' },
         { name_en: 'Gorkhapatra Civic', name_ne: 'गोरखापत्र (सरकारी/स्थानीय)', rss: 'https://gorkhapatraonline.com/rss', force: false, cat: '' },
         { name_en: 'Setopati Civic', name_ne: 'सेतोपाटी (सरकारी/स्थानीय)', rss: 'https://www.setopati.com/feed', force: false, cat: '' },
         { name_en: 'Ratopati Civic', name_ne: 'रातोपाटी (सरकारी/स्थानीय)', rss: 'https://www.ratopati.com/feed', force: false, cat: '' },
         { name_en: 'Khabarhub Civic', name_ne: 'खबरहब (सरकारी/स्थानीय)', rss: 'https://www.khabarhub.com/feed', force: false, cat: '' }
       ];
-      const civicRe = /नगरपालिका|गाउँपालिका|महानगर|उपमहानगर|वडा|प्रदेश|निर्वाचन|सरकार|मन्त्रिपरिषद्|स्थानीय|आयोग|बोलपत्र|सूचना|बजेट|प्रहरी|municipality|ward|province|election/i;
+      const civicRe = /नगरपालिका|गाउँपालिका|महानगर|उपमहानगर|वडा|प्रदेश|निर्वाचन|सरकार|मन्त्रिपरिषद्|स्थानीय|आयोग|बोलपत्र|सूचना|बजेट|प्रहरी|कांग्रेस|एमाले|माओवादी|रास्वपा|राप्रपा|जसपा|जनमत|लोसपा|समाजवादी|उन्मुक्ति|नेमकिपा|जनमोर्चा|पार्टी|municipality|ward|province|election/i;
       const fresh = [];
 
       // Fetch all feeds concurrently

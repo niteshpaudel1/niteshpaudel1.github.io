@@ -34,7 +34,6 @@ MUN_TERMS = []
 for m in MUNICIPALITIES:
     ne = (m.get("name_ne") or "").strip()
     en = (m.get("name_en") or "").strip()
-    # Clean suffix for broader matching while keeping safe minimum length
     short_ne = re.sub(r"\s*(महानगरपालिका|उपमहानगरपालिका|नगरपालिका|गाउँपालिका)$", "", ne).strip()
     d = DISTRICTS.get(m.get("did"), {})
     p = PROVINCES.get(d.get("pid"), {})
@@ -55,6 +54,23 @@ for m in MUNICIPALITIES:
         ))
 MUN_TERMS.sort(key=lambda x: len(x[1]), reverse=True)
 
+# Major & Parliamentary Political Parties of Nepal (balanced, neutral matchers)
+PARTY_RULES = [
+    ("नेपाली कांग्रेस", "Nepali Congress", re.compile(r"नेपाली कांग्रेस|कांग्रेस|nepali congress", re.I)),
+    ("नेकपा (एमाले)", "CPN (UML)", re.compile(r"एमाले|नेकपा \(एमाले\)|cpn-?uml|\buml\b", re.I)),
+    ("नेकपा (माओवादी केन्द्र)", "CPN (Maoist Centre)", re.compile(r"माओवादी केन्द्र|माओवादी|maoist", re.I)),
+    ("राष्ट्रिय स्वतन्त्र पार्टी (रास्वपा)", "Rastriya Swatantra Party (RSP)", re.compile(r"राष्ट्रिय स्वतन्त्र पार्टी|रास्वपा|\brsp\b|rastriya swatantra", re.I)),
+    ("राष्ट्रिय प्रजातन्त्र पार्टी (राप्रपा)", "Rastriya Prajatantra Party (RPP)", re.compile(r"राष्ट्रिय प्रजातन्त्र पार्टी|राप्रपा|\brpp\b|prajatantra party", re.I)),
+    ("जनता समाजवादी पार्टी (जसपा)", "Janata Samajwadi Party (JSP)", re.compile(r"जनता समाजवादी|जसपा|\bjsp\b|samajwadi party", re.I)),
+    ("नेकपा (एकीकृत समाजवादी)", "CPN (Unified Socialist)", re.compile(r"एकीकृत समाजवादी|unified socialist", re.I)),
+    ("जनमत पार्टी", "Janamat Party", re.compile(r"जनमत पार्टी|janamat party", re.I)),
+    ("लोकतान्त्रिक समाजवादी पार्टी (लोसपा)", "Loktantrik Samajwadi Party (LSP)", re.compile(r"लोकतान्त्रिक समाजवादी|लोसपा|\blsp\b|loktantrik samajwadi", re.I)),
+    ("नागरिक उन्मुक्ति पार्टी", "Nagarik Unmukti Party (NUP)", re.compile(r"नागरिक उन्मुक्ति|\bnup\b|unmukti party", re.I)),
+    ("नेपाल मजदुर किसान पार्टी (नेमकिपा)", "Nepal Workers Peasants Party (NWPP)", re.compile(r"नेपाल मजदुर किसान|नेमकिपा|\bnwpp\b", re.I)),
+    ("राष्ट्रिय जनमोर्चा", "Rastriya Janamorcha", re.compile(r"राष्ट्रिय जनमोर्चा|जनमोर्चा|janamorcha", re.I)),
+    ("आम जनता पार्टी", "Aam Janata Party", re.compile(r"आम जनता पार्टी|aam janata", re.I)),
+]
+
 ACTIVITY_RULES = [
     ("work", "विकास / काम", "Development / Works", re.compile(r"निर्माण|सडक|पुल|आयोजना|योजना|उद्घाटन|शिलान्यास|खानेपानी|सिँचाइ|विद्युत्|स्वास्थ्य|विद्यालय|सरसफाइ|अभियान|मर्मत|कालोपत्रे|फोहोर|construction|road|bridge|project|inaugurat|clean|health|water", re.I)),
     ("notice", "सूचना / बोलपत्र / विज्ञापन", "Notice / Tender / Job", re.compile(r"सूचना|बोलपत्र|टेन्डर|दरभाउपत्र|विज्ञापन|पदपूर्ति|परीक्षा|नतिजा|बिदा|अवसर|छनोट|आवेदन|notice|tender|vacancy|exam|result|bid|procure", re.I)),
@@ -62,6 +78,7 @@ ACTIVITY_RULES = [
     ("ward", "वडा गतिविधि / सेवा", "Ward Activity / Service", re.compile(r"वडा|वडाध्यक्ष|सिफारिस|नागरिकता|भत्ता|राहत|दर्ता|परिचयपत्र|शिविर|वितरण|सहयोग|ward|allowance|relief|camp|service", re.I)),
     ("security", "सुरक्षा / अनुगमन / नियम", "Security / Regulation", re.compile(r"प्रहरी|पक्राउ|साइबर|कारबाही|अनुगमन|बजार|सेबोन|धितोपत्र|सुरक्षा|न्यायिक|उजुरी|police|arrest|cyber|monitor|inspection|sebon|security", re.I)),
     ("ecn", "निर्वाचन आयोग गतिविधि", "Election Commission", re.compile(r"निर्वाचन|मतदाता|उम्मेदवार|आचारसंहिता|आयोग|उपनिर्वाचन|election|voter|candidate|ballot", re.I)),
+    ("party", "राजनीतिक दल गतिविधि", "Political Party Update", re.compile(r"पार्टी|कांग्रेस|एमाले|माओवादी|रास्वपा|राप्रपा|जसपा|जनमत|लोसपा|समाजवादी|उन्मुक्ति|नेमकिपा|जनमोर्चा|अधिवेशन|महाधिवेशन|केन्द्रीय समिति|संसदीय दल", re.I)),
 ]
 
 
@@ -71,9 +88,18 @@ def clean_text(val):
     return re.sub(r"\s+", " ", txt).strip()
 
 
+def match_party(text):
+    for p_ne, p_en, rx in PARTY_RULES:
+        if rx.search(text):
+            return (p_ne, p_en)
+    return ("", "")
+
+
 def classify_activity(text, cat_hint="gov"):
     if cat_hint == "ecn":
         return ("ecn", "निर्वाचन आयोग गतिविधि", "Election Commission")
+    if cat_hint == "party":
+        return ("party", "राजनीतिक दल गतिविधि", "Political Party Update")
     for code, ne_lbl, en_lbl, rx in ACTIVITY_RULES:
         if rx.search(text):
             return (code, ne_lbl, en_lbl)
@@ -89,7 +115,6 @@ def match_location(text, fallback_ne="", fallback_en=""):
     for terms, m_ne, m_en, p_ne, p_en in MUN_TERMS:
         for t in terms:
             if t in text or t in low:
-                # Word boundary check for ASCII terms to avoid substring noise
                 if t.isascii() and not re.search(rf"\b{re.escape(t)}\b", low):
                     continue
                 return (m_ne, m_en, p_ne, p_en)
@@ -139,7 +164,11 @@ def make_item(category, source_en, source_ne, title, url, date_str="", detail=""
     if not title or len(title) < 6:
         return None
     combined = f"{title} {detail} {source_ne} {source_en}"
-    m_ne, m_en, p_ne, p_en = match_location(combined, loc_ne, loc_en)
+    party_ne, party_en = match_party(combined)
+    if category == "party" and party_ne:
+        m_ne, m_en, p_ne, p_en = (party_ne, party_en, "", "")
+    else:
+        m_ne, m_en, p_ne, p_en = match_location(combined, loc_ne or party_ne, loc_en or party_en)
     act_code, act_ne, act_en = classify_activity(combined, category)
     return {
         "cat": category,
@@ -154,6 +183,8 @@ def make_item(category, source_en, source_ne, title, url, date_str="", detail=""
         "loc_en": m_en,
         "prov_ne": p_ne,
         "prov_en": p_en,
+        "party_ne": party_ne,
+        "party_en": party_en,
         "act_code": act_code,
         "act_ne": act_ne,
         "act_en": act_en,
@@ -221,8 +252,8 @@ def fetch_gov_portal(cfg):
     return out
 
 
-CIVIC_KW = re.compile(
-    r"नगरपालिका|गाउँपालिका|महानगर|उपमहानगर|वडा|प्रदेश|निर्वाचन|सरकार|मन्त्रिपरिषद्|संसद्|स्थानीय|आयोग|प्रहरी|बोलपत्र|सूचना|बजेट|शिलान्यास|उद्घाटन|municipality|ward|province|election|government",
+CIVIC_OR_PARTY_KW = re.compile(
+    r"नगरपालिका|गाउँपालिका|महानगर|उपमहानगर|वडा|प्रदेश|निर्वाचन|सरकार|मन्त्रिपरिषद्|संसद्|स्थानीय|आयोग|प्रहरी|बोलपत्र|सूचना|बजेट|शिलान्यास|उद्घाटन|कांग्रेस|एमाले|माओवादी|रास्वपा|राप्रपा|जसपा|जनमत|लोसपा|समाजवादी|उन्मुक्ति|नेमकिपा|जनमोर्चा|पार्टी|municipality|ward|province|election|government",
     re.I,
 )
 
@@ -239,17 +270,18 @@ def fetch_rss(cfg):
                 link = (item.findtext("link") or "").strip()
                 pub = (item.findtext("pubDate") or "").strip()
                 desc = clean_text(item.findtext("description") or "")
-                if not force_keep and not (CIVIC_KW.search(title) or CIVIC_KW.search(desc)):
+                if not force_keep and not (CIVIC_OR_PARTY_KW.search(title) or CIVIC_OR_PARTY_KW.search(desc)):
                     continue
                 cat = forced_cat
                 if not cat:
-                    cat = "ecn" if re.search(r"निर्वाचन|election", title, re.I) else (
+                    p_ne, _ = match_party(title)
+                    cat = "ecn" if re.search(r"निर्वाचन आयोग|मतदाता|election commission", title, re.I) else (
                         "local" if re.search(r"नगरपालिका|गाउँपालिका|महानगर|उपमहानगर|वडा|स्थानीय|ward|municipality", title, re.I) else (
+                        "party" if p_ne else (
                         "province" if re.search(r"प्रदेश|मुख्यमन्त्री|province", title, re.I) else "gov"
-                    ))
-                # Strip trailing media name in Google News titles cleanly while preserving source
+                    )))
                 g_src = ""
-                if "Google News" in src_en and " - " in title:
+                if ("Feed" in src_en or "लाइभ" in src_ne or "दल" in src_ne) and " - " in title:
                     parts = title.rsplit(" - ", 1)
                     if len(parts) == 2 and len(parts[1]) <= 40:
                         title = parts[0].strip()
@@ -275,15 +307,21 @@ def main():
         ("local", "Pokhara Metro", "पोखरा महानगरपालिका", "https://pokharamun.gov.np/", r"(?:notice|news|ward|suchana|press|uploads)", "पोखरा महानगरपालिका", "Pokhara Metro"),
         ("local", "Biratnagar Metro", "विराटनगर महानगरपालिका", "https://biratnagarmun.gov.np/", r"(?:notice|news|ward|suchana|press)", "विराटनगर महानगरपालिका", "Biratnagar Metro"),
         ("local", "Birgunj Metro", "वीरगञ्ज महानगरपालिका", "https://birgunjmun.gov.np/", r"(?:notice|news|ward|suchana|press)", "वीरगञ्ज महानगरपालिका", "Birgunj Metro"),
+        ("party", "Nepali Congress Portal", "नेपाली कांग्रेस पोर्टल", "https://nepalicongress.org/", r"(?:news|notice|press|post|article)", "नेपाली कांग्रेस", "Nepali Congress"),
+        ("party", "RSP Portal", "राष्ट्रिय स्वतन्त्र पार्टी (रास्वपा)", "https://rspnepal.org/", r"(?:news|notice|press|post|article|updates)", "राष्ट्रिय स्वतन्त्र पार्टी (रास्वपा)", "Rastriya Swatantra Party (RSP)"),
     ]
 
     rss_sources = [
-        # Targeted Google News Nepal Civic Queries (all 753 municipalities, wards, provinces, ECN)
+        # 753 Municipalities, Wards, 7 Provinces, ECN
         ("Nagarpalika Live Feed", "नगरपालिका/गाउँपालिका लाइभ", "https://news.google.com/rss/search?q=%E0%A4%A8%E0%A4%97%E0%A4%B0%E0%A4%AA%E0%A4%BE%E0%A4%B2%E0%A4%BF%E0%A4%95%E0%A4%BE+OR+%E0%A4%97%E0%A4%BE%E0%A4%89%E0%A4%81%E0%A4%AA%E0%A4%BE%E0%A4%B2%E0%A4%BF%E0%A4%95%E0%A4%BE+OR+%E0%A4%AE%E0%A4%B9%E0%A4%BE%E0%A4%A8%E0%A4%97%E0%A4%B0+Nepal&hl=ne&gl=NP&ceid=NP:ne", True, "local"),
         ("Ward & Local Works Feed", "वडा र विकास काम लाइभ", "https://news.google.com/rss/search?q=%E0%A4%B5%E0%A4%A1%E0%A4%BE+%E0%A4%A8%E0%A4%97%E0%A4%B0%E0%A4%AA%E0%A4%BE%E0%A4%B2%E0%A4%BF%E0%A4%95%E0%A4%BE+OR+%E0%A4%B8%E0%A5%82%E0%A4%9A%E0%A4%A8%E0%A4%BE+%E0%A4%B8%E0%A5%8D%E0%A4%A5%E0%A4%BE%E0%A4%A8%E0%A5%80%E0%A4%AF+%E0%A4%A4%E0%A4%B9+OR+%E0%A4%AC%E0%A5%8B%E0%A4%B2%E0%A4%AA%E0%A4%A4%E0%A5%8D%E0%A4%B0&hl=ne&gl=NP&ceid=NP:ne", True, "local"),
         ("Province Gov Feed", "७ प्रदेश सरकार गतिविधि", "https://news.google.com/rss/search?q=%E0%A4%AA%E0%A5%8D%E0%A4%B0%E0%A4%A6%E0%A5%87%E0%A4%B6+%E0%A4%B8%E0%A4%B0%E0%A4%95%E0%A4%BE%E0%A4%B0+OR+%E0%A4%AE%E0%A5%81%E0%A4%96%E0%A5%8D%E0%A4%AF%E0%A4%AE%E0%A4%A8%E0%A5%8D%E0%A4%A4%E0%A5%8D%E0%A4%B0%E0%A5%80+Nepal&hl=ne&gl=NP&ceid=NP:ne", True, "province"),
         ("Election Commission News", "निर्वाचन आयोग समाचार", "https://news.google.com/rss/search?q=%E0%A4%A8%E0%A4%BF%E0%A4%B0%E0%A5%8D%E0%A4%B5%E0%A4%BE%E0%A4%9A%E0%A4%A8+%E0%A4%86%E0%A4%AF%E0%A5%8B%E0%A4%97+OR+%E0%A4%AE%E0%A4%A4%E0%A4%A6%E0%A4%BE%E0%A4%A4%E0%A4%BE+%E0%A4%A8%E0%A4%BE%E0%A4%AE%E0%A4%BE%E0%A4%B5%E0%A4%B2%E0%A5%80+Nepal&hl=ne&gl=NP&ceid=NP:ne", True, "ecn"),
-        # Direct Major Nepali News Portals (filtered by civic keywords)
+        # All Political Parties Live Updates (equal coverage queries across parties)
+        ("Parties Feed (NC / UML / Maoist)", "राजनीतिक दल अपडेट (कांग्रेस/एमाले/माओवादी)", "https://news.google.com/rss/search?q=%E0%A4%A8%E0%A5%87%E0%A4%AA%E0%A4%BE%E0%A4%B2%E0%A5%80+%E0%A4%95%E0%A4%BE%E0%A4%82%E0%A4%97%E0%A5%8D%E0%A4%B0%E0%A5%87%E0%A4%B8+OR+%E0%A4%8F%E0%A4%AE%E0%A4%BE%E0%A4%B2%E0%A5%87+OR+%E0%A4%AE%E0%A4%BE%E0%A4%93%E0%A4%B5%E0%A4%BE%E0%A4%A6%E0%A5%80+Nepal&hl=ne&gl=NP&ceid=NP:ne", True, "party"),
+        ("Parties Feed (RSP / RPP / JSP / US)", "राजनीतिक दल अपडेट (रास्वपा/राप्रपा/जसपा/समाजवादी)", "https://news.google.com/rss/search?q=%E0%A4%B0%E0%A4%BE%E0%A4%B8%E0%A5%8D%E0%A4%B5%E0%A4%AA%E0%A4%BE+OR+%E0%A4%B0%E0%A4%BE%E0%A4%AA%E0%A5%8D%E0%A4%B0%E0%A4%AA%E0%A4%BE+OR+%E0%A4%9C%E0%A4%B8%E0%A4%AA%E0%A4%BE+OR+%E0%A4%8F%E0%A4%95%E0%A5%80%E0%A4%95%E0%A5%83%E0%A4%A4+%E0%A4%B8%E0%A4%AE%E0%A4%BE%E0%A4%9C%E0%A4%B5%E0%A4%BE%E0%A4%A6%E0%A5%80&hl=ne&gl=NP&ceid=NP:ne", True, "party"),
+        ("Parties Feed (Janamat / LSP / NUP / Other)", "राजनीतिक दल अपडेट (जनमत/लोसपा/नागरिक उन्मुक्ति/अन्य)", "https://news.google.com/rss/search?q=%E0%A4%9C%E0%A4%A8%E0%A4%AE%E0%A4%A4+%E0%A4%AA%E0%A4%BE%E0%A4%B0%E0%A5%8D%E0%A4%9F%E0%A5%80+OR+%E0%A4%B2%E0%A5%8B%E0%A4%B8%E0%A4%AA%E0%A4%BE+OR+%E0%A4%A8%E0%A4%BE%E0%A4%97%E0%A4%B0%E0%A4%BF%E0%A4%95+%E0%A4%89%E0%A4%A8%E0%A5%8D%E0%A4%AE%E0%A5%81%E0%A4%95%E0%A5%8D%E0%A4%A4%E0%A4%BF+OR+%E0%A4%A8%E0%A5%87%E0%A4%AE%E0%A4%95%E0%A4%BF%E0%A4%AA%E0%A4%BE+OR+%E0%A4%9C%E0%A4%A8%E0%A4%AE%E0%A5%8B%E0%A4%B0%E0%A5%8D%E0%A4%9A%E0%A4%BE&hl=ne&gl=NP&ceid=NP:ne", True, "party"),
+        # Direct Major Nepali News Portals
         ("Onlinekhabar", "अनलाइनखबर", "https://www.onlinekhabar.com/feed", False, ""),
         ("Gorkhapatra", "गोरखापत्र", "https://gorkhapatraonline.com/rss", False, ""),
         ("Setopati", "सेतोपाटी", "https://www.setopati.com/feed", False, ""),
@@ -296,7 +334,7 @@ def main():
     ]
 
     all_items = []
-    with ThreadPoolExecutor(max_workers=12) as pool:
+    with ThreadPoolExecutor(max_workers=14) as pool:
         futures = [pool.submit(fetch_ecn)]
         for g in gov_portals:
             futures.append(pool.submit(fetch_gov_portal, g))
@@ -308,21 +346,26 @@ def main():
             except Exception:
                 pass
 
-    # Deduplicate by normalized title and sort newest first
     all_items.sort(key=lambda x: x.get("ts", 0), reverse=True)
     deduped = []
     seen_titles = set()
     seen_urls = set()
+    cat_counts = {}
+    cat_caps = {"local": 110, "ecn": 45, "province": 35, "gov": 45, "party": 75}
     for it in all_items:
         nt = re.sub(r"\W+", "", it["title"].lower())[:80]
         if not nt or nt in seen_titles or (it["url"] and it["url"] in seen_urls):
             continue
+        c = it.get("cat", "gov")
+        if cat_counts.get(c, 0) >= cat_caps.get(c, 40):
+            continue
         seen_titles.add(nt)
         if it["url"]:
             seen_urls.add(it["url"])
+        cat_counts[c] = cat_counts.get(c, 0) + 1
         it.pop("ts", None)
         deduped.append(it)
-        if len(deduped) >= 220:
+        if len(deduped) >= 280:
             break
 
     if not deduped:
@@ -337,7 +380,7 @@ def main():
     out_json = json.dumps(out, ensure_ascii=False, indent=2)
     (BASE_DIR / "nepal-gov-notices.json").write_text(out_json, encoding="utf-8")
     (BASE_DIR / "nepal-gov-notices.js").write_text("window.NEPAL_GOV_NOTICES = " + out_json + ";\n", encoding="utf-8")
-    print(f"Saved nepal-gov-notices.json & .js -> {len(deduped)} items")
+    print(f"Saved nepal-gov-notices.json & .js -> {len(deduped)} items | counts={cat_counts}")
 
 
 if __name__ == "__main__":
