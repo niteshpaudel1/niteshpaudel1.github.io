@@ -389,6 +389,10 @@
     }
 
     /* Main Sections */
+    section[id] {
+      scroll-margin-top: 84px;
+    }
+
     main {
       max-width: var(--max-w);
       margin: 0 auto;
@@ -1394,7 +1398,7 @@
     }
 
     .photo-card.wide-banner .photo-thumb {
-      aspect-ratio: 16 / 9;
+      aspect-ratio: 1500 / 671;
     }
 
     .photo-card.wide-banner .photo-thumb img {
@@ -1869,24 +1873,7 @@
       display: flex;
     }
 
-    @media (max-width: 960px) {
-      .hero-grid,
-      .grid-2,
-      .grid-3,
-      .info-grid,
-      .tribute-layout,
-      .updates-grid,
-      .nepal-news-grid,
-      .portal-cat-grid {
-        grid-template-columns: 1fr;
-      }
-      .ticker-clock {
-        display: none;
-      }
-      .tribute-photo-wrap {
-        max-width: 240px;
-        margin: 0 auto;
-      }
+    @media (max-width: 1120px) {
       .menu-btn {
         display: inline-block;
       }
@@ -1904,6 +1891,37 @@
       }
       nav.open {
         display: flex;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .mobile-news-toast {
+        left: 0.75rem;
+        right: 0.75rem;
+        bottom: auto;
+        top: 4.6rem;
+        width: auto;
+        max-width: none;
+      }
+    }
+
+    @media (max-width: 960px) {
+      .hero-grid,
+      .grid-2,
+      .grid-3,
+      .info-grid,
+      .tribute-layout,
+      .updates-grid,
+      .nepal-news-grid,
+      .portal-cat-grid {
+        grid-template-columns: 1fr;
+      }
+      .ticker-clock {
+        display: none;
+      }
+      .tribute-photo-wrap {
+        max-width: 240px;
+        margin: 0 auto;
       }
     }
   </style>
@@ -3786,19 +3804,38 @@
     const lightboxImg = document.getElementById('lightboxImg');
     const lightboxTitle = document.getElementById('lightboxTitle');
     const lightboxClose = document.getElementById('lightboxClose');
-    photoCards.forEach(card => {
+    let currentLightboxIdx = -1;
+
+    function showLightboxCard(card) {
+      const img = card.querySelector('img');
+      const isNe = document.body.classList.contains('lang-ne');
+      lightboxImg.src = img.src;
+      lightboxImg.alt = img.alt;
+      lightboxTitle.textContent = isNe ? card.dataset.titleNe : card.dataset.titleEn;
+      lightbox.classList.add('open');
+    }
+
+    photoCards.forEach((card, idx) => {
       card.addEventListener('click', () => {
-        const img = card.querySelector('img');
-        const isNe = document.body.classList.contains('lang-ne');
-        lightboxImg.src = img.src;
-        lightboxImg.alt = img.alt;
-        lightboxTitle.textContent = isNe ? card.dataset.titleNe : card.dataset.titleEn;
-        lightbox.classList.add('open');
+        currentLightboxIdx = idx;
+        showLightboxCard(card);
       });
     });
     lightboxClose.addEventListener('click', () => lightbox.classList.remove('open'));
     lightbox.addEventListener('click', (e) => {
       if (e.target === lightbox) lightbox.classList.remove('open');
+    });
+    document.addEventListener('keydown', (e) => {
+      if (!lightbox.classList.contains('open')) return;
+      if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+      const visible = Array.from(photoCards).filter(c => c.style.display !== 'none');
+      if (!visible.length) return;
+      const curCard = photoCards[currentLightboxIdx];
+      let pos = visible.indexOf(curCard);
+      pos = e.key === 'ArrowRight' ? (pos + 1) % visible.length : (pos - 1 + visible.length) % visible.length;
+      const nextCard = visible[pos];
+      currentLightboxIdx = Array.from(photoCards).indexOf(nextCard);
+      showLightboxCard(nextCard);
     });
 
     // Contact form: WhatsApp (default) & Email delivery
