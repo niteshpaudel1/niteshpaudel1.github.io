@@ -1281,6 +1281,7 @@
           <div style="display:flex;gap:8px;flex-wrap:wrap;">
             <button type="button" class="btn-primary" onclick="copyPhoneSyncLink()">📱 Copy Phone Setup Link</button>
             <button type="button" class="btn-secondary" onclick="syncNow(false)">🔄 Sync Now</button>
+            <button type="button" class="btn-secondary" onclick="findAndSwitchToLargestGist()">🔍 Find Saved Contacts</button>
             <button type="button" class="btn-danger" onclick="disconnectCloudSync()">Disconnect</button>
           </div>
           <p style="font-size:11.5px;color:var(--muted);margin-top:8px;">
@@ -2671,6 +2672,54 @@
       openModal("cloudSyncModal");
     }
 
+    async function findLargestSyncGist(token) {
+      const res = await fetch(`https://api.github.com/gists?per_page=50&cb=${Date.now()}`, {
+        headers: {
+          "Authorization": `Bearer ${token}`,
+          "Accept": "application/vnd.github+json"
+        }
+      });
+      if (!res.ok) return null;
+      const list = await res.json();
+      let best = null;
+      let bestSize = -1;
+      for (const g of list) {
+        const f = g.files && g.files[GIST_FILENAME];
+        if (f) {
+          const sz = f.size || 0;
+          if (sz > bestSize) {
+            bestSize = sz;
+            best = g.id;
+          }
+        }
+      }
+      return best;
+    }
+
+    async function findAndSwitchToLargestGist() {
+      const token = (document.getElementById("syncTokenInput").value || cloudConfig.token || "").trim();
+      if (!token) { alert("Enter your GitHub Token first."); return; }
+      isSyncing = true;
+      updateSyncUI();
+      try {
+        const bestId = await findLargestSyncGist(token);
+        if (!bestId) {
+          alert("No existing contacts cloud backup found on this GitHub account.");
+          return;
+        }
+        document.getElementById("syncGistIdInput").value = bestId;
+        cloudConfig = { token, gistId: bestId, lastSyncAt: 0 };
+        localStorage.setItem(CLOUD_KEY, JSON.stringify(cloudConfig));
+        isSyncing = false;
+        await syncNow(false);
+      } catch (err) {
+        alert("Search error: " + err.message);
+      } finally {
+        isSyncing = false;
+        updateSyncUI();
+      }
+    }
+
     async function connectCloudSync() {
       const token = document.getElementById("syncTokenInput").value.trim();
       let gistId = document.getElementById("syncGistIdInput").value.trim();
@@ -2683,6 +2732,10 @@
       updateSyncUI();
 
       try {
+        if (!gistId) {
+          gistId = await findLargestSyncGist(token);
+        }
+
         if (!gistId) {
           const payload = {
             description: "Personal Smart Contacts & Dialer Live Sync",
@@ -2711,6 +2764,7 @@
           showToast("Private Cloud Sync created & uploaded!");
         } else {
           cloudConfig = { token, gistId, lastSyncAt: 0 };
+          document.getElementById("syncGistIdInput").value = gistId;
           localStorage.setItem(CLOUD_KEY, JSON.stringify(cloudConfig));
           isSyncing = false;
           await syncNow(false);
@@ -2826,12 +2880,11 @@
       updateSyncUI();
 
       try {
-        const res = await fetch(`https://api.github.com/gists/${cloudConfig.gistId}`, {
+        const res = await fetch(`https://api.github.com/gists/${cloudConfig.gistId}?cb=${Date.now()}`, {
           headers: {
             "Authorization": `Bearer ${cloudConfig.token}`,
             "Accept": "application/vnd.github+json"
-          },
-          cache: "no-store"
+          }
         });
         if (!res.ok) throw new Error(`Sync fetch failed (${res.status})`);
         const gist = await res.json();
@@ -2839,7 +2892,7 @@
         let remote = null;
         if (fileObj) {
           if (fileObj.truncated && fileObj.raw_url) {
-            const rawRes = await fetch(fileObj.raw_url, { cache: "no-store" });
+            const rawRes = await fetch(fileObj.raw_url);
             if (!rawRes.ok) throw new Error(`Full sync download failed (${rawRes.status})`);
             remote = await rawRes.json();
           } else if (fileObj.content) {
