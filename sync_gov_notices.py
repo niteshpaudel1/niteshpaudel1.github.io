@@ -128,13 +128,16 @@ for src_en, src_ne, rss_url in rss_sources:
     except Exception:
         pass
 
-out = {
-    "updated_at": datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC"),
-    "count": len(notices),
-    "items": notices,
-}
-out_path = Path(r"C:\Users\HP\nitesh-paudel-site\nepal-gov-notices.json")
-out_json = json.dumps(out, ensure_ascii=False, indent=2)
-out_path.write_text(out_json, encoding="utf-8")
-Path(r"C:\Users\HP\nitesh-paudel-site\nepal-gov-notices.js").write_text("window.NEPAL_GOV_NOTICES = " + out_json + ";\n", encoding="utf-8")
-print(f"Saved nepal-gov-notices.json & .js -> {len(notices)} items")
+if not notices:
+    print("WARN: 0 notices fetched (offline or unreachable); keeping existing nepal-gov-notices.json/.js")
+else:
+    out = {
+        "updated_at": datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC"),
+        "count": len(notices),
+        "items": notices,
+    }
+    out_path = Path(r"C:\Users\HP\nitesh-paudel-site\nepal-gov-notices.json")
+    out_json = json.dumps(out, ensure_ascii=False, indent=2)
+    out_path.write_text(out_json, encoding="utf-8")
+    Path(r"C:\Users\HP\nitesh-paudel-site\nepal-gov-notices.js").write_text("window.NEPAL_GOV_NOTICES = " + out_json + ";\n", encoding="utf-8")
+    print(f"Saved nepal-gov-notices.json & .js -> {len(notices)} items")
