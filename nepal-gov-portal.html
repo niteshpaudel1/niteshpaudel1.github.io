@@ -183,10 +183,20 @@
       gap: 0.85rem;
     }
     .stat-box {
+      display: block;
+      text-decoration: none;
+      color: inherit;
+      cursor: pointer;
       background: rgba(255, 255, 255, 0.1);
       border: 1px solid rgba(255, 255, 255, 0.2);
       border-radius: 12px;
       padding: 0.9rem 1rem;
+      transition: transform 0.16s ease, background 0.16s ease, border-color 0.16s ease;
+    }
+    .stat-box:hover {
+      transform: translateY(-3px);
+      background: rgba(255, 255, 255, 0.18);
+      border-color: #fbbf24;
     }
     .stat-box strong {
       display: block;
@@ -908,18 +918,18 @@
       <h1 data-lang-block="ne">नेपाल सरकार, ७ प्रदेश, ७५३ नगरपालिका, ६,७४३ वडा र निर्वाचन आयोग पोर्टल</h1>
       <h1 data-lang-block="en">Nepal Government, 7 Provinces, 753 Local Levels, 6,743 Wards &amp; Election Commission Portal</h1>
       <p data-lang-block="ne">
-        देशभरका ७ प्रदेश, ७७ जिल्ला, ७५३ महानगर/उपमहानगर/नगरपालिका/गाउँपालिका र तिनका ६,७४३ वडाका आधिकारिक वेबसाइट, निर्वाचन आयोग नेपाल (election.gov.np) का सूचना तथा प्रेस विज्ञप्ति, र ताजा सरकारी अपडेटहरू एकै पोर्टलमा हेर्नुहोस्।
+        देशभरका <a href="#provinces" style="color:#fde68a; text-decoration:underline; font-weight:700;">७ प्रदेश</a>, <a href="#local-levels" style="color:#fde68a; text-decoration:underline; font-weight:700;">७७ जिल्ला, ७५३ महानगर/उपमहानगर/नगरपालिका/गाउँपालिका</a> र तिनका <a href="#ward-hub" style="color:#fde68a; text-decoration:underline; font-weight:700;">६,७४३ वडा</a>का आधिकारिक वेबसाइट, <a href="#election-commission" style="color:#fde68a; text-decoration:underline; font-weight:700;">निर्वाचन आयोग नेपाल (election.gov.np)</a> का सूचना तथा प्रेस विज्ञप्ति, र <a href="#live-notices" style="color:#fde68a; text-decoration:underline; font-weight:700;">ताजा सरकारी अपडेटहरू</a> एकै पोर्टलमा हेर्नुहोस्।
       </p>
       <p data-lang-block="en">
-        Explore official websites for all 7 Provinces, 77 Districts, 753 Local Levels, and 6,743 Wards across Nepal alongside live Election Commission Nepal notices and government updates in one unified hub.
+        Explore official websites for all <a href="#provinces" style="color:#fde68a; text-decoration:underline; font-weight:700;">7 Provinces</a>, <a href="#local-levels" style="color:#fde68a; text-decoration:underline; font-weight:700;">77 Districts, 753 Local Levels</a>, and <a href="#ward-hub" style="color:#fde68a; text-decoration:underline; font-weight:700;">6,743 Wards</a> across Nepal alongside live <a href="#election-commission" style="color:#fde68a; text-decoration:underline; font-weight:700;">Election Commission Nepal</a> notices and <a href="#live-notices" style="color:#fde68a; text-decoration:underline; font-weight:700;">government updates</a> in one unified hub.
       </p>
 
       <div class="stats-row">
-        <div class="stat-box"><strong id="statProvinces">7</strong><span data-lang-block="ne">प्रदेश सरकार</span><span data-lang-block="en">Provinces</span></div>
-        <div class="stat-box"><strong id="statDistricts">77</strong><span data-lang-block="ne">जिल्लाहरू</span><span data-lang-block="en">Districts</span></div>
-        <div class="stat-box"><strong id="statLocal">753</strong><span data-lang-block="ne">नगर / गाउँपालिका</span><span data-lang-block="en">Local Levels</span></div>
-        <div class="stat-box"><strong id="statWards">6,743</strong><span data-lang-block="ne">जम्मा वडाहरू</span><span data-lang-block="en">Total Wards</span></div>
-        <div class="stat-box"><strong id="statNotices">0</strong><span data-lang-block="ne">ताजा सूचना/अपडेट</span><span data-lang-block="en">Live Notices</span></div>
+        <a href="#provinces" class="stat-box" id="statLinkProvinces"><strong id="statProvinces">7</strong><span data-lang-block="ne">प्रदेश सरकार &rarr;</span><span data-lang-block="en">Provinces &rarr;</span></a>
+        <a href="#local-levels" class="stat-box" id="statLinkDistricts"><strong id="statDistricts">77</strong><span data-lang-block="ne">जिल्लाहरू &rarr;</span><span data-lang-block="en">Districts &rarr;</span></a>
+        <a href="#local-levels" class="stat-box" id="statLinkLocal"><strong id="statLocal">753</strong><span data-lang-block="ne">नगर / गाउँपालिका &rarr;</span><span data-lang-block="en">Local Levels &rarr;</span></a>
+        <a href="#ward-hub" class="stat-box" id="statLinkWards"><strong id="statWards">6,743</strong><span data-lang-block="ne">जम्मा वडाहरू &rarr;</span><span data-lang-block="en">Total Wards &rarr;</span></a>
+        <a href="#live-notices" class="stat-box" id="statLinkNotices"><strong id="statNotices">0</strong><span data-lang-block="ne">ताजा सूचना/अपडेट &rarr;</span><span data-lang-block="en">Live Notices &rarr;</span></a>
       </div>
     </div>
   </section>
@@ -3766,6 +3776,21 @@
     });
     document.getElementById('btnKtmWard32').addEventListener('click', () => {
       if (ktmMatch) selectWardMunicipality(ktmMatch.id, 32);
+    });
+    document.getElementById('statLinkDistricts').addEventListener('click', () => {
+      document.getElementById('filterProvince').value = 'all';
+      populateDistrictFilter();
+      setTimeout(() => document.getElementById('filterDistrict').focus(), 350);
+    });
+    document.getElementById('statLinkLocal').addEventListener('click', () => {
+      document.getElementById('filterProvince').value = 'all';
+      populateDistrictFilter();
+      document.getElementById('filterDistrict').value = 'all';
+      document.getElementById('filterCategory').value = 'all';
+      renderLocalLevels();
+    });
+    document.getElementById('statLinkNotices').addEventListener('click', () => {
+      window.filterNotices('all');
     });
     document.getElementById('securityContactSearch').addEventListener('input', renderSecurityContactsSection);
     document.getElementById('contactSortSelect').addEventListener('change', renderSecurityContactsSection);
