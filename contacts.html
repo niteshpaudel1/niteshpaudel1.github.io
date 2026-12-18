@@ -340,6 +340,74 @@
     }
     .bulk-bar.show { display: flex; }
 
+    /* Sections Bar */
+    .sections-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .sec-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      text-align: left;
+      transition: 0.14s;
+    }
+    .sec-card:hover { border-color: var(--primary-2); }
+    .sec-card.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+      box-shadow: 0 4px 12px rgba(15, 41, 74, 0.25);
+    }
+    .sec-card-title { font-size: 13px; font-weight: 700; line-height: 1.25; }
+    .sec-card-cnt {
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: var(--surface-2);
+      color: var(--text);
+    }
+    .sec-card.active .sec-card-cnt {
+      background: rgba(255,255,255,0.22);
+      color: #fff;
+    }
+
+    .section-banner {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: var(--surface);
+      border: 1px solid var(--primary-2);
+      border-left: 5px solid var(--primary);
+      border-radius: 12px;
+      padding: 10px 14px;
+      margin-bottom: 12px;
+    }
+    .section-banner.show { display: flex; }
+
+    .sec-badge {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      margin-top: 4px;
+      background: rgba(29, 78, 216, 0.12);
+      color: var(--primary-2);
+    }
+    .sec-badge.cdo { background: #fef3c7; color: #b45309; }
+    .sec-badge.sp { background: #fee2e2; color: #b91c1c; }
+    .sec-badge.ward { background: #dcfce7; color: #15803d; }
+
     /* Favorites Horizontal Strip */
     .fav-strip {
       display: flex;
@@ -949,6 +1017,16 @@
 
     <!-- TAB 1: CONTACTS -->
     <section id="tab-contacts">
+      <!-- Dedicated Contact Sections (CDO, SP, Ward Karyalaya, etc.) -->
+      <div class="sections-grid" id="sectionsGrid"></div>
+      <div class="section-banner" id="activeSectionBanner">
+        <div>
+          <strong id="activeSectionTitle">All Contacts</strong>
+          <span id="activeSectionCount" style="font-size:12.5px;color:var(--muted);margin-left:6px;"></span>
+        </div>
+        <button class="btn-secondary" onclick="setTagFilter('ALL')">Show All Sections</button>
+      </div>
+
       <!-- Favorites Speed Dial Strip -->
       <div id="favStripWrap" class="hidden">
         <div style="font-size:12.5px;font-weight:700;color:var(--muted);margin-bottom:6px;">⭐ SPEED DIAL FAVORITES</div>
@@ -1700,10 +1778,38 @@
     function renderAll(triggerCloud = true) {
       saveData(triggerCloud);
       renderStats();
+      renderSectionsGrid();
       renderTagFilters();
       renderFavStrip();
       renderContacts();
       renderLogs();
+    }
+
+    const SECTION_DEFS = [
+      { key: "ALL", icon: "👥", title: "All Contacts", match: () => true },
+      { key: "SEC:CDO", icon: "🏛️", title: "CDO / DAO", match: (c) => c.section === "CDO / DAO" || (c.tags || []).includes("DAO-CDO") },
+      { key: "SEC:SP", icon: "🚓", title: "SP / Police", match: (c) => c.section === "SP / Police" || (c.tags || []).includes("Police-Security") },
+      { key: "SEC:WARD", icon: "🏢", title: "Ward Karyalaya", match: (c) => c.section === "Ward Karyalaya" || (c.tags || []).includes("Ward-LocalGov") },
+      { key: "SEC:GOV", icon: "⚖️", title: "Nepal Gov / Ministry", match: (c) => c.section === "Nepal Gov / Ministry" },
+      { key: "SEC:PARTY", icon: "🚩", title: "Political / Party", match: (c) => (c.tags || []).includes("Political-Party") },
+      { key: "SEC:MED", icon: "🩺", title: "Medical / Doctor", match: (c) => (c.tags || []).includes("Medical") },
+      { key: "SEC:MEDIA", icon: "📰", title: "Media / Press", match: (c) => (c.tags || []).includes("Media-Press") },
+      { key: "SEC:FAM", icon: "👨‍👩‍👧", title: "Family / Personal", match: (c) => (c.tags || []).includes("Family-Personal") },
+      { key: "PHOTO", icon: "📷", title: "With Photos", match: (c) => !!c.photo }
+    ];
+
+    function renderSectionsGrid() {
+      const grid = document.getElementById("sectionsGrid");
+      if (!grid) return;
+      grid.innerHTML = SECTION_DEFS.map((s) => {
+        const cnt = contacts.filter(s.match).length;
+        return `
+          <button class="sec-card ${activeTagFilter === s.key ? "active" : ""}" onclick="setTagFilter('${escJs(s.key)}')">
+            <span class="sec-card-title">${s.icon} ${esc(s.title)}</span>
+            <span class="sec-card-cnt">${cnt}</span>
+          </button>
+        `;
+      }).join("");
     }
 
     function renderStats() {
@@ -1753,6 +1859,7 @@
     function setTagFilter(key) {
       activeTagFilter = key;
       visibleLimit = 80;
+      renderSectionsGrid();
       renderTagFilters();
       renderContacts();
     }
@@ -1793,17 +1900,22 @@
       const q = document.getElementById("searchInput").value.trim().toLowerCase();
       const sortBy = document.getElementById("sortSelect").value;
 
+      const secDef = SECTION_DEFS.find((s) => s.key === activeTagFilter);
       let list = contacts.filter((c) => {
-        if (activeTagFilter === "PHOTO" && !c.photo) return false;
-        if (activeTagFilter === "FAV" && !c.favorite) return false;
-        if (activeTagFilter === "FOLLOWUP" && !c.followup) return false;
-        if (activeTagFilter.startsWith("TAG:")) {
-          const t = activeTagFilter.slice(4);
-          if (!(c.tags || []).includes(t)) return false;
+        if (secDef && activeTagFilter !== "ALL") {
+          if (!secDef.match(c)) return false;
+        } else {
+          if (activeTagFilter === "PHOTO" && !c.photo) return false;
+          if (activeTagFilter === "FAV" && !c.favorite) return false;
+          if (activeTagFilter === "FOLLOWUP" && !c.followup) return false;
+          if (activeTagFilter.startsWith("TAG:")) {
+            const t = activeTagFilter.slice(4);
+            if (!(c.tags || []).includes(t)) return false;
+          }
         }
         if (!q) return true;
         const haystack = [
-          c.name, c.role, c.company, c.email, c.address, c.notes,
+          c.name, c.role, c.section, c.company, c.email, c.address, c.notes,
           (c.tags || []).join(" "),
           (c.phones || []).map((p) => p.number).join(" ")
         ].join(" ").toLowerCase();
@@ -1829,6 +1941,17 @@
     function renderContacts() {
       const grid = document.getElementById("contactsGrid");
       const list = getFilteredContacts();
+
+      const banner = document.getElementById("activeSectionBanner");
+      const secDef = SECTION_DEFS.find((s) => s.key === activeTagFilter);
+      if (banner) {
+        const showBanner = activeTagFilter !== "ALL";
+        banner.classList.toggle("show", showBanner);
+        if (showBanner) {
+          document.getElementById("activeSectionTitle").textContent = secDef ? `${secDef.icon} ${secDef.title} Section` : activeTagFilter.replace("TAG:", "🏷️ ");
+          document.getElementById("activeSectionCount").textContent = `(${list.length} contacts)`;
+        }
+      }
 
       const bulkBar = document.getElementById("bulkBar");
       bulkBar.classList.toggle("show", selectMode || selectedIds.size > 0);
@@ -1864,6 +1987,8 @@
         const initials = esc(getInitials(c.name));
         const bg = colorFor(c.name);
         const avatarClass = c.photo ? "avatar hero-has-photo" : "avatar hero-initials";
+        const secLabel = c.section && c.section !== "Personal / General" ? c.section : "";
+        const secCls = secLabel === "CDO / DAO" ? "cdo" : (secLabel === "SP / Police" ? "sp" : (secLabel === "Ward Karyalaya" ? "ward" : ""));
 
         return `
           <div class="contact-card ${isSel ? "selected" : ""}">
@@ -1879,6 +2004,7 @@
               <div class="card-info">
                 <div class="card-name">${esc(c.name)}</div>
                 ${subtitle ? `<div class="card-role">${esc(subtitle)}</div>` : ""}
+                ${secLabel ? `<div><span class="sec-badge ${secCls}">${esc(secLabel)}</span></div>` : ""}
                 <div class="card-phone">
                   <span>${primaryPhone ? esc(primaryPhone) : "No number"}</span>
                   ${secondPhone ? `<span class="tag-badge">${esc(secondPhone)}</span>` : ""}
