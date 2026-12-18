@@ -8,6 +8,7 @@
   <meta name="theme-color" content="#0f294a" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <link rel="manifest" href="./manifest-contacts.webmanifest" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%230f294a'/%3E%3Cstop offset='1' stop-color='%2316a34a'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Cpath d='M22 18c1.5-1.5 4-1.2 5.2.6l3 4.5c1 1.5.7 3.5-.7 4.6l-1.8 1.5c1.7 3.3 4.4 6 7.7 7.7l1.5-1.8c1.1-1.4 3.1-1.7 4.6-.7l4.5 3c1.8 1.2 2.1 3.7.6 5.2l-2.6 2.6c-2.2 2.2-5.5 2.9-8.4 1.6-7.7-3.4-14.2-9.9-17.6-17.6-1.3-2.9-.6-6.2 1.6-8.4L22 18z' fill='white'/%3E%3C/svg%3E" />
   <style>
     :root {
@@ -833,6 +834,82 @@
     .share-action-btn.copy { background: var(--primary); color: #fff; border-color: transparent; }
     .share-action-btn.native { grid-column: 1 / -1; background: var(--primary-2); color: #fff; border-color: transparent; }
 
+    /* Janapratinidhi Sub-Bar & Today Banner & A-Z Jump Bar */
+    .jan-sub-bar {
+      display: none;
+      gap: 6px;
+      overflow-x: auto;
+      padding: 8px 10px;
+      margin-bottom: 10px;
+      background: var(--surface);
+      border: 1px solid var(--primary-2);
+      border-radius: 12px;
+      scrollbar-width: thin;
+    }
+    .jan-sub-bar.show { display: flex; }
+
+    .today-banner {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      background: var(--warn-soft);
+      border: 1px solid var(--warn);
+      border-radius: 12px;
+      padding: 9px 12px;
+      margin-bottom: 10px;
+      font-size: 13px;
+    }
+    .today-banner.show { display: flex; }
+
+    .az-bar {
+      display: flex;
+      gap: 4px;
+      overflow-x: auto;
+      padding: 4px 2px 8px;
+      margin-bottom: 8px;
+      scrollbar-width: none;
+    }
+    .az-bar::-webkit-scrollbar { display: none; }
+    .az-btn {
+      flex: 0 0 auto;
+      min-width: 28px;
+      height: 28px;
+      padding: 0 6px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 700;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+    }
+    .az-btn:hover { border-color: var(--primary-2); color: var(--text); }
+    .az-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .dial-match-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+    .dial-match-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 10px;
+      border-radius: 10px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      text-align: left;
+    }
+    .dial-match-item:hover { border-color: var(--primary-2); }
+
     /* Dialer Pad */
     .dialer-wrap {
       max-width: 420px;
@@ -1279,8 +1356,19 @@
         </div>
       </div>
 
+      <!-- Today's Follow-up Reminder Banner -->
+      <div class="today-banner" id="todayFollowupBanner">
+        <div>
+          <strong>⏰ <span id="todayFollowupText">Today's Calls</span></strong>
+        </div>
+        <button type="button" class="btn-secondary" style="padding:5px 10px;font-size:12px;" onclick="setTagFilter('FOLLOWUP')">View Due</button>
+      </div>
+
       <!-- Single Clean Quick-Category Strip -->
       <div class="sections-grid" id="sectionsGrid"></div>
+
+      <!-- Janapratinidhi Sub-Roles (Only visible when Janapratinidhi is selected) -->
+      <div class="jan-sub-bar" id="janSubBar"></div>
 
       <!-- Cascading Province -> District -> City (Always Visible) -->
       <div class="geo-box" id="geoBox">
@@ -1347,6 +1435,15 @@
         <div class="fav-strip" id="favStrip"></div>
       </div>
 
+      <!-- Recent & Frequent Strip -->
+      <div id="recentStripWrap" class="hidden">
+        <div style="font-size:12px;font-weight:700;color:var(--muted);margin-bottom:6px;">🕘 RECENT / FREQUENT CALLS</div>
+        <div class="fav-strip" id="recentStrip"></div>
+      </div>
+
+      <!-- Quick A-Z Jump Bar -->
+      <div class="az-bar" id="azBar"></div>
+
       <!-- Bulk Actions -->
       <div class="bulk-bar" id="bulkBar">
         <div><strong id="bulkCount">0</strong> selected</div>
@@ -1371,8 +1468,9 @@
           <span style="font-size:12.5px;font-weight:700;color:var(--muted);">PHONE DIALER</span>
           <button class="chip" onclick="prependNepalCode()">+977 Nepal</button>
         </div>
-        <input type="text" id="dialInput" class="dial-display" inputmode="tel" placeholder="Enter phone number" />
+        <input type="text" id="dialInput" class="dial-display" inputmode="tel" placeholder="Enter phone or T9 name (e.g. 726=RAM)" />
         <div class="dial-match" id="dialMatch"></div>
+        <div class="dial-match-list hidden" id="dialMatchList"></div>
         <div class="dial-grid">
           <button class="dial-key" onclick="dialKey('1')"><span class="dial-num">1</span><span class="dial-sub">&nbsp;</span></button>
           <button class="dial-key" onclick="dialKey('2')"><span class="dial-num">2</span><span class="dial-sub">ABC</span></button>
@@ -1618,6 +1716,7 @@
         <div class="share-actions-grid">
           <button type="button" class="share-action-btn wa" onclick="shareViaWhatsApp()">💬 WhatsApp</button>
           <button type="button" class="share-action-btn copy" onclick="shareViaCopy()">📋 Copy Text</button>
+          <button type="button" class="share-action-btn" onclick="shareCopyPhoneOnly()">📞 Copy Number</button>
           <button type="button" class="share-action-btn" onclick="shareViaSMS()">✉️ SMS</button>
           <button type="button" class="share-action-btn" onclick="shareViaVCF()">📱 Send .VCF</button>
           <button type="button" class="share-action-btn native hidden" id="shareNativeBtn" onclick="shareViaNative()">📤 Share via Apps...</button>
@@ -1757,6 +1856,8 @@
     let isSyncing = false;
     let activeTab = "contacts";
     let activeTagFilter = "ALL";
+    let activeJanSub = "ALL";
+    let activeLetter = "";
     let selProvince = "";
     let selDistrict = "";
     let selCity = "";
@@ -1859,6 +1960,10 @@
 
       bindEvents();
       renderAll(false);
+
+      if ("serviceWorker" in navigator && location.protocol !== "file:") {
+        navigator.serviceWorker.register("./sw-contacts.js").catch(() => {});
+      }
 
       if (cloudConfig.token && cloudConfig.gistId) {
         syncNow(!hashMatched);
@@ -2108,10 +2213,14 @@
     function renderAll(triggerCloud = true) {
       saveData(triggerCloud);
       renderStats();
+      renderTodayFollowupBanner();
       renderGeoCards();
       renderSectionsGrid();
+      renderJanSubBar();
       renderTagFilters();
       renderFavStrip();
+      renderRecentStrip();
+      renderAZBar();
       renderContacts();
       renderLogs();
     }
@@ -2208,6 +2317,7 @@
       visibleLimit = 80;
       renderGeoCards();
       renderSectionsGrid();
+      renderJanSubBar();
       renderContacts();
     }
 
@@ -2217,6 +2327,7 @@
       visibleLimit = 80;
       renderGeoCards();
       renderSectionsGrid();
+      renderJanSubBar();
       renderContacts();
     }
 
@@ -2225,6 +2336,7 @@
       visibleLimit = 80;
       renderGeoCards();
       renderSectionsGrid();
+      renderJanSubBar();
       renderContacts();
     }
 
@@ -2233,29 +2345,80 @@
       selDistrict = "";
       selCity = "";
       activeTagFilter = "ALL";
+      activeJanSub = "ALL";
+      activeLetter = "";
       const sortEl = document.getElementById("sortSelect");
       if (sortEl) sortEl.value = "name-asc";
       visibleLimit = 80;
       renderGeoCards();
       renderSectionsGrid();
+      renderJanSubBar();
       renderTagFilters();
+      renderAZBar();
       renderContacts();
+    }
+
+    function getJanapratinidhiRole(c) {
+      const text = [c.role, c.section, c.company, c.subpart, c.department, (c.tags || []).join(" ")].join(" ").toLowerCase();
+      if (!text.trim()) return "";
+      if (/(deputy\s*mayor|upapramukh|upa\s*pramukh|upamayor|vice\s*chair|upadhyaksha|उपमेयर|उपप्रमुख|उपाध्यक्ष)/.test(text)) return "deputy";
+      if (/(ward\s*(chair|adhyaksha|president|pramukh)|wada\s*adhyaksha|वडा\s*अध्यक्ष|वडाध्यक्ष)/.test(text)) return "ward_chair";
+      if (/(\bmayor\b|\bpramukh\b|नगर\s*प्रमुख|मेयर)/.test(text) && !/ward|wada|वडा/.test(text)) return "mayor";
+      if (/(\bmp\b|samsad|pratinidhi\s*sabha|rastriya\s*sabha|provincial\s*assembly|minister|mantri|सांसद|मन्त्री|प्रदेश\s*सभा)/.test(text)) return "mp";
+      if (/(janapratinidhi|elected|gaupalika\s*chair|palika\s*chair|chairperson|adhyaksha|sabhapati|जनप्रतिनिधि|अध्यक्ष|सभापति)/.test(text) && !/party|club|committee|samiti/.test(text)) return "palika_chair";
+      if ((c.tags || []).some((t) => /janapratinidhi|mayor|elected/i.test(t))) return "palika_chair";
+      return "";
     }
 
     const SECTION_DEFS = [
       { key: "ALL", icon: "👥", title: "All", match: () => true },
       { key: "FAV", icon: "⭐", title: "Favorites", match: (c) => !!c.favorite },
       { key: "FOLLOWUP", icon: "⏰", title: "Follow-up", match: (c) => !!c.followup },
-      { key: "SEC:CDO", icon: "🏛️", title: "CDO / DAO", match: (c) => c.section === "CDO / DAO" || (c.tags || []).includes("DAO-CDO") },
+      { key: "SEC:JAN", icon: "🏛️", title: "Janapratinidhi", match: (c) => !!getJanapratinidhiRole(c) },
+      { key: "SEC:CDO", icon: "⚖️", title: "CDO / DAO", match: (c) => c.section === "CDO / DAO" || (c.tags || []).includes("DAO-CDO") },
       { key: "SEC:SP", icon: "🚓", title: "SP / Police", match: (c) => c.section === "SP / Police" || (c.tags || []).includes("Police-Security") },
       { key: "SEC:WARD", icon: "🏢", title: "Ward", match: (c) => c.section === "Ward Karyalaya" || (c.tags || []).includes("Ward-LocalGov") },
-      { key: "SEC:GOV", icon: "⚖️", title: "Gov / Ministry", match: (c) => c.section === "Nepal Gov / Ministry" },
+      { key: "SEC:GOV", icon: "🏢", title: "Gov / Ministry", match: (c) => c.section === "Nepal Gov / Ministry" },
       { key: "SEC:PARTY", icon: "🚩", title: "Party", match: (c) => (c.tags || []).includes("Political-Party") },
       { key: "SEC:MED", icon: "🩺", title: "Medical", match: (c) => (c.tags || []).includes("Medical") },
       { key: "SEC:MEDIA", icon: "📰", title: "Media", match: (c) => (c.tags || []).includes("Media-Press") },
       { key: "SEC:FAM", icon: "👨‍👩‍👧", title: "Family", match: (c) => (c.tags || []).includes("Family-Personal") },
       { key: "PHOTO", icon: "📷", title: "Photos", match: (c) => !!c.photo }
     ];
+
+    const JAN_SUB_DEFS = [
+      { key: "ALL", label: "All Janapratinidhi" },
+      { key: "mayor", label: "👑 Mayor / Pramukh" },
+      { key: "deputy", label: "🤝 Deputy / Upapramukh" },
+      { key: "ward_chair", label: "🏢 Ward Adhyaksha" },
+      { key: "mp", label: "⚖️ MP / Minister" },
+      { key: "palika_chair", label: "🏛️ Chair / Member" }
+    ];
+
+    function renderJanSubBar() {
+      const bar = document.getElementById("janSubBar");
+      if (!bar) return;
+      const show = activeTagFilter === "SEC:JAN";
+      bar.classList.toggle("show", show);
+      if (!show) return;
+      const scoped = contacts.filter((c) => {
+        if (selProvince && (c.province || "Personal / General") !== selProvince) return false;
+        if (selDistrict && c.district !== selDistrict) return false;
+        if (selCity && (c.city || `${selDistrict} (General)`) !== selCity) return false;
+        return !!getJanapratinidhiRole(c);
+      });
+      bar.innerHTML = JAN_SUB_DEFS.map((d) => {
+        const cnt = d.key === "ALL" ? scoped.length : scoped.filter((c) => getJanapratinidhiRole(c) === d.key).length;
+        return `<button type="button" class="chip ${activeJanSub === d.key ? "active" : ""}" onclick="setJanSub('${d.key}')">${d.label} (${cnt})</button>`;
+      }).join("");
+    }
+
+    function setJanSub(sub) {
+      activeJanSub = sub;
+      visibleLimit = 80;
+      renderJanSubBar();
+      renderContacts();
+    }
 
     function toggleFilterDrawer(force) {
       const drawer = document.getElementById("filterDrawer");
@@ -2351,9 +2514,71 @@
 
     function setTagFilter(key) {
       activeTagFilter = key;
+      if (key !== "SEC:JAN") activeJanSub = "ALL";
       visibleLimit = 80;
       renderSectionsGrid();
+      renderJanSubBar();
       renderTagFilters();
+      renderContacts();
+    }
+
+    function renderTodayFollowupBanner() {
+      const banner = document.getElementById("todayFollowupBanner");
+      const textEl = document.getElementById("todayFollowupText");
+      if (!banner || !textEl) return;
+      const today = new Date().toISOString().slice(0, 10);
+      const due = contacts.filter((c) => c.followup && c.followup <= today);
+      banner.classList.toggle("show", due.length > 0);
+      if (due.length) {
+        textEl.textContent = `${due.length} ${due.length === 1 ? "contact" : "contacts"} due for follow-up today`;
+      }
+    }
+
+    function renderRecentStrip() {
+      const wrap = document.getElementById("recentStripWrap");
+      const strip = document.getElementById("recentStrip");
+      if (!wrap || !strip) return;
+      const called = contacts
+        .filter((c) => c.lastCalledAt && c.phones && c.phones.length)
+        .sort((a, b) => (b.lastCalledAt || 0) - (a.lastCalledAt || 0))
+        .slice(0, 8);
+      if (!called.length) {
+        wrap.classList.add("hidden");
+        return;
+      }
+      wrap.classList.remove("hidden");
+      strip.innerHTML = called.map((c) => {
+        const p = c.phones[0].number;
+        return `
+          <div class="fav-pill">
+            <div class="avatar" style="width:36px;height:36px;font-size:13px;background:${colorFor(c.name)}">
+              ${c.photo ? `<img src="${esc(c.photo)}" alt=""/>` : esc(getInitials(c.name))}
+            </div>
+            <div style="flex:1;min-width:0;cursor:pointer;" onclick="openDetail('${escJs(c.id)}')">
+              <div style="font-weight:700;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${esc(c.name)}</div>
+              <div style="font-size:11.5px;color:var(--muted);">${esc(p)}</div>
+            </div>
+            <a href="tel:${esc(normalizePhone(p))}" class="btn-call" style="padding:7px 10px;border-radius:999px;"
+               onclick="recordCallTrigger('${escJs(c.id)}','${escJs(p)}','call')">📞</a>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function renderAZBar() {
+      const bar = document.getElementById("azBar");
+      if (!bar) return;
+      const letters = ["", ..."ABCDEFGHIJKLMNOPQRSTUVWXYZ".split(""), "#"];
+      bar.innerHTML = letters.map((lt) => {
+        const label = lt === "" ? "All" : lt;
+        return `<button type="button" class="az-btn ${activeLetter === lt ? "active" : ""}" onclick="setLetterFilter('${lt}')">${label}</button>`;
+      }).join("");
+    }
+
+    function setLetterFilter(lt) {
+      activeLetter = activeLetter === lt ? "" : lt;
+      visibleLimit = 80;
+      renderAZBar();
       renderContacts();
     }
 
@@ -2389,6 +2614,42 @@
       }).join("");
     }
 
+    const DEV_MAP = {
+      "अ":"a","आ":"aa","इ":"i","ई":"i","उ":"u","ऊ":"u","ऋ":"ri","ए":"e","ऐ":"ai","ओ":"o","औ":"au",
+      "क":"k","ख":"kh","ग":"g","घ":"gh","ङ":"n","च":"ch","छ":"chh","ज":"j","झ":"jh","ञ":"n",
+      "ट":"t","ठ":"th","ड":"d","ढ":"dh","ण":"n","त":"t","थ":"th","द":"d","ध":"dh","न":"n",
+      "प":"p","फ":"ph","ब":"b","भ":"bh","म":"m","य":"y","र":"r","ल":"l","व":"w",
+      "श":"sh","ष":"sh","स":"s","ह":"h","क्ष":"ksh","त्र":"tr","ज्ञ":"gy",
+      "ा":"a","ि":"i","ी":"i","ु":"u","ू":"u","े":"e","ै":"ai","ो":"o","ौ":"au","ृ":"ri",
+      "ं":"n","ँ":"n","ः":"h","्":"",
+      "०":"0","१":"1","२":"2","३":"3","४":"4","५":"5","६":"6","७":"7","८":"8","९":"9"
+    };
+
+    function toRomanNepali(str) {
+      let out = "";
+      for (let i = 0; i < str.length; i++) {
+        const two = str.slice(i, i + 2);
+        if (two === "क्ष" || two === "त्र" || two === "ज्ञ") {
+          out += DEV_MAP[two];
+          i++;
+          continue;
+        }
+        const ch = str[i];
+        out += DEV_MAP[ch] !== undefined ? DEV_MAP[ch] : ch;
+      }
+      return out;
+    }
+
+    function foldPhonetics(str) {
+      return toRomanNepali(str.toLowerCase())
+        .replace(/ee/g, "i").replace(/ii/g, "i")
+        .replace(/oo/g, "u").replace(/uu/g, "u")
+        .replace(/aa/g, "a")
+        .replace(/sh/g, "s").replace(/ph/g, "f")
+        .replace(/w/g, "v")
+        .replace(/([a-z])\1+/g, "$1");
+    }
+
     function getSearchEntry(c) {
       let entry = searchIndexCache.get(c);
       if (entry) return entry;
@@ -2400,7 +2661,9 @@
         name, role, c.ministry, c.department, c.subpart, c.email, c.address, c.notes,
         (c.tags || []).join(" "), phoneRaw.toLowerCase()
       ].filter(Boolean).join(" ");
-      entry = { name, role, text, digits };
+      const normText = foldPhonetics(text);
+      const t9Name = name.replace(/[^a-z]/g, "").replace(/[abc]/g,"2").replace(/[def]/g,"3").replace(/[ghi]/g,"4").replace(/[jkl]/g,"5").replace(/[mno]/g,"6").replace(/[pqrs]/g,"7").replace(/[tuv]/g,"8").replace(/[wxyz]/g,"9");
+      entry = { name, role, text, normText, digits, t9Name };
       searchIndexCache.set(c, entry);
       return entry;
     }
@@ -2420,10 +2683,14 @@
       selDistrict = "";
       selCity = "";
       activeTagFilter = "ALL";
+      activeJanSub = "ALL";
+      activeLetter = "";
       visibleLimit = 80;
       renderGeoCards();
       renderSectionsGrid();
+      renderJanSubBar();
       renderTagFilters();
+      renderAZBar();
       renderContacts();
     }
 
@@ -2467,6 +2734,7 @@
         if (selCity && (c.city || `${selDistrict} (General)`) !== selCity) return false;
         if (secDef && activeTagFilter !== "ALL") {
           if (!secDef.match(c)) return false;
+          if (activeTagFilter === "SEC:JAN" && activeJanSub !== "ALL" && getJanapratinidhiRole(c) !== activeJanSub) return false;
         } else {
           if (activeTagFilter === "PHOTO" && !c.photo) return false;
           if (activeTagFilter === "FAV" && !c.favorite) return false;
@@ -2476,12 +2744,21 @@
             if (!(c.tags || []).includes(t)) return false;
           }
         }
+        if (activeLetter) {
+          const ch = (c.name || "").trim().charAt(0).toUpperCase();
+          if (activeLetter === "#") {
+            if (/^[A-Z]$/.test(ch)) return false;
+          } else if (ch !== activeLetter) {
+            return false;
+          }
+        }
         if (!terms.length) return true;
         const idx = getSearchEntry(c);
         for (let i = 0; i < terms.length; i++) {
           const t = terms[i];
+          const tNorm = foldPhonetics(t);
           const tDigits = t.replace(/\D/g, "");
-          const hitText = idx.text.includes(t);
+          const hitText = idx.text.includes(t) || (tNorm.length >= 2 && idx.normText.includes(tNorm));
           const hitDigits = tDigits.length >= 3 && idx.digits.includes(tDigits);
           if (!hitText && !hitDigits) return false;
         }
@@ -2521,7 +2798,7 @@
       const grid = document.getElementById("contactsGrid");
       const list = getFilteredContacts();
       const qRaw = (document.getElementById("searchInput").value || "").trim();
-      const hasAnyFilter = !!(selProvince || selDistrict || selCity || activeTagFilter !== "ALL");
+      const hasAnyFilter = !!(selProvince || selDistrict || selCity || activeTagFilter !== "ALL" || activeLetter);
       const infoEl = document.getElementById("searchResultInfo");
       const chipsEl = document.getElementById("quickSearchChips");
       const allNepalBtn = document.getElementById("searchAllNepalBtn");
@@ -2539,12 +2816,17 @@
       const secDef = SECTION_DEFS.find((s) => s.key === activeTagFilter);
       if (banner) {
         const hasGeo = !!(selProvince || selDistrict || selCity);
-        const showBanner = activeTagFilter !== "ALL" || hasGeo;
+        const showBanner = activeTagFilter !== "ALL" || hasGeo || !!activeLetter;
         banner.classList.toggle("show", showBanner);
         if (showBanner) {
           const pathParts = [selProvince, selDistrict, selCity].filter(Boolean);
           if (secDef && activeTagFilter !== "ALL") pathParts.push(`${secDef.icon} ${secDef.title}`);
           else if (activeTagFilter.startsWith("TAG:")) pathParts.push(activeTagFilter.replace("TAG:", "🏷️ "));
+          if (activeTagFilter === "SEC:JAN" && activeJanSub !== "ALL") {
+            const jDef = JAN_SUB_DEFS.find((d) => d.key === activeJanSub);
+            if (jDef) pathParts.push(jDef.label);
+          }
+          if (activeLetter) pathParts.push(`Letter: ${activeLetter}`);
           document.getElementById("activeSectionTitle").textContent = pathParts.join(" › ");
           document.getElementById("activeSectionCount").textContent = `(${list.length} contacts)`;
         }
@@ -2999,6 +3281,16 @@
       });
     }
 
+    function shareCopyPhoneOnly() {
+      const phones = shareTargetContacts
+        .map((c) => (c.phones && c.phones[0] ? c.phones[0].number : ""))
+        .filter(Boolean);
+      if (!phones.length) return showToast("No phone number found");
+      copyToClipboard(phones.join(", ")).then(() => {
+        showToast("Phone number copied: " + phones[0]);
+      });
+    }
+
     async function shareViaNative() {
       const text = getShareMessageText();
       if (!text || typeof navigator.share !== "function") return shareViaCopy();
@@ -3094,21 +3386,43 @@
       let mergedCount = 0;
 
       contacts.forEach((c) => {
-        const primaryKey = c.phones && c.phones[0] ? phoneKey(c.phones[0].number) : "";
-        if (primaryKey && seen.has(primaryKey)) {
-          const target = seen.get(primaryKey);
+        const keys = (c.phones || []).map((p) => phoneKey(p.number)).filter(Boolean);
+        let target = null;
+        for (const k of keys) {
+          if (seen.has(k)) { target = seen.get(k); break; }
+        }
+        if (target) {
+          const existNums = new Set((target.phones || []).map((p) => phoneKey(p.number)));
+          (c.phones || []).forEach((p) => {
+            const pk = phoneKey(p.number);
+            if (pk && !existNums.has(pk)) {
+              target.phones = target.phones || [];
+              target.phones.push(p);
+              existNums.add(pk);
+              seen.set(pk, target);
+            }
+          });
+          target.photo = target.photo || c.photo;
           target.email = target.email || c.email;
           target.company = target.company || c.company;
           target.role = target.role || c.role;
+          target.section = target.section || c.section;
+          target.province = target.province || c.province;
+          target.district = target.district || c.district;
+          target.city = target.city || c.city;
           target.address = target.address || c.address;
-          target.notes = [target.notes, c.notes].filter(Boolean).join(" | ");
+          target.followup = target.followup || c.followup;
+          if (c.notes && !(target.notes || "").includes(c.notes)) {
+            target.notes = [target.notes, c.notes].filter(Boolean).join(" | ");
+          }
           target.tags = Array.from(new Set([...(target.tags || []), ...(c.tags || [])]));
           target.favorite = target.favorite || c.favorite;
           target.updatedAt = Date.now();
+          searchIndexCache.delete(target);
           deletedIds[c.id] = Date.now();
           mergedCount++;
         } else {
-          if (primaryKey) seen.set(primaryKey, c);
+          keys.forEach((k) => seen.set(k, c));
           kept.push(c);
         }
       });
@@ -3117,7 +3431,7 @@
         showToast("No duplicate phone numbers found!");
         return;
       }
-      if (confirm(`Found ${mergedCount} duplicate contact(s) with matching numbers. Merge them now?`)) {
+      if (confirm(`Found ${mergedCount} duplicate contact(s) with matching numbers. Merge them now (keeps all numbers, photos & notes)?`)) {
         contacts = kept;
         renderAll();
         showToast(`Merged ${mergedCount} duplicates!`);
@@ -3141,6 +3455,7 @@
       if (c) c.lastCalledAt = Date.now();
       saveData();
       renderStats();
+      renderRecentStrip();
 
       // Open quick outcome logger when user returns to browser
       pendingCallLogId = logEntry.id;
@@ -3250,12 +3565,49 @@
       if (!inp.value.startsWith("+")) inp.value = "+" + (settings.countryCode || "977") + inp.value;
       updateDialerMatch();
     }
+    function pickDialerContact(num) {
+      const inp = document.getElementById("dialInput");
+      if (inp) inp.value = num;
+      updateDialerMatch();
+    }
     function updateDialerMatch() {
-      const val = phoneKey(document.getElementById("dialInput").value);
+      const raw = document.getElementById("dialInput").value.trim();
+      const val = phoneKey(raw);
       const matchEl = document.getElementById("dialMatch");
-      if (val.length < 4) { matchEl.textContent = ""; return; }
-      const found = contacts.find((c) => (c.phones || []).some((p) => phoneKey(p.number).includes(val)));
-      matchEl.textContent = found ? `Matched: ${found.name}` : "";
+      const listEl = document.getElementById("dialMatchList");
+      if (val.length < 3) {
+        matchEl.textContent = "";
+        if (listEl) { listEl.innerHTML = ""; listEl.classList.add("hidden"); }
+        return;
+      }
+      const matches = [];
+      for (let i = 0; i < contacts.length && matches.length < 4; i++) {
+        const c = contacts[i];
+        const phoneHit = (c.phones || []).some((p) => phoneKey(p.number).includes(val));
+        const t9Hit = !phoneHit && /^[2-9]+$/.test(val) && getSearchEntry(c).t9Name.includes(val);
+        if (phoneHit || t9Hit) matches.push(c);
+      }
+      matchEl.textContent = matches.length ? `Matched ${matches.length} contact(s) — tap to select:` : "";
+      if (listEl) {
+        if (!matches.length) {
+          listEl.innerHTML = "";
+          listEl.classList.add("hidden");
+        } else {
+          listEl.classList.remove("hidden");
+          listEl.innerHTML = matches.map((c) => {
+            const p = c.phones && c.phones[0] ? c.phones[0].number : "";
+            return `
+              <button type="button" class="dial-match-item" onclick="pickDialerContact('${escJs(p)}')">
+                <div style="min-width:0;">
+                  <div style="font-weight:700;font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${esc(c.name)}</div>
+                  <div style="font-size:12px;color:var(--muted);">${esc(p || c.role || "")}</div>
+                </div>
+                <span style="font-size:12px;font-weight:700;color:var(--call);">Select</span>
+              </button>
+            `;
+          }).join("");
+        }
+      }
     }
     function callDialerNumber() {
       const num = document.getElementById("dialInput").value.trim();
