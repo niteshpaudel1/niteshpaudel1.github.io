@@ -1,5 +1,5 @@
 from concurrent.futures import ThreadPoolExecutor, as_completed
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from email.utils import parsedate_to_datetime
 import html
 import io
@@ -75,7 +75,7 @@ ACTIVITY_RULES = [
     ("notice", "सूचना / बोलपत्र / विज्ञापन", "Notice / Tender / Job", re.compile(r"सूचना|बोलपत्र|टेन्डर|दरभाउपत्र|विज्ञापन|पदपूर्ति|परीक्षा|नतिजा|बिदा|अवसर|छनोट|आवेदन|notice|tender|vacancy|exam|result|bid|procure", re.I)),
     ("budget", "बजेट / निर्णय / नीति", "Budget / Decision", re.compile(r"बजेट|नीति|कार्यक्रम|निर्णय|बैठक|कार्यपालिका|नगर सभा|गाउँ सभा|सभा|कर|राजस्व|अनुदान|विनियोजन|पारित|प्रस्ताव|विधेयक|budget|policy|decision|assembly|cabinet|tax|grant", re.I)),
     ("ward", "वडा गतिविधि / सेवा", "Ward Activity / Service", re.compile(r"वडा|वडाध्यक्ष|सिफारिस|नागरिकता|भत्ता|राहत|दर्ता|परिचयपत्र|शिविर|वितरण|सहयोग|ward|allowance|relief|camp|service", re.I)),
-    ("security", "सुरक्षा / प्रहरी / सेना / नियम", "Security / Police / Army", re.compile(r"नेपाल प्रहरी|नेपाली सेना|सशस्त्र प्रहरी|ट्राफिक प्रहरी|साइबर ब्युरो|गृह मन्त्रालय|अख्तियार|सीडीओ|प्रहरी|सेना|आर्मी|पक्राउ|साइबर|कारबाही|अनुगमन|बजार|सेबोन|धितोपत्र|सुरक्षा|न्यायिक|उजुरी|निषेधाज्ञा|police|army|apf|ciaa|moha|arrest|cyber|monitor|inspection|sebon|security", re.I)),
+    ("security", "सुरक्षा / प्रहरी / सेना / नियम", "Security / Police / Army", re.compile(r"नेपाल प्रहरी|नेपाली सेना|सशस्त्र प्रहरी|ट्राफिक प्रहरी|साइबर ब्युरो|गृह मन्त्रालय|अख्तियार|सीडीओ|प्रहरी|सेना|आर्मी|पक्राउ|लागुऔषध|लागूऔषध|हेरोइन|तस्करी|चोरी|ठगी|हत्या|अपराध|बरामद|आगलागी|विपद्|साइबर|कारबाही|अनुगमन|बजार|सेबोन|धितोपत्र|सुरक्षा|न्यायिक|उजुरी|निषेधाज्ञा|अदालत|मुद्दा|भ्रष्टाचार|police|army|apf|ciaa|moha|arrest|cyber|monitor|inspection|sebon|security|heroin|drug|fraud|crime|smuggl|fire|disaster|court", re.I)),
     ("ecn", "निर्वाचन आयोग गतिविधि", "Election Commission", re.compile(r"निर्वाचन आयोग|मतदाता|उम्मेदवार|आचारसंहिता|उपनिर्वाचन|समानुपातिक|election commission|voter|ballot", re.I)),
     ("party", "राजनीतिक दल गतिविधि", "Political Party Update", re.compile(r"पार्टी|कांग्रेस|एमाले|माओवादी|रास्वपा|राप्रपा|जसपा|जनमत|लोसपा|समाजवादी|उन्मुक्ति|नेमकिपा|जनमोर्चा|अधिवेशन|महाधिवेशन|केन्द्रीय समिति|संसदीय दल", re.I)),
     ("aarthik", "आर्थिक / बजार / अर्थतन्त्र", "Aarthik / Economy / Market", re.compile(r"अर्थ|आर्थिक|नेप्से|सेयर|शेयर|आईपीओ|आइपिओ|राष्ट्र बैंक|बैंक|ब्याज|रेमिट्यान्स|राजस्व|कर|व्यापार|जलविद्युत|सुनचाँदी|nepse|ipo|bank|nrb|economy|remittance|trade", re.I)),
@@ -84,9 +84,22 @@ ACTIVITY_RULES = [
 IRRELEVANT_EXCLUDE_RE = re.compile(
     r"घाना|बेलायत|लन्डन|रूस|युक्रेन|इजरायल|गाजा|पाकिस्तान|अफगानिस्तान|बङ्गलादेश|अमेरिकी राष्ट्रपति|ट्रम्प|पुटिन|आदिपुरुष|Adipurush|Ghana|House of Lords|"
     r"हुस्सुकुहीरो|चिसो बढायो|राशिफल|पञ्चाङ्ग|ज्योतिष|फिल्म|चलचित्र|अभिनेत्री|अभिनेता|बलिउड|हलिउड|गीत|म्युजिक|ट्रेलर|"
-    r"टिप्परको ठक्कर|स्कुटर चालक|क्रिकेट|फुटबल|आइपिएल|\bipl\b|प्रिमियर लिग|बार्सिलोना|रियल मड्रिड|horoscope|cricket|football|celebrity",
+    r"टिप्परको ठक्कर|स्कुटर चालक|क्रिकेट|फुटबल|आइपिएल|\bipl\b|प्रिमियर लिग|बार्सिलोना|रियल मड्रिड|आइसिसी|विश्वकप|क्वालिफायर|प्लेअफ|नेपाल प्रिमियर लिग|एन्फा|साफ|horoscope|cricket|football|celebrity|world cup|qualifier",
     re.I,
 )
+BLOCKED_FOREIGN_SOURCES_RE = re.compile(
+    r"youtube|newslaundry|ani news|times of india|hindustan times|ndtv|bbc hindi|al jazeera|dw news|reuters|firstpost|india today|the hindu|zeenews|aaj tak|nyc\.gov|new york|london|chicago|toronto|los angeles",
+    re.I,
+)
+GENERIC_STUB_TITLE_RE = re.compile(
+    r"^(?:प्रेस\s*(?:विज्ञप्ति|बिज्ञप्ति|विज्ञप्ती|बिज्ञप्ती)|अत्यावश्यक\s*सूचना|अन्य\s*सूचना(?:\s*\(करियर\))?|सूचना|परीक्षाको\s*कार्यक्रम|हराएको\s*परिचय\s*पत्र|सरुवा\s*र\s*पदस्थापन|press\s*release|notice|important\s*notice|urgent\s*notice)$",
+    re.I,
+)
+STALE_BS_YEAR_RE = re.compile(r"(?:^|[\s(\[–\-/:,])(२०७[0-9]|२०८[0-2]|207[0-9]|208[0-2])(?:[\s\-–/.,:\])]|$)")
+BS_DATE_EXTRACT_RE = re.compile(r"(२०८[०-९]|208[0-9])[\s\-/\.]([०-९0-9]{1,2})[\s\-/\.]([०-९0-9]{1,2})")
+URL_DATE_RE = re.compile(r"/(202[0-9])[-/](0[1-9]|1[0-2])[-/](0[1-9]|[12][0-9]|3[01])(?:[-/]([0-2]?[0-9])[-:]([0-5][0-9])(?:[-:]([0-5][0-9]))?)?")
+URL_COMPACT_DATE_RE = re.compile(r"-(202[0-9])-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])(?:-([0-2]?[0-9])-([0-5][0-9])-([0-5][0-9]))?")
+CURRENT_BS_YEAR = 2083
 NEPALI_DIGITS = str.maketrans("०१२३४५६७८९", "0123456789")
 
 
@@ -301,6 +314,40 @@ def fetch_full_page_details(item):
                         pdf_url = urljoin(url, href)
                         break
 
+            # Extract real publication date from HTML meta tags or <time> if item date is missing
+            if not item.get("date"):
+                found_dt = ""
+                for meta_sel, attr in [
+                    ('meta[property="article:published_time"]', "content"),
+                    ('meta[name="publish-date"]', "content"),
+                    ('meta[name="pubdate"]', "content"),
+                    ('meta[name="DC.date.issued"]', "content"),
+                    ("time[datetime]", "datetime"),
+                ]:
+                    el = sp.select_one(meta_sel)
+                    if el and el.get(attr):
+                        cand = clean_text(el.get(attr))
+                        if parse_sort_ts(cand) > 0:
+                            found_dt = cand
+                            break
+                if not found_dt:
+                    # Try JSON-LD datePublished
+                    for sc in sp.select('script[type="application/ld+json"]'):
+                        m_dp = re.search(r'"datePublished"\s*:\s*"([^"]+)"', sc.string or "")
+                        if m_dp and parse_sort_ts(m_dp.group(1)) > 0:
+                            found_dt = m_dp.group(1)
+                            break
+                if found_dt:
+                    item["date"] = format_date(found_dt)
+                    item["ts"] = parse_sort_ts(found_dt)
+                else:
+                    # Try BS date in title/full_detail
+                    bs_m = BS_DATE_EXTRACT_RE.search(f"{item.get('title', '')} {full_txt[:220]}")
+                    if bs_m:
+                        by, bm, bd = (g.translate(NEPALI_DIGITS) for g in bs_m.groups())
+                        item["date"] = f"{by}-{int(bm):02d}-{int(bd):02d} BS"
+                        item["bs_year"] = int(by)
+
             # Remove noisy nav/sidebar/footer blocks before extracting article/notice paragraphs
             for bad in sp.select("nav, header, footer, script, style, aside, .menu, .sidebar, .related-posts, .comments"):
                 bad.decompose()
@@ -395,7 +442,12 @@ def match_location(text, fallback_ne="", fallback_en=""):
 
 def re_enrich_after_visit(item):
     # IMPORTANT: match using title + full_detail/detail ONLY (never publisher names like 'Annapurna Post')
-    body = f"{item.get('title', '')} {item.get('full_detail', '') or item.get('detail', '')}"
+    title = item.get("title", "")
+    body = f"{title} {item.get('full_detail', '') or item.get('detail', '')}"
+    # Re-classify unforced RSS items using full article text + improved category rules
+    if not item.get("forced_cat"):
+        new_cat = infer_category(title, item.get("full_detail", "") or item.get("detail", ""))
+        item["cat"] = new_cat
     ward_ne, ward_en = extract_ward_no(body)
     party_ne, party_en = match_party(body)
     m_ne, m_en, p_ne, p_en = match_location(body, item.get("base_loc_ne", "") or party_ne, item.get("base_loc_en", "") or party_en)
@@ -416,14 +468,89 @@ def re_enrich_after_visit(item):
     item["act_en"] = act_en
     item.pop("base_loc_ne", None)
     item.pop("base_loc_en", None)
+    item.pop("forced_cat", None)
     return item
+
+
+def infer_category(title, detail=""):
+    t = title or ""
+    p_ne, _ = match_party(t)
+    if re.search(r"निर्वाचन आयोग|मतदाता|election commission|आचारसंहिता", t, re.I):
+        return "ecn"
+    if re.search(r"नेपाल प्रहरी|नेपाली सेना|सशस्त्र प्रहरी|ट्राफिक प्रहरी|साइबर ब्युरो|गृह मन्त्रालय|अख्तियार|सीडीओ|सेबोन|प्रहरी|सेना|सुरक्षा|पक्राउ|लागुऔषध|लागूऔषध|हेरोइन|तस्करी|चोरी|ठगी|हत्या|अपराध|बरामद|आगलागी|विपद्|साइबर|अदालत|मुद्दा|भ्रष्टाचार|police|army|apf|ciaa|cyber|sebon|security|arrest|heroin|drug|fraud|crime|fire|court", t, re.I):
+        return "security"
+    if re.search(r"नगरपालिका|गाउँपालिका|महानगर|उपमहानगर|वडा|स्थानीय तह|ward|municipality", t, re.I):
+        return "local"
+    if p_ne or re.search(r"महाधिवेशन|केन्द्रीय समिति|संसदीय दल|गठबन्धन", t, re.I):
+        return "party"
+    if re.search(r"नेप्से|सेयर|शेयर|आइपिओ|आईपीओ|राष्ट्र बैंक|बैंक|ब्याज|रेमिट्यान्स|अर्थतन्त्र|बजेट|राजस्व|सुनचाँदी|निर्यात|आयात|मूल्यवृद्धि|महँगी|मुद्रास्फीति|nepse|ipo|economy|bank|budget|remittance|inflation", t, re.I):
+        return "aarthik"
+    if re.search(r"प्रदेश सरकार|मुख्यमन्त्री|प्रदेश सभा|province", t, re.I):
+        return "province"
+    return "gov"
+
+
+def extract_date_from_url(url):
+    if not url:
+        return ""
+    m = URL_DATE_RE.search(url)
+    if m:
+        y, mo, d, hh, mm, ss = m.groups()
+        if hh and mm:
+            return f"{y}-{mo}-{d} {int(hh):02d}:{int(mm):02d}:{int(ss or 0):02d}"
+        return f"{y}-{mo}-{d}"
+    m = URL_COMPACT_DATE_RE.search(url)
+    if m:
+        y, mo, d, hh, mm, ss = m.groups()
+        if hh and mm:
+            return f"{y}-{mo}-{d} {int(hh):02d}:{int(mm):02d}:{int(ss or 0):02d}"
+        return f"{y}-{mo}-{d}"
+    return ""
+
+
+def is_stale_item(item, now_ts):
+    title = item.get("title") or ""
+    date_str = item.get("date") or ""
+    cat = item.get("cat") or "gov"
+    # Drop items explicitly marked with old BS years (2070-2082) in title unless it's a current fiscal/policy discussion in fresh news
+    bs_y = item.get("bs_year")
+    if bs_y and bs_y < CURRENT_BS_YEAR:
+        return True
+    if STALE_BS_YEAR_RE.search(title):
+        # Allow news discussing FY 2082/83 or election reports ONLY if published within last 30 days
+        if not re.search(r"२०८२/८३|2082/83|२०८२/०८३|प्रतिवेदन|खर्च विवरण", title):
+            ts_check = item.get("ts") or 0
+            if ts_check == 0 or (now_ts - ts_check) > 30 * 86400:
+                return True
+        if re.search(r"२०८[0-1]|208[0-1]|२०८१/८२|2081/82", title):
+            return True
+    ts = item.get("ts") or 0
+    if ts > 0:
+        max_age_days = 150 if cat in ("ecn", "local", "province") else 45
+        if (now_ts - ts) > max_age_days * 86400:
+            return True
+        # Reject impossible far-future timestamps (> 1 day ahead)
+        if ts > now_ts + 86400:
+            return True
+    return False
 
 
 def parse_sort_ts(date_str):
     if not date_str:
         return 0.0
+    s = str(date_str).strip()
+    if not s or s.endswith("BS"):
+        return 0.0
     try:
-        dt = parsedate_to_datetime(date_str)
+        dt = parsedate_to_datetime(s)
+        if dt.tzinfo is None:
+            dt = dt.replace(tzinfo=timezone.utc)
+        return dt.timestamp()
+    except Exception:
+        pass
+    try:
+        iso = s.replace("Z", "+00:00")
+        dt = datetime.fromisoformat(iso)
         if dt.tzinfo is None:
             dt = dt.replace(tzinfo=timezone.utc)
         return dt.timestamp()
@@ -431,7 +558,7 @@ def parse_sort_ts(date_str):
         pass
     for fmt in ("%Y-%m-%d %H:%M:%S", "%Y-%m-%d %H:%M", "%Y-%m-%d"):
         try:
-            dt = datetime.strptime(date_str[:19], fmt).replace(tzinfo=timezone.utc)
+            dt = datetime.strptime(s[:19], fmt).replace(tzinfo=timezone.utc)
             return dt.timestamp()
         except Exception:
             pass
@@ -439,33 +566,56 @@ def parse_sort_ts(date_str):
 
 
 def format_date(date_str):
-    ts = parse_sort_ts(date_str)
+    s = str(date_str or "").strip()
+    if s.endswith("BS"):
+        return s
+    ts = parse_sort_ts(s)
     if ts > 0:
         return datetime.fromtimestamp(ts, tz=timezone.utc).strftime("%Y-%m-%d %H:%M")
-    return clean_text(date_str)[:19]
+    return ""
 
 
-def make_seed_item(category, source_en, source_ne, title, url, date_str="", detail="", base_loc_ne="", base_loc_en=""):
+def make_seed_item(category, source_en, source_ne, title, url, date_str="", detail="", base_loc_ne="", base_loc_en="", forced_cat=False):
     title = clean_text(title)
     detail = trim_sentence(detail, 460)
-    if not title or len(title) < 6:
+    if not title or len(title) < 8:
         return None
     if IRRELEVANT_EXCLUDE_RE.search(title):
         return None
-    return {
+    if BLOCKED_FOREIGN_SOURCES_RE.search(source_en or ""):
+        return None
+    if GENERIC_STUB_TITLE_RE.match(title):
+        return None
+    d_raw = (date_str or "").strip()
+    if not d_raw:
+        d_raw = extract_date_from_url(url)
+    ts = parse_sort_ts(d_raw)
+    bs_year = None
+    fmt_date = format_date(d_raw)
+    if not fmt_date:
+        bs_m = BS_DATE_EXTRACT_RE.search(title)
+        if bs_m:
+            by, bm, bd = (g.translate(NEPALI_DIGITS) for g in bs_m.groups())
+            bs_year = int(by)
+            fmt_date = f"{by}-{int(bm):02d}-{int(bd):02d} BS"
+    item = {
         "cat": category,
         "source_en": source_en,
         "source_ne": source_ne,
         "title": title,
         "url": url,
         "pdf_url": url if url.lower().endswith(".pdf") else "",
-        "date": format_date(date_str),
-        "ts": parse_sort_ts(date_str) or datetime.now(timezone.utc).timestamp(),
+        "date": fmt_date,
+        "ts": ts,  # 0.0 if unknown — NEVER fake datetime.now()!
         "detail": detail,
         "full_detail": detail,
         "base_loc_ne": base_loc_ne,
         "base_loc_en": base_loc_en,
+        "forced_cat": forced_cat,
     }
+    if bs_year is not None:
+        item["bs_year"] = bs_year
+    return item
 
 
 def fetch_ecn():
@@ -496,7 +646,7 @@ def fetch_ecn():
                     if not link or not str(link).startswith("http"):
                         link = f"https://election.gov.np/np/{ep}"
                     dt = item.get("created_at") or item.get("updated_at") or ""
-                    it = make_seed_item("ecn", label_en, label_ne, title, link, dt, "", "निर्वाचन आयोग नेपाल", "Election Commission Nepal")
+                    it = make_seed_item("ecn", label_en, label_ne, title, link, dt, "", "निर्वाचन आयोग नेपाल", "Election Commission Nepal", forced_cat=True)
                     if it:
                         out.append(it)
         except Exception:
@@ -511,12 +661,11 @@ def fetch_gov_portal(cfg):
     cat, src_en, src_ne, site_url, kw_re, loc_ne, loc_en = cfg
     out = []
     try:
-        r = requests.get(site_url, timeout=8, verify=False, headers=UA)
+        r = requests.get(site_url, timeout=10, verify=False, headers=UA)
         if r.ok:
             if not r.encoding or r.encoding.lower() == "iso-8859-1":
                 r.encoding = r.apparent_encoding or "utf-8"
             seen = set()
-            today = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M")
             sp = BeautifulSoup(r.text, "html.parser")
             for a in sp.select("a[href]"):
                 href = (a.get("href") or "").strip()
@@ -526,18 +675,21 @@ def fetch_gov_portal(cfg):
                 full_url = urljoin(site_url, href)
                 if len(clean) >= 16 and full_url not in seen:
                     seen.add(full_url)
-                    it = make_seed_item(cat, src_en, src_ne, clean, full_url, today, "", loc_ne, loc_en)
+                    # Do NOT stamp fake today's date! Let fetch_full_page_details extract real date or leave empty.
+                    it = make_seed_item(cat, src_en, src_ne, clean, full_url, "", "", loc_ne, loc_en, forced_cat=True)
                     if it:
                         out.append(it)
                     if len(seen) >= 8:
                         break
-    except Exception:
-        pass
+        else:
+            print(f"  [WARN] Portal {src_en}: HTTP {r.status_code}")
+    except Exception as e:
+        print(f"  [WARN] Portal {src_en}: {type(e).__name__}: {str(e)[:60]}")
     return out
 
 
 CIVIC_OR_PARTY_KW = re.compile(
-    r"नगरपालिका|गाउँपालिका|महानगर|उपमहानगर|वडा|प्रदेश|निर्वाचन|मन्त्रिपरिषद्|संसद्|स्थानीय|आयोग|बोलपत्र|बजेट|शिलान्यास|उद्घाटन|कांग्रेस|एमाले|माओवादी|रास्वपा|राप्रपा|जसपा|जनमत|लोसपा|समाजवादी|उन्मुक्ति|नेमकिपा|जनमोर्चा|नेप्से|सेयर|राष्ट्र बैंक|रेमिट्यान्स|अर्थतन्त्र|राजस्व|नेपाल प्रहरी|नेपाली सेना|सशस्त्र प्रहरी|साइबर ब्युरो|गृह मन्त्रालय|अख्तियार|प्रहरी|सुरक्षा|municipality|ward|province|election|nepse|economy|police|army|cyber|security",
+    r"नगरपालिका|गाउँपालिका|महानगर|उपमहानगर|वडा|प्रदेश|निर्वाचन|मन्त्रिपरिषद्|संसद्|स्थानीय|आयोग|बोलपत्र|बजेट|शिलान्यास|उद्घाटन|कांग्रेस|एमाले|माओवादी|रास्वपा|राप्रपा|जसपा|जनमत|लोसपा|समाजवादी|उन्मुक्ति|नेमकिपा|जनमोर्चा|नेप्से|सेयर|राष्ट्र बैंक|रेमिट्यान्स|अर्थतन्त्र|राजस्व|नेपाल प्रहरी|नेपाली सेना|सशस्त्र प्रहरी|साइबर ब्युरो|गृह मन्त्रालय|अख्तियार|प्रहरी|सुरक्षा|पक्राउ|भ्रष्टाचार|अदालत|विपद्|आगलागी|बजार अनुगमन|municipality|ward|province|election|nepse|economy|police|army|cyber|security|arrest|cabinet|parliament",
     re.I,
 )
 
@@ -546,41 +698,39 @@ def fetch_rss(cfg):
     src_en, src_ne, rss_url, force_keep, forced_cat = cfg
     out = []
     try:
-        r = requests.get(rss_url, timeout=9, headers=UA)
-        if r.ok:
-            root = ET.fromstring(r.content)
-            for item in root.findall(".//item")[:28]:
-                title = clean_text(item.findtext("title") or "")
-                link = (item.findtext("link") or "").strip()
-                pub = (item.findtext("pubDate") or "").strip()
-                desc = clean_text(item.findtext("description") or "")
-                if IRRELEVANT_EXCLUDE_RE.search(title) or IRRELEVANT_EXCLUDE_RE.search(desc):
-                    continue
-                if not force_keep and not (CIVIC_OR_PARTY_KW.search(title) or CIVIC_OR_PARTY_KW.search(desc)):
-                    continue
-                cat = forced_cat
-                if not cat:
-                    p_ne, _ = match_party(title)
-                    cat = "ecn" if re.search(r"निर्वाचन आयोग|मतदाता|election commission", title, re.I) else (
-                        "security" if re.search(r"नेपाल प्रहरी|नेपाली सेना|सशस्त्र प्रहरी|ट्राफिक प्रहरी|साइबर ब्युरो|गृह मन्त्रालय|अख्तियार|सीडीओ|सेबोन|प्रहरी|सेना|सुरक्षा|police|army|apf|ciaa|cyber|sebon|security", title, re.I) else (
-                        "local" if re.search(r"नगरपालिका|गाउँपालिका|महानगर|उपमहानगर|वडा|स्थानीय|ward|municipality", title, re.I) else (
-                        "party" if p_ne else (
-                        "aarthik" if re.search(r"नेप्से|सेयर|शेयर|आइपिओ|राष्ट्र बैंक|बैंक|ब्याज|रेमिट्यान्स|अर्थतन्त्र|बजेट|कर|राजस्व|सुनचाँदी|nepse|economy|bank|budget", title, re.I) else (
-                        "province" if re.search(r"प्रदेश|मुख्यमन्त्री|province", title, re.I) else "gov"
-                    )))))
-                g_src = ""
-                if ("Feed" in src_en or "लाइभ" in src_ne or "दल" in src_ne) and " - " in title:
-                    parts = title.rsplit(" - ", 1)
-                    if len(parts) == 2 and len(parts[1]) <= 40:
-                        title = parts[0].strip()
-                        g_src = parts[1].strip()
-                s_en = f"{g_src} ({src_en})" if g_src else src_en
-                s_ne = f"{g_src} ({src_ne})" if g_src else src_ne
-                it = make_seed_item(cat, s_en, s_ne, title, link, pub, desc)
-                if it:
-                    out.append(it)
-    except Exception:
-        pass
+        r = requests.get(rss_url, timeout=10, verify=False, headers=UA)
+        if not r.ok:
+            print(f"  [WARN] RSS {src_en}: HTTP {r.status_code}")
+            return out
+        # Strip leading BOM / whitespace (fixes DCNepal & similar feeds!)
+        xml_bytes = r.content.lstrip(b"\xef\xbb\xbf \t\r\n")
+        root = ET.fromstring(xml_bytes)
+        items = root.findall(".//item")
+        for item in items[:28]:
+            title = clean_text(item.findtext("title") or "")
+            link = (item.findtext("link") or "").strip()
+            pub = (item.findtext("pubDate") or "").strip()
+            desc = clean_text(item.findtext("description") or "")
+            if IRRELEVANT_EXCLUDE_RE.search(title) or IRRELEVANT_EXCLUDE_RE.search(desc):
+                continue
+            if not force_keep and not (CIVIC_OR_PARTY_KW.search(title) or CIVIC_OR_PARTY_KW.search(desc)):
+                continue
+            cat = forced_cat or infer_category(title, desc)
+            g_src = ""
+            if ("Feed" in src_en or "लाइभ" in src_ne or "दल" in src_ne) and " - " in title:
+                parts = title.rsplit(" - ", 1)
+                if len(parts) == 2 and len(parts[1]) <= 40:
+                    title = parts[0].strip()
+                    g_src = parts[1].strip()
+            if BLOCKED_FOREIGN_SOURCES_RE.search(g_src):
+                continue
+            s_en = f"{g_src} ({src_en})" if g_src else src_en
+            s_ne = f"{g_src} ({src_ne})" if g_src else src_ne
+            it = make_seed_item(cat, s_en, s_ne, title, link, pub, desc, forced_cat=bool(forced_cat))
+            if it:
+                out.append(it)
+    except Exception as e:
+        print(f"  [WARN] RSS {src_en}: {type(e).__name__}: {str(e)[:60]}")
     return out
 
 
@@ -592,49 +742,47 @@ def main():
         ("security", "Nepal Police Cyber Bureau", "साइबर ब्युरो (Cyber Bureau)", "https://cyberbureau.nepalpolice.gov.np/", r"(?:notice|news|press|alert|content|bulletin).+", "नेपाल प्रहरी साइबर ब्युरो", "Nepal Police Cyber Bureau"),
         ("security", "Nepal Army", "नेपाली सेना (Nepal Army)", "https://www.nepalarmy.mil.np/", r"(?:notice|news|press|vacancy|article|content).+", "नेपाली सेना", "Nepal Army"),
         ("security", "Armed Police Force (APF)", "सशस्त्र प्रहरी बल (APF)", "https://www.apf.gov.np/", r"(?:notice|news|press|tender|content).+", "सशस्त्र प्रहरी बल (APF)", "Armed Police Force (APF)"),
-        ("security", "NCSC Nepal (National CERT)", "राष्ट्रिय साइबर सुरक्षा केन्द्र (NCSC)", "https://www.ncsc.gov.np/", r"(?:advisory|alert|notice|news|content).+", "NCSC नेपाल", "NCSC Nepal"),
-        ("security", "Ministry of Home Affairs (MoHA)", "गृह मन्त्रालय (MoHA)", "https://moha.gov.np/", r"(?:notice|news|press|suchana|content).+", "गृह मन्त्रालय", "Ministry of Home Affairs"),
-        ("security", "CIAA (Anti-Corruption)", "अख्तियार दुरुपयोग अनुसन्धान आयोग", "https://ciaa.gov.np/", r"(?:press|news|notice|content).+", "अख्तियार (CIAA)", "CIAA Nepal"),
+        ("security", "NCSC Nepal (National CERT)", "राष्ट्रिय साइबर सुरक्षा केन्द्र (NCSC)", "https://www.ncsc.gov.np/", r"/content/[0-9]+", "NCSC नेपाल", "NCSC Nepal"),
         ("province", "Koshi Province Portal", "कोशी प्रदेश सरकार", "https://koshi.gov.np/", r"/notices/[0-9]+", "कोशी प्रदेश", "Koshi Province"),
-        ("province", "Madhesh Province Portal", "मधेश प्रदेश सरकार", "https://madhesh.gov.np/", r"(?:notice|news|suchana|press)/.+", "मधेश प्रदेश", "Madhesh Province"),
-        ("local", "Kathmandu Metro", "काठमाडौँ महानगरपालिका", "https://kathmandu.gov.np/", r"(?:content/|notice|news|suchana|press)/.+", "काठमाडौँ महानगरपालिका", "Kathmandu Metro"),
-        ("local", "Lalitpur Metro", "ललितपुर महानगरपालिका", "https://lmc.gov.np/", r"(?:content/|notice|news|suchana|press)/.+", "ललितपुर महानगरपालिका", "Lalitpur Metro"),
-        ("local", "Pokhara Metro", "पोखरा महानगरपालिका", "https://pokharamun.gov.np/", r"(?:content/|notice|news|suchana|press)/.+", "पोखरा महानगरपालिका", "Pokhara Metro"),
         ("local", "Biratnagar Metro", "विराटनगर महानगरपालिका", "https://biratnagarmun.gov.np/", r"(?:notice|news|suchana|press).+", "विराटनगर महानगरपालिका", "Biratnagar Metro"),
         ("local", "Birgunj Metro", "वीरगञ्ज महानगरपालिका", "https://birgunjmun.gov.np/", r"(?:notice|news|suchana|press).+", "वीरगञ्ज महानगरपालिका", "Birgunj Metro"),
         ("party", "Nepali Congress Portal", "नेपाली कांग्रेस पोर्टल", "https://nepalicongress.org/", r"(?:news|notice|press|post|article)/.+", "नेपाली कांग्रेस", "Nepali Congress"),
-        ("party", "RSP Portal", "राष्ट्रिय स्वतन्त्र पार्टी (रास्वपा)", "https://rspnepal.org/", r"(?:news|notice|press|post|article|updates)/.+", "राष्ट्रिय स्वतन्त्र पार्टी (रास्वपा)", "Rastriya Swatantra Party (RSP)"),
     ]
 
     rss_sources = [
-        # 753 Municipalities, Wards, Works, Tenders, 7 Provinces, ECN
-        ("Nagarpalika Live Feed", "नगरपालिका/गाउँपालिका लाइभ", "https://news.google.com/rss/search?q=%E0%A4%A8%E0%A4%97%E0%A4%B0%E0%A4%AA%E0%A4%BE%E0%A4%B2%E0%A4%BF%E0%A4%95%E0%A4%BE+OR+%E0%A4%97%E0%A4%BE%E0%A4%89%E0%A4%81%E0%A4%AA%E0%A4%BE%E0%A4%B2%E0%A4%BF%E0%A4%95%E0%A4%BE+OR+%E0%A4%AE%E0%A4%B9%E0%A4%BE%E0%A4%A8%E0%A4%97%E0%A4%B0+Nepal&hl=ne&gl=NP&ceid=NP:ne", True, "local"),
-        ("Ward Notices & Works Feed", "वडा नं. सूचना र काम", "https://news.google.com/rss/search?q=%22%E0%A4%B5%E0%A4%A1%E0%A4%BE+%E0%A4%A8%E0%A4%82%22+OR+%22%E0%A4%B5%E0%A4%A1%E0%A4%BE+%E0%A4%95%E0%A4%BE%E0%A4%B0%E0%A5%8D%E0%A4%AF%E0%A4%BE%E0%A4%B2%E0%A4%AF%22+OR+%E0%A4%AC%E0%A5%8B%E0%A4%B2%E0%A4%AA%E0%A4%A4%E0%A5%8D%E0%A4%B0+%E0%A4%B8%E0%A5%8D%E0%A4%A5%E0%A4%BE%E0%A4%A8%E0%A5%80%E0%A4%AF+%E0%A4%A4%E0%A4%B9&hl=ne&gl=NP&ceid=NP:ne", True, "local"),
-        ("Province Gov Feed", "७ प्रदेश सरकार गतिविधि", "https://news.google.com/rss/search?q=%E0%A4%AA%E0%A5%8D%E0%A4%B0%E0%A4%A6%E0%A5%87%E0%A4%B6+%E0%A4%B8%E0%A4%B0%E0%A4%95%E0%A4%BE%E0%A4%B0+OR+%E0%A4%AE%E0%A5%81%E0%A4%96%E0%A5%8D%E0%A4%AF%E0%A4%AE%E0%A4%A8%E0%A5%8D%E0%A4%A4%E0%A5%8D%E0%A4%B0%E0%A5%80+Nepal&hl=ne&gl=NP&ceid=NP:ne", True, "province"),
-        ("Election Commission News", "निर्वाचन आयोग समाचार", "https://news.google.com/rss/search?q=%E0%A4%A8%E0%A4%BF%E0%A4%B0%E0%A5%8D%E0%A4%B5%E0%A4%BE%E0%A4%9A%E0%A4%A8+%E0%A4%86%E0%A4%AF%E0%A5%8B%E0%A4%97+OR+%E0%A4%AE%E0%A4%A4%E0%A4%A6%E0%A4%BE%E0%A4%A4%E0%A4%BE+%E0%A4%A8%E0%A4%BE%E0%A4%AE%E0%A4%BE%E0%A4%B5%E0%A4%B2%E0%A5%80+Nepal&hl=ne&gl=NP&ceid=NP:ne", True, "ecn"),
+        # Reliable Google News queries (parenthesized so Nepal applies to EVERY term!)
+        ("Nagarpalika Live Feed", "नगरपालिका/गाउँपालिका लाइभ", "https://news.google.com/rss/search?q=Nepal+%28municipality+OR+metropolitan+OR+mayor+OR+ward+OR+%22local+government%22%29&hl=en-US&gl=US&ceid=US:en", True, "local"),
+        ("Nepal Gov & Civic Live", "नेपाल सरकार र नागरिक सेवा", "https://news.google.com/rss/search?q=Nepal+%28government+OR+cabinet+OR+%22election+commission%22+OR+police+OR+parliament%29&hl=en-US&gl=US&ceid=US:en", False, ""),
         ("Aarthik & NEPSE Feed", "नेपाल आर्थिक / नेप्से सारांश", "https://news.google.com/rss/search?q=%E0%A4%85%E0%A4%B0%E0%A5%8D%E0%A4%A5%E0%A4%A4%E0%A4%A8%E0%A5%8D%E0%A4%A4%E0%A5%8D%E0%A4%B0+OR+%E0%A4%A8%E0%A5%87%E0%A4%AA%E0%A5%8D%E0%A4%B8%E0%A5%87+OR+%E0%A4%B0%E0%A4%BE%E0%A4%B7%E0%A5%8D%E0%A4%9F%E0%A5%8D%E0%A4%B0+%E0%A4%AC%E0%A5%88%E0%A4%82%E0%A4%95+OR+%E0%A4%AC%E0%A4%9C%E0%A5%87%E0%A4%9F+Nepal&hl=ne&gl=NP&ceid=NP:ne", True, "aarthik"),
-        ("Bizmandu Aarthik", "बिजमाण्डू (आर्थिक)", "https://www.bizmandu.com/feed", True, "aarthik"),
-        ("Arthasarokar Aarthik", "अर्थसरोकार (आर्थिक)", "https://www.arthasarokar.com/feed", True, "aarthik"),
-        # Nepal Security: Nepal Police, Nepal Army, APF, Cyber Bureau, MoHA, CIAA
-        ("Nepal Police & Cyber Feed", "नेपाल प्रहरी र साइबर ब्युरो", "https://news.google.com/rss/search?q=%22%E0%A4%A8%E0%A5%87%E0%A4%AA%E0%A4%BE%E0%A4%B2+%E0%A4%AA%E0%A5%8D%E0%A4%B0%E0%A4%B9%E0%A4%B0%E0%A5%80%22+OR+%22%E0%A4%B8%E0%A4%BE%E0%A4%87%E0%A4%AC%E0%A4%B0+%E0%A4%AC%E0%A5%8D%E0%A4%AF%E0%A5%81%E0%A4%B0%E0%A5%8B%22+OR+%22%E0%A4%9F%E0%A5%8D%E0%A4%B0%E0%A4%BE%E0%A4%AB%E0%A4%BF%E0%A4%95+%E0%A4%AA%E0%A5%8D%E0%A4%B0%E0%A4%B9%E0%A4%B0%E0%A5%80%22+Nepal&hl=ne&gl=NP&ceid=NP:ne", True, "security"),
-        ("Nepal Army & APF Security Feed", "नेपाली सेना र सशस्त्र प्रहरी (APF)", "https://news.google.com/rss/search?q=%22%E0%A4%A8%E0%A5%87%E0%A4%AA%E0%A4%BE%E0%A4%B2%E0%A5%80+%E0%A4%B8%E0%A5%87%E0%A4%A8%E0%A4%BE%22+OR+%22%E0%A4%B8%E0%A4%B6%E0%A4%B8%E0%A5%8D%E0%A4%A4%E0%A5%8D%E0%A4%B0+%E0%A4%AA%E0%A5%8D%E0%A4%B0%E0%A4%B9%E0%A4%B0%E0%A5%80%22+OR+%22%E0%A4%97%E0%A5%83%E0%A4%B9+%E0%A4%AE%E0%A4%A8%E0%A5%8D%E0%A4%A4%E0%A5%8D%E0%A4%B0%E0%A4%BE%E0%A4%B2%E0%A4%AF%22+Nepal&hl=ne&gl=NP&ceid=NP:ne", True, "security"),
-        ("CIAA & National Security Feed", "अख्तियार र राष्ट्रिय सुरक्षा", "https://news.google.com/rss/search?q=%E0%A4%85%E0%A4%96%E0%A5%8D%E0%A4%A4%E0%A4%BF%E0%A4%AF%E0%A4%BE%E0%A4%B0+OR+%22%E0%A4%B8%E0%A4%BE%E0%A4%87%E0%A4%AC%E0%A4%B0+%E0%A4%B8%E0%A5%81%E0%A4%B0%E0%A4%95%E0%A5%8D%E0%A4%B7%E0%A4%BE%22+OR+%22%E0%A4%B0%E0%A4%BE%E0%A4%B7%E0%A5%8D%E0%A4%9F%E0%A5%8D%E0%A4%B0%E0%A4%BF%E0%A4%AF+%E0%A4%B8%E0%A5%81%E0%A4%B0%E0%A4%95%E0%A5%8D%E0%A4%B7%E0%A4%BE%22+Nepal&hl=ne&gl=NP&ceid=NP:ne", True, "security"),
-        # All Political Parties Live Updates
         ("Parties Feed (NC / UML / Maoist)", "राजनीतिक दल अपडेट (कांग्रेस/एमाले/माओवादी)", "https://news.google.com/rss/search?q=%E0%A4%A8%E0%A5%87%E0%A4%AA%E0%A4%BE%E0%A4%B2%E0%A5%80+%E0%A4%95%E0%A4%BE%E0%A4%82%E0%A4%97%E0%A5%8D%E0%A4%B0%E0%A5%87%E0%A4%B8+OR+%E0%A4%8F%E0%A4%AE%E0%A4%BE%E0%A4%B2%E0%A5%87+OR+%E0%A4%AE%E0%A4%BE%E0%A4%93%E0%A4%B5%E0%A4%BE%E0%A4%A6%E0%A5%80+Nepal&hl=ne&gl=NP&ceid=NP:ne", True, "party"),
         ("Parties Feed (RSP / RPP / JSP / US)", "राजनीतिक दल अपडेट (रास्वपा/राप्रपा/जसपा/समाजवादी)", "https://news.google.com/rss/search?q=%E0%A4%B0%E0%A4%BE%E0%A4%B8%E0%A5%8D%E0%A4%B5%E0%A4%AA%E0%A4%BE+OR+%E0%A4%B0%E0%A4%BE%E0%A4%AA%E0%A5%8D%E0%A4%B0%E0%A4%AA%E0%A4%BE+OR+%E0%A4%9C%E0%A4%B8%E0%A4%AA%E0%A4%BE+OR+%E0%A4%8F%E0%A4%95%E0%A5%80%E0%A4%95%E0%A5%83%E0%A4%A4+%E0%A4%B8%E0%A4%AE%E0%A4%BE%E0%A4%9C%E0%A4%B5%E0%A4%BE%E0%A4%A6%E0%A5%80&hl=ne&gl=NP&ceid=NP:ne", True, "party"),
-        ("Parties Feed (Janamat / LSP / NUP / Other)", "राजनीतिक दल अपडेट (जनमत/लोसपा/नागरिक उन्मुक्ति/अन्य)", "https://news.google.com/rss/search?q=%E0%A4%9C%E0%A4%A8%E0%A4%AE%E0%A4%A4+%E0%A4%AA%E0%A4%BE%E0%A4%B0%E0%A5%8D%E0%A4%9F%E0%A5%80+OR+%E0%A4%B2%E0%A5%8B%E0%A4%B8%E0%A4%AA%E0%A4%BE+OR+%E0%A4%A8%E0%A4%BE%E0%A4%97%E0%A4%B0%E0%A4%BF%E0%A4%95+%E0%A4%89%E0%A4%A8%E0%A5%8D%E0%A4%AE%E0%A5%81%E0%A4%95%E0%A5%8D%E0%A4%A4%E0%A4%BF+OR+%E0%A4%A8%E0%A5%87%E0%A4%AE%E0%A4%95%E0%A4%BF%E0%A4%AA%E0%A4%BE+OR+%E0%A4%9C%E0%A4%A8%E0%A4%AE%E0%A5%8B%E0%A4%B0%E0%A5%8D%E0%A4%9A%E0%A4%BE&hl=ne&gl=NP&ceid=NP:ne", True, "party"),
-        # Direct Nepali News Portals (full HTML article bodies fetched below!)
+        # Verified Direct Aarthik RSS Portals
+        ("Bizmandu Aarthik", "बिजमाण्डू (आर्थिक)", "https://www.bizmandu.com/feed", True, "aarthik"),
+        ("Arthasarokar Aarthik", "अर्थसरोकार (आर्थिक)", "https://www.arthasarokar.com/feed", True, "aarthik"),
+        ("Clickmandu", "क्लिकमाण्डू (आर्थिक)", "https://clickmandu.com/feed", True, ""),
+        # Verified Direct Nepali News Portals (Kantipur/Nagarik removed — HTTP 404; ImageKhabar/Shilapatra/NepalKhabar/Baahrakhari/etc. added!)
         ("Onlinekhabar", "अनलाइनखबर", "https://www.onlinekhabar.com/feed", False, ""),
         ("Gorkhapatra", "गोरखापत्र", "https://gorkhapatraonline.com/rss", False, ""),
         ("Setopati", "सेतोपाटी", "https://www.setopati.com/feed", False, ""),
         ("Ratopati", "रातोपाटी", "https://www.ratopati.com/feed", False, ""),
         ("Khabarhub", "खबरहब", "https://www.khabarhub.com/feed", False, ""),
+        ("Baahrakhari", "बाह्रखरी", "https://baahrakhari.com/feed", False, ""),
+        ("Deshsanchar", "देशसञ्चार", "https://www.deshsanchar.com/feed", False, ""),
+        ("NepalKhabar", "नेपालखबर", "https://www.nepalkhabar.com/feed", False, ""),
+        ("ImageKhabar", "इमेजखबर", "https://www.imagekhabar.com/feed", False, ""),
+        ("Shilapatra", "शिलापत्र", "https://shilapatra.com/feed", False, ""),
+        ("HimalKhabar", "हिमालखबर", "https://www.himalkhabar.com/feed", False, ""),
+        ("Ujyaalo Online", "उज्यालो अनलाइन", "https://ujyaaloonline.com/feed", False, ""),
+        ("DCNepal", "डीसीनेपाल", "https://www.dcnepal.com/feed", False, ""),
         ("Annapurna Post", "अन्नपूर्ण पोस्ट", "https://annapurnapost.com/rss/", False, ""),
-        ("Nagarik News", "नागरिक न्यूज", "https://nagariknews.nagariknetwork.com/feed", False, ""),
-        ("Kantipur", "कान्तिपुर", "https://ekantipur.com/rss", False, ""),
         ("Makalukhabar", "मकालुखबर", "https://www.makalukhabar.com/feed", False, ""),
+        ("TechPana", "टेकपाना", "https://www.techpana.com/feed", False, ""),
+        ("Kathmandu Post", "काठमाडौँ पोस्ट", "https://kathmandupost.com/rss", False, ""),
+        ("Onlinekhabar EN", "अनलाइनखबर (EN)", "https://english.onlinekhabar.com/feed", False, ""),
+        ("Rising Nepal", "राइजिङ नेपाल", "https://risingnepaldaily.com/rss", False, ""),
     ]
 
+    now_ts = datetime.now(timezone.utc).timestamp()
     all_items = []
     with ThreadPoolExecutor(max_workers=14) as pool:
         futures = [pool.submit(fetch_ecn)]
@@ -648,13 +796,18 @@ def main():
             except Exception:
                 pass
 
-    all_items.sort(key=lambda x: x.get("ts", 0), reverse=True)
+    # Filter out stale/old-year items BEFORE deduplicating & capping
+    fresh_items = [it for it in all_items if not is_stale_item(it, now_ts)]
+    dropped_stale = len(all_items) - len(fresh_items)
+    # Sort dated items strictly newest-first; undated items (ts=0) go AFTER dated ones
+    fresh_items.sort(key=lambda x: (1 if x.get("ts", 0) > 0 else 0, x.get("ts", 0)), reverse=True)
+
     deduped = []
     seen_titles = set()
     seen_urls = set()
     cat_counts = {}
-    cat_caps = {"local": 75, "security": 40, "ecn": 30, "province": 25, "gov": 30, "party": 50, "aarthik": 45}
-    for it in all_items:
+    cat_caps = {"local": 45, "security": 40, "ecn": 25, "province": 25, "gov": 35, "party": 45, "aarthik": 45}
+    for it in fresh_items:
         nt = re.sub(r"\W+", "", it["title"].lower())[:80]
         if not nt or nt in seen_titles or (it["url"] and it["url"] in seen_urls):
             continue
@@ -665,27 +818,38 @@ def main():
         if it["url"]:
             seen_urls.add(it["url"])
         cat_counts[c] = cat_counts.get(c, 0) + 1
-        it.pop("ts", None)
         deduped.append(it)
-        if len(deduped) >= 230:
+        if len(deduped) >= 220:
             break
 
     if not deduped:
         print("WARN: 0 notices fetched (offline or unreachable); keeping existing nepal-gov-notices.json/.js")
         return
 
-    # Visit all non-Google-News portal/news/PDF URLs concurrently to extract FULL article text, PDF text & Ward Nos!
+    # Visit all non-Google-News portal/news/PDF URLs concurrently to extract FULL article text, PDF text, real dates & Ward Nos!
     enriched = []
     with ThreadPoolExecutor(max_workers=18) as pool:
         futs = [pool.submit(fetch_full_page_details, it) for it in deduped]
         for fut in futs:
             try:
-                enriched.append(re_enrich_after_visit(fut.result()))
+                item = re_enrich_after_visit(fut.result())
+                if not is_stale_item(item, now_ts):
+                    enriched.append(item)
             except Exception:
                 pass
 
+    # Re-sort strictly newest-first after visiting pages (since meta/JSON-LD dates were discovered!)
+    enriched.sort(key=lambda x: (1 if x.get("ts", 0) > 0 else 0, x.get("ts", 0)), reverse=True)
+    final_counts = {}
+    for x in enriched:
+        x.pop("ts", None)
+        x.pop("bs_year", None)
+        c = x.get("cat", "gov")
+        final_counts[c] = final_counts.get(c, 0) + 1
+
     ward_count = sum(1 for x in enriched if x.get("ward_ne"))
     pdf_count = sum(1 for x in enriched if x.get("pdf_url"))
+    dated_count = sum(1 for x in enriched if x.get("date"))
     out = {
         "updated_at": datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC"),
         "count": len(enriched),
@@ -694,7 +858,7 @@ def main():
     out_json = json.dumps(out, ensure_ascii=False, indent=2)
     (BASE_DIR / "nepal-gov-notices.json").write_text(out_json, encoding="utf-8")
     (BASE_DIR / "nepal-gov-notices.js").write_text("window.NEPAL_GOV_NOTICES = " + out_json + ";\n", encoding="utf-8")
-    print(f"Saved nepal-gov-notices.json & .js -> {len(enriched)} items | wards={ward_count} | pdfs={pdf_count} | counts={cat_counts}")
+    print(f"Saved nepal-gov-notices.json & .js -> {len(enriched)} items (dropped_stale={dropped_stale}, dated={dated_count}) | wards={ward_count} | pdfs={pdf_count} | counts={final_counts}")
 
 
 if __name__ == "__main__":

@@ -2148,10 +2148,10 @@
           <h2 data-lang-block="en">Updates &amp; More — Live Nepal News</h2>
         </div>
         <p class="section-sub" data-lang-block="ne">
-          नेपालका २२ प्रमुख लाइभ RSS फिड र ३८ समाचार पोर्टलहरूबाट ताजा समाचार तथा अपडेटहरू स्वचालित रूपमा यहाँ प्राप्त हुन्छन्।
+          नेपालका २४ प्रमुख लाइभ RSS फिड र ३८ समाचार पोर्टलहरूबाट ताजा समाचार तथा अपडेटहरू स्वचालित रूपमा यहाँ प्राप्त हुन्छन्।
         </p>
         <p class="section-sub" data-lang-block="en">
-          Live news and updates from 22 verified Nepali RSS feeds and 38 major portals automatically refresh here.
+          Live news and updates from 24 verified Nepali RSS feeds and 38 major portals automatically refresh here.
         </p>
       </div>
 
@@ -3522,6 +3522,7 @@
     </div>
   </div>
 
+  <script src="./nepal-gov-notices.js"></script>
   <script>
     // Language Switcher (Nepali / English)
     const btnNe = document.getElementById('btnNe');
@@ -3794,16 +3795,17 @@
 
     setInterval(applyCondolenceExpiry, 60000);
 
-    // 24 Hours Live Nepal News Aggregator (22 verified live RSS feeds)
+    // 24 Hours Live Nepal News Aggregator (verified live RSS feeds)
     const NEPAL_FEEDS = [
       { name: 'Gorkhapatra', group: 'Gorkhapatra', rss: 'https://gorkhapatraonline.com/rss' },
       { name: 'Onlinekhabar', group: 'Onlinekhabar', rss: 'https://www.onlinekhabar.com/feed' },
       { name: 'Setopati', group: 'Setopati', rss: 'https://www.setopati.com/feed' },
       { name: 'Ratopati', group: 'Ratopati', rss: 'https://www.ratopati.com/feed' },
-      { name: 'Naya Patrika', group: 'Newspapers', rss: 'https://www.nayapatrikadaily.com/feed' },
+      { name: 'Shilapatra', group: 'Newspapers', rss: 'https://shilapatra.com/feed' },
       { name: 'HimalKhabar', group: 'Newspapers', rss: 'https://www.himalkhabar.com/feed' },
       { name: 'NepalKhabar', group: 'Newspapers', rss: 'https://www.nepalkhabar.com/feed' },
       { name: 'Khabarhub', group: 'Digital', rss: 'https://www.khabarhub.com/feed' },
+      { name: 'ImageKhabar', group: 'Digital', rss: 'https://www.imagekhabar.com/feed' },
       { name: 'Baahrakhari', group: 'Digital', rss: 'https://baahrakhari.com/feed' },
       { name: 'Deshsanchar', group: 'Digital', rss: 'https://www.deshsanchar.com/feed' },
       { name: 'Ujyaalo Online', group: 'Digital', rss: 'https://ujyaaloonline.com/feed' },
@@ -3811,6 +3813,7 @@
       { name: 'Kendrabindu', group: 'Digital', rss: 'https://www.kendrabindu.com/feed' },
       { name: 'DCNepal', group: 'Digital', rss: 'https://www.dcnepal.com/feed' },
       { name: 'Bizmandu', group: 'BizTechSports', rss: 'https://www.bizmandu.com/feed' },
+      { name: 'Clickmandu', group: 'BizTechSports', rss: 'https://clickmandu.com/feed' },
       { name: 'Arthasarokar', group: 'BizTechSports', rss: 'https://www.arthasarokar.com/feed' },
       { name: 'Nepal Aarthik Live', group: 'BizTechSports', rss: 'https://news.google.com/rss/search?q=%E0%A4%85%E0%A4%B0%E0%A5%8D%E0%A4%A5%E0%A4%A4%E0%A4%A8%E0%A5%8D%E0%A4%A4%E0%A5%8D%E0%A4%B0+OR+%E0%A4%A8%E0%A5%87%E0%A4%AA%E0%A5%8D%E0%A4%B8%E0%A5%87+OR+%E0%A4%B0%E0%A4%BE%E0%A4%B7%E0%A5%8D%E0%A4%9F%E0%A5%8D%E0%A4%B0+%E0%A4%AC%E0%A5%88%E0%A4%82%E0%A4%95+OR+%E0%A4%AC%E0%A4%9C%E0%A5%87%E0%A4%9F+OR+%E0%A4%B8%E0%A5%87%E0%A4%AF%E0%A4%B0+%E0%A4%AC%E0%A4%9C%E0%A4%BE%E0%A4%B0+OR+%E0%A4%B0%E0%A5%87%E0%A4%AE%E0%A4%BF%E0%A4%9F%E0%A5%8D%E0%A4%AF%E0%A4%BE%E0%A4%A8%E0%A5%8D%E0%A4%B8+Nepal&hl=ne&gl=NP&ceid=NP:ne' },
       { name: 'TechPana', group: 'BizTechSports', rss: 'https://www.techpana.com/feed' },
@@ -3820,9 +3823,9 @@
       { name: 'Rising Nepal', group: 'English', rss: 'https://risingnepaldaily.com/rss' }
     ];
 
-    const NEWS_CACHE_KEY = 'np_nepal_updates_cache_v4';
-    const REFRESH_INTERVAL_SEC = 60;
-    const IRRELEVANT_NEWS_RE = /राशिफल|पञ्चाङ्ग|ज्योतिष|फिल्म|चलचित्र|अभिनेत्री|अभिनेता|बलिउड|हलिउड|गीत|म्युजिक|ट्रेलर|आदिपुरुष|बिग बोस|क्रिकेट|फुटबल|आइपिएल|\bipl\b|प्रिमियर लिग|बार्सिलोना|रियल मड्रिड|म्यानचेस्टर|चेल्सी|मेस्सी|रोन्डाल्डो|कोहली|घाना|बेलायत|लन्डन|युक्रेन|इजरायल|गाजा|रूस|पुटिन|ट्रम्प|horoscope|astrology|bollywood|hollywood|cricket|football|celebrity|viral video/i;
+    const NEWS_CACHE_KEY = 'np_nepal_updates_cache_v5';
+    const REFRESH_INTERVAL_SEC = 300;
+    const IRRELEVANT_NEWS_RE = /राशिफल|पञ्चाङ्ग|ज्योतिष|फिल्म|चलचित्र|अभिनेत्री|अभिनेता|बलिउड|हलिउड|गीत|म्युजिक|ट्रेलर|आदिपुरुष|बिग बोस|क्रिकेट|फुटबल|आइपिएल|\bipl\b|प्रिमियर लिग|बार्सिलोना|रियल मड्रिड|म्यानचेस्टर|चेल्सी|मेस्सी|रोन्डाल्डो|कोहली|आइसिसी|विश्वकप|क्वालिफायर|प्लेअफ|नेपाल प्रिमियर लिग|घाना|बेलायत|लन्डन|युक्रेन|इजरायल|गाजा|रूस|पुटिन|ट्रम्प|horoscope|astrology|bollywood|hollywood|cricket|football|celebrity|viral video/i;
     const AARTHIK_RE = /अर्थ|आर्थिक|बजेट|नेप्से|सेयर|शेयर|आईपीओ|आइपिओ|बैंक|राष्ट्र बैंक|ब्याज|कर्जा|राजस्व|कर|रेमिट्यान्स|व्यापार|उद्योग|जलविद्युत|ऊर्जा|सुन|चाँदी|मूल्य|डलर|लगानी|पुँजी|सेबोन|वित्तीय|मुद्रास्फीति|महँगी|मन्दी|अर्थमन्त्री|nepse|ipo|bank|nrb|budget|tax|remittance|economy|economic|business|share market|finance|sebon|hydropower|inflation|trade/i;
     const nepalNewsGrid = document.getElementById('nepalNewsGrid');
     const aarthikNewsGrid = document.getElementById('aarthikNewsGrid');
@@ -3952,46 +3955,113 @@
       return exact ? `${exact} • ${rel}` : rel;
     }
 
+    function extractDateMsFromUrl(url) {
+      if (!url) return 0;
+      const u = String(url);
+      let m = u.match(/\/(202\d)[\/-](\d{2})[\/-](\d{2})(?:[\/-](\d{1,2})[-:](\d{2})(?:[-:](\d{2}))?)?/);
+      if (!m) m = u.match(/-(202\d)-(\d{2})-(\d{2})(?:-(\d{1,2})-(\d{2})-(\d{2}))?/);
+      if (!m) return 0;
+      const [, y, mo, d, hh = '00', mm = '00', ss = '00'] = m;
+      const ms = Date.parse(`${y}-${mo}-${d}T${String(hh).padStart(2, '0')}:${mm}:${ss}+05:45`);
+      return Number.isNaN(ms) ? 0 : ms;
+    }
+
+    async function fetchWithTimeout(url, ms = 7500) {
+      const ctrl = new AbortController();
+      const timer = setTimeout(() => ctrl.abort(), ms);
+      try {
+        return await fetch(url, { cache: 'no-store', signal: ctrl.signal });
+      } finally {
+        clearTimeout(timer);
+      }
+    }
+
+    function parseXmlFeedItems(xmlText, feed) {
+      const cleaned = String(xmlText || '').replace(/^\uFEFF/, '').trim();
+      const xml = new DOMParser().parseFromString(cleaned, 'text/xml');
+      if (xml.querySelector('parsererror')) throw new Error('XML parse error');
+      const items = Array.from(xml.querySelectorAll('item, entry')).slice(0, 12);
+      return items.map(node => {
+        const title = node.querySelector('title')?.textContent || '';
+        const linkNode = node.querySelector('link');
+        const link = safeHttpUrl(linkNode ? (linkNode.getAttribute('href') || linkNode.textContent) : '');
+        const desc = node.querySelector('description, summary, content')?.textContent || '';
+        const pub = (node.querySelector('pubDate, updated, published')?.textContent || '').trim();
+        const ts = parseDateMs(pub) || extractDateMsFromUrl(link);
+        return {
+          source: feed.name,
+          group: feed.group,
+          title: stripHtmlText(title),
+          link,
+          desc: stripHtmlText(desc).slice(0, 220),
+          ts
+        };
+      }).filter(it => it.title && !IRRELEVANT_NEWS_RE.test(it.title + ' ' + it.desc));
+    }
+
     async function fetchFeedViaRss2Json(feed) {
       const apiUrl = `https://api.rss2json.com/v1/api.json?rss_url=${encodeURIComponent(feed.rss)}`;
-      const res = await fetch(apiUrl, { cache: 'no-store' });
+      const res = await fetchWithTimeout(apiUrl, 8000);
       if (!res.ok) throw new Error('rss2json HTTP ' + res.status);
       const data = await res.json();
       if (data.status !== 'ok' || !Array.isArray(data.items)) {
         throw new Error('rss2json invalid');
       }
-      return data.items.slice(0, 12).map(item => ({
-        source: feed.name,
-        group: feed.group,
-        title: stripHtmlText(item.title),
-        link: safeHttpUrl(item.link),
-        desc: stripHtmlText(item.description || item.content).slice(0, 220),
-        ts: parseDateMs(item.pubDate)
-      })).filter(it => it.title && !IRRELEVANT_NEWS_RE.test(it.title + ' ' + it.desc));
+      return data.items.slice(0, 12).map(item => {
+        const link = safeHttpUrl(item.link);
+        const ts = parseDateMs(item.pubDate) || extractDateMsFromUrl(link);
+        return {
+          source: feed.name,
+          group: feed.group,
+          title: stripHtmlText(item.title),
+          link,
+          desc: stripHtmlText(item.description || item.content).slice(0, 220),
+          ts
+        };
+      }).filter(it => it.title && !IRRELEVANT_NEWS_RE.test(it.title + ' ' + it.desc));
+    }
+
+    async function fetchFeedViaCodeTabs(feed) {
+      const proxyUrl = `https://api.codetabs.com/v1/proxy?quest=${encodeURIComponent(feed.rss)}`;
+      const res = await fetchWithTimeout(proxyUrl, 8000);
+      if (!res.ok) throw new Error('codetabs HTTP ' + res.status);
+      return parseXmlFeedItems(await res.text(), feed);
     }
 
     async function fetchFeedViaAllOrigins(feed) {
       const proxyUrl = `https://api.allorigins.win/raw?url=${encodeURIComponent(feed.rss)}`;
-      const res = await fetch(proxyUrl, { cache: 'no-store' });
+      const res = await fetchWithTimeout(proxyUrl, 7000);
       if (!res.ok) throw new Error('allorigins HTTP ' + res.status);
-      const xmlText = await res.text();
-      const xml = new DOMParser().parseFromString(xmlText, 'text/xml');
-      const items = Array.from(xml.querySelectorAll('item, entry')).slice(0, 12);
-      return items.map(node => {
-        const title = node.querySelector('title')?.textContent || '';
-        const linkNode = node.querySelector('link');
-        const link = linkNode ? (linkNode.getAttribute('href') || linkNode.textContent) : '';
-        const desc = node.querySelector('description, summary, content')?.textContent || '';
-        const pub = node.querySelector('pubDate, updated, published')?.textContent || '';
-        return {
-          source: feed.name,
-          group: feed.group,
-          title: stripHtmlText(title),
-          link: safeHttpUrl(link),
-          desc: stripHtmlText(desc).slice(0, 220),
-          ts: parseDateMs(pub)
-        };
-      }).filter(it => it.title && !IRRELEVANT_NEWS_RE.test(it.title + ' ' + it.desc));
+      return parseXmlFeedItems(await res.text(), feed);
+    }
+
+    function seedFromSyncedNotices() {
+      const data = window.NEPAL_GOV_NOTICES;
+      if (!data || !Array.isArray(data.items) || !data.items.length) return [];
+      const mapGroup = src => {
+        const s = String(src || '');
+        if (/gorkhapatra/i.test(s)) return 'Gorkhapatra';
+        if (/onlinekhabar(?!.*en)/i.test(s)) return 'Onlinekhabar';
+        if (/setopati/i.test(s)) return 'Setopati';
+        if (/ratopati/i.test(s)) return 'Ratopati';
+        if (/bizmandu|clickmandu|arthasarokar|techpana|aarthik/i.test(s)) return 'BizTechSports';
+        if (/kathmandu post|onlinekhabar en|rising nepal|nepali times/i.test(s)) return 'English';
+        return 'Digital';
+      };
+      return data.items
+        .filter(it => it && it.title && !/BS$/.test(it.date || '') && !IRRELEVANT_NEWS_RE.test(it.title))
+        .map(it => {
+          const link = safeHttpUrl(it.url);
+          return {
+            source: String(it.source_en || 'Nepal News').replace(/\s*\(.*?\)\s*/g, '').trim(),
+            group: mapGroup(it.source_en),
+            title: stripHtmlText(it.title),
+            link,
+            desc: stripHtmlText(it.detail || '').slice(0, 220),
+            ts: parseDateMs(it.date) || extractDateMsFromUrl(link)
+          };
+        })
+        .filter(it => it.title && it.ts > 0);
     }
 
     function getAarthikTopic(item) {
@@ -4139,9 +4209,13 @@
         return await fetchFeedViaRss2Json(feed);
       } catch (_) {
         try {
-          return await fetchFeedViaAllOrigins(feed);
+          return await fetchFeedViaCodeTabs(feed);
         } catch (__) {
-          return [];
+          try {
+            return await fetchFeedViaAllOrigins(feed);
+          } catch (___) {
+            return [];
+          }
         }
       }
     }
@@ -4323,13 +4397,21 @@
       }
 
       if (collected.length) {
+        const dedup = new Map();
+        [...collected, ...seedFromSyncedNotices()].forEach(it => {
+          const key = (it.title || '').toLowerCase();
+          if (key && !dedup.has(key)) dedup.set(key, it);
+        });
+        allNepalNews = Array.from(dedup.values()).sort((a, b) => (b.ts || 0) - (a.ts || 0));
         try {
           localStorage.setItem(NEWS_CACHE_KEY, JSON.stringify({
             updatedAt: lastNewsUpdatedAt.getTime(),
             activeFeedCount,
-            items: allNepalNews.slice(0, 90)
+            items: allNepalNews.slice(0, 120)
           }));
         } catch (_) {}
+        renderNepalTicker(allNepalNews);
+        renderNepalNews();
       } else {
         renderNepalNews();
       }
@@ -4351,15 +4433,28 @@
       });
     }
 
-    // Load cached news immediately if available, then live-fetch
+    // Load pre-synced GitHub snapshot + cached news immediately so page never shows empty/stale feeds
     try {
+      const preSynced = seedFromSyncedNotices();
+      if (preSynced.length) {
+        allNepalNews = preSynced.sort((a, b) => (b.ts || 0) - (a.ts || 0));
+        activeFeedCount = new Set(preSynced.map(x => x.source)).size;
+        lastNewsUpdatedAt = window.NEPAL_GOV_NOTICES.updated_at ? new Date(parseDateMs(window.NEPAL_GOV_NOTICES.updated_at.replace(' UTC', 'Z'))) : new Date();
+        renderNepalTicker(allNepalNews);
+        renderNepalNews();
+      }
       const cachedRaw = localStorage.getItem(NEWS_CACHE_KEY);
       if (cachedRaw) {
         const cached = JSON.parse(cachedRaw);
         if (Array.isArray(cached.items) && cached.items.length) {
-          allNepalNews = cached.items;
-          activeFeedCount = cached.activeFeedCount || 0;
-          lastNewsUpdatedAt = cached.updatedAt ? new Date(cached.updatedAt) : null;
+          const merged = new Map();
+          [...cached.items, ...allNepalNews].forEach(it => {
+            const key = (it.title || '').toLowerCase();
+            if (key && !merged.has(key)) merged.set(key, it);
+          });
+          allNepalNews = Array.from(merged.values()).sort((a, b) => (b.ts || 0) - (a.ts || 0));
+          activeFeedCount = Math.max(activeFeedCount, cached.activeFeedCount || 0);
+          lastNewsUpdatedAt = cached.updatedAt ? new Date(cached.updatedAt) : lastNewsUpdatedAt;
           renderNepalTicker(allNepalNews);
           renderNepalNews();
         }
@@ -4397,7 +4492,7 @@
     btnNe.addEventListener('click', () => setTimeout(renderNepalNews, 0));
     btnEn.addEventListener('click', () => setTimeout(renderNepalNews, 0));
 
-    // Real-time auto-refresh countdown (every 60 seconds) + 1s live timestamp tick
+    // Auto-refresh countdown (every 5 minutes to avoid rss2json rate limits) + 1s live timestamp tick
     setInterval(() => {
       countdownSec--;
       if (countdownSec <= 0) {
@@ -4412,7 +4507,7 @@
     }, 1000);
 
     document.addEventListener('visibilitychange', () => {
-      if (!document.hidden && (!lastNewsUpdatedAt || (Date.now() - lastNewsUpdatedAt.getTime()) > 30000)) {
+      if (!document.hidden && (!lastNewsUpdatedAt || (Date.now() - lastNewsUpdatedAt.getTime()) > 180000)) {
         loadNepal24hNews();
       }
     });
